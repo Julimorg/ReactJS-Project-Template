@@ -69,3 +69,5 @@ npm install tailwindcss @tailwindcss/vite
 npm i styled-components
 
 ```
+
+Hiện tại sẽ dùng serve (Node static server) cho docker
