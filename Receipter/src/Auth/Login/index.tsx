@@ -19,7 +19,7 @@ const Login: React.FC = () => {
     setLoading(true);
     loginMutation.mutate(
       {
-        email: values.username,
+        username: values.username,
         password: values.password,
       },
       {
