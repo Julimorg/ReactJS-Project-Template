@@ -2,12 +2,13 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+# hello huy, hello thanh
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
 - [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## Expanding the ESLint configuration
+## Expanding the ESLint configuration a
 
 If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
@@ -66,6 +67,6 @@ npm install axios
 npm i zustand
 npm i @tanstack/react-query
 npm install tailwindcss @tailwindcss/vite
-
+npm i styled-components
 
 ```
