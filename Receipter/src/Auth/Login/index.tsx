@@ -1,4 +1,4 @@
-import { Button, Input, Select, Form, message, Divider } from 'antd';
+import { Icons } from '@/Components/Icons';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -6,16 +6,17 @@ import { toast } from 'react-toastify';
 import Loading from '@/Components/Loading/index';
 import { useLogin } from '@/Hook/Login/useLogin';
 
-const { Option } = Select;
-
 const Login: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
 
   const loginMutation = useLogin();
+  const { Option } = Icons.Select;
 
   const onFinish = (values: { username: string; password: string }) => {
+    // console.log(values);
+
     setLoading(true);
     loginMutation.mutate(
       {
@@ -48,7 +49,7 @@ const Login: React.FC = () => {
           </div>
           <h1 className="text-3xl font-extrabold tracking-wide text-white">ZENTRY</h1>
         </div>
-        <Select
+        <Icons.Select
           defaultValue={i18n.language}
           onChange={(lng) => i18n.changeLanguage(lng)}
           className="absolute w-40 top-6 right-6"
@@ -61,44 +62,44 @@ const Login: React.FC = () => {
             <span className="mr-2 flag-icon flag-icon-gb"></span>
             {t('language.en')}
           </Option>
-        </Select>
+        </Icons.Select>
 
         <div className="w-full max-w-md p-8 bg-white shadow-md rounded-xl">
           <h2 className="text-2xl font-bold text-center text-gray-800">{t('login.title')}</h2>
           <p className="mb-6 text-sm text-center text-gray-500">{t('login.description')}</p>
 
-          <Form layout="vertical" onFinish={onFinish}>
-            <Form.Item
+          <Icons.Form layout="vertical" onFinish={onFinish}>
+            <Icons.Form.Item
               label={t('login.username')}
               name="username"
               rules={[{ required: true, message: t('login.usernamePlaceholder') }]}
             >
-              <Input placeholder={t('login.usernamePlaceholder')} />
-            </Form.Item>
+              <Icons.Input placeholder={t('login.usernamePlaceholder')} />
+            </Icons.Form.Item>
 
-            <Form.Item
+            <Icons.Form.Item
               label={t('login.password')}
               name="password"
               rules={[{ required: true, message: t('login.passwordPlaceholder') }]}
             >
-              <Input.Password placeholder={t('login.passwordPlaceholder')} />
-            </Form.Item>
+              <Icons.Input.Password placeholder={t('login.passwordPlaceholder')} />
+            </Icons.Form.Item>
 
-            <Form.Item>
-              <Button
+            <Icons.Form.Item>
+              <Icons.Button
                 type="primary"
                 htmlType="submit"
                 loading={loading}
                 className="w-full bg-green-600 hover:bg-green-700"
               >
                 {t('login.loginButton')}
-              </Button>
-            </Form.Item>
-          </Form>
+              </Icons.Button>
+            </Icons.Form.Item>
+          </Icons.Form>
 
           <p className="text-sm text-center text-gray-500">{t('login.needHelp')}</p>
 
-          <Divider style={{ margin: 10, borderTop: '1px solid #e0e0e0' }} />
+          <Icons.Divider style={{ margin: 10, borderTop: '1px solid #e0e0e0' }} />
 
           <p className="mt-2 text-xs text-center text-gray-400">{t('login.copyright')}</p>
         </div>

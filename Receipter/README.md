@@ -61,6 +61,8 @@ npm install antd
 npm install --save-dev @types/react-router-dom
 npm install --save-dev @types/react-i18next
 npm install flag-icon-css
+npm install @mui/material @mui/icons-material @emotion/react @emotion/styled
+
 npm install react-toastify
 npm install axios
 npm i zustand

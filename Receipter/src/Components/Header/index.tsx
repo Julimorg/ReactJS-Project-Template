@@ -1,7 +1,16 @@
-import { Menu } from 'antd';
-import { LogoutOutlined } from '@ant-design/icons';
+import { Icons } from '@/Components/Icons';
 import { Link, useNavigate } from 'react-router-dom';
 
+/**
+ * Navbar component renders the application's header with branding, navigation menu, and logout functionality.
+ *
+ * - Displays the Zentry logo and title.
+ * - Provides navigation links to Ticket, Cancel Ticket, Shift, and Report pages.
+ * - Includes a logout button that navigates to the logout route.
+ *
+ * @component
+ * @returns {JSX.Element} The rendered header navigation bar.
+ */
 const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const handleLogout = () => {
@@ -16,28 +25,32 @@ const Navbar: React.FC = () => {
         </div>
         <h1 className="text-3xl font-extrabold tracking-wide text-white">ZENTRY</h1>
       </div>
-      <Menu
+      <Icons.Menu
         mode="horizontal"
         theme="dark"
         defaultSelectedKeys={['ticket']}
         className="text-white bg-transparent border-none"
       >
-        <Menu.Item key="ticket">
+        <Icons.Menu.Item key="ticket">
           <Link to="/ticket">Vé</Link>
-        </Menu.Item>
-        <Menu.Item key="cancel-ticket">
+        </Icons.Menu.Item>
+        <Icons.Menu.Item key="cancel-ticket">
           <Link to="/cancel-ticket">Hủy vé</Link>
-        </Menu.Item>
-        <Menu.Item key="shift">
+        </Icons.Menu.Item>
+        <Icons.Menu.Item key="shift">
           <Link to="/shift">Ca làm việc</Link>
-        </Menu.Item>
-        <Menu.Item key="report">
+        </Icons.Menu.Item>
+        <Icons.Menu.Item key="report">
           <Link to="/report">Báo Cáo</Link>
-        </Menu.Item>
-      </Menu>
+        </Icons.Menu.Item>
+      </Icons.Menu>
 
       <button onClick={handleLogout} className="text-white transition-transform hover:scale-110">
-        <LogoutOutlined style={{ fontSize: 18 }} />
+        <Icons.User style={{ fontSize: 25 }} />
+        <p>Nhân viên</p>
+      </button>
+      <button onClick={handleLogout} className="text-white transition-transform hover:scale-110">
+        <Icons.Logout style={{ fontSize: 25 }} />
       </button>
     </header>
   );
