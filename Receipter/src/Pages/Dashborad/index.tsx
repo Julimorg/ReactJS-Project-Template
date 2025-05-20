@@ -10,7 +10,7 @@ const Dashboard: React.FC = () => {
       <Navbar />
       <><h1 className="text-4xl text-center font-bold text-green-700 mb-2">WELCOME TO ZENTRY</h1>
       <h5 className="text-xl text-center text-gray-700 mb-2">
-        Hệ thống quản lý vé thông minh giúp bạn tối ưu hóa quy trình bán vé và nâng cao trải nghiệm khách hàng</h5>
+        Hệ thống quản lý vé thông minh giúp bạn tối ưu hóa quy trình bán vé và nâng cao trải nghiệm khách hàng </h5>
       <div className="flex flex-wrap justify-center gap-6 p-6">
 
         <div className="w-80 p-6 border rounded-xl shadow-sm text-center bg-white">
@@ -65,7 +65,7 @@ const Dashboard: React.FC = () => {
               navigate('cancel-ticket');
             }}
           >
-            Đi đến hủy vé
+            Đi đến tim kiếm
           </button>
         </div>
       </div>
