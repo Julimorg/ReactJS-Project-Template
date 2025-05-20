@@ -46,7 +46,7 @@ const Dashboard: React.FC = () => {
               navigate('Shift');
             }}
           >
-            Đi đến ca làm việc
+            Đi đến ca làm việc///
           </button>
         </div>
 
