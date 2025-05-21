@@ -56,7 +56,7 @@ const columns: TableProps<DataType>['columns'] = [
                 <Button
                     type="link"
                     icon={<EditOutlined />}
-                    onClick={() => console.log(`Editing ${record.userName}`)}
+                    onClick={() => console.log(`Editing ${record.userName} -- `)}
                 />
             </Space>
         ),
