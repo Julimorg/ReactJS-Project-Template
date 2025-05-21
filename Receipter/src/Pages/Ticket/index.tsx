@@ -3,29 +3,31 @@ import Navbar from '@/Components/Header';
 import ProductCard from '@/Components/ProductCard';
 import ButtonText from '@/Components/ButtonText';
 import { Icons } from '@/Components/Icons';
-import moment from 'moment-timezone';
+import { getCurrentTime } from './Component/CurrentTime';
 
 import cvnImage from '@/Image/cvn.webp';
 import ComboCard from '@/Components/ComboCard';
+import { useService } from './Hook/useGetService';
+import { TServiceItem } from '@/Interface/TServiceItems';
+
+const CurrentTime: React.FC = () => {
+  const time = getCurrentTime();
+  return <p className="text-sm text-right text-gray-400">Ngày : {time}</p>;
+};
 
 const Ticket: React.FC = () => {
   const [selectedType, setSelectedType] = useState<'Người lớn' | 'Trẻ em'>('Người lớn');
+  const { data, isLoading } = useService('0196cce9-cadf-7881-894d-b4a5ac0889ff', 'CHILDREN');
 
-  const CurrentTime = () => {
-    const [time, setTime] = useState(
-      moment().tz('Asia/Ho_Chi_Minh').format('YYYY/MM/DD - HH:mm:ss')
-    );
+  useEffect(() => {
+    if (data) {
+      console.log('Fetch thành công data:', data);
+    }
+  }, [data]);
 
-    useEffect(() => {
-      const interval = setInterval(() => {
-        setTime(moment().tz('Asia/Ho_Chi_Minh').format('YYYY/MM/DD - HH:mm:ss'));
-      }, 1000);
+  if (isLoading) return <div>Đang tải...</div>;
 
-      return () => clearInterval(interval);
-    }, []);
-
-    return <p className="text-sm text-right text-gray-400">Ngày : {time}</p>;
-  };
+  const services: TServiceItem[] = Array.isArray(data) ? data : data ? [data] : [];
 
   return (
     <>
@@ -53,7 +55,9 @@ const Ticket: React.FC = () => {
               icon={<Icons.person style={{ fontSize: '3rem' }} />}
               title="Người lớn"
               price="100,000 VNĐ"
-              onAdd={() => {}}
+              onAdd={() => {
+                console.log('Thêm vé Người lớn');
+              }}
             />
           </div>
 
@@ -61,30 +65,25 @@ const Ticket: React.FC = () => {
           <div>
             <p className="mb-2 text-lg font-semibold">Dịch vụ có sẵn</p>
             <div className="grid grid-cols-2 gap-4">
-              <ProductCard
-                imageUrl={cvnImage}
-                title="Công viên nước"
-                price="100,000 VNĐ"
-                onAdd={() => {}}
-              />
-              <ProductCard
-                imageUrl={cvnImage}
-                title="Phiêu lưu"
-                price="100,000 VNĐ"
-                onAdd={() => {}}
-              />
-              <ProductCard
-                imageUrl={cvnImage}
-                title="Sở thú"
-                price="100,000 VNĐ"
-                onAdd={() => {}}
-              />
-              <ProductCard
-                imageUrl={cvnImage}
-                title="Trò chơi điện tử"
-                price="100,000 VNĐ"
-                onAdd={() => {}}
-              />
+              {services.length === 0 ? (
+                <p>Không có dịch vụ nào</p>
+              ) : (
+                services.map((service) => (
+                  <ProductCard
+                    key={service.id}
+                    imageUrl={service.image || cvnImage}
+                    title={service.service_name}
+                    price={
+                      service.discount_price !== null && service.discount_price !== undefined
+                        ? `${service.discount_price.toLocaleString()} VNĐ`
+                        : 'Liên hệ'
+                    }
+                    onAdd={() => {
+                      console.log('Thêm dịch vụ:', service.service_name);
+                    }}
+                  />
+                ))
+              )}
             </div>
           </div>
 
@@ -98,7 +97,9 @@ const Ticket: React.FC = () => {
                 oldPrice="130,000 VNĐ"
                 newPrice="99,000 VNĐ"
                 discountText="Tiết kiệm 15%"
-                onAdd={() => {}}
+                onAdd={() => {
+                  console.log('Thêm COMBO GIA ĐÌNH');
+                }}
               />
               <ComboCard
                 imageUrl={cvnImage}
@@ -107,7 +108,9 @@ const Ticket: React.FC = () => {
                 oldPrice="130,000 VNĐ"
                 newPrice="99,000 VNĐ"
                 discountText="Tiết kiệm 15%"
-                onAdd={() => {}}
+                onAdd={() => {
+                  console.log('Thêm COMBO CHƠI DƯỚI NƯỚC');
+                }}
               />
               <ComboCard
                 imageUrl={cvnImage}
@@ -116,7 +119,9 @@ const Ticket: React.FC = () => {
                 oldPrice="130,000 VNĐ"
                 newPrice="99,000 VNĐ"
                 discountText="Tiết kiệm 15%"
-                onAdd={() => {}}
+                onAdd={() => {
+                  console.log('Thêm COMBO PHIÊU LƯU');
+                }}
               />
               <ComboCard
                 imageUrl={cvnImage}
@@ -125,7 +130,9 @@ const Ticket: React.FC = () => {
                 oldPrice="130,000 VNĐ"
                 newPrice="99,000 VNĐ"
                 discountText="Tiết kiệm 15%"
-                onAdd={() => {}}
+                onAdd={() => {
+                  console.log('Thêm TRẢI NGHIỆM ĐỈNH CAO');
+                }}
               />
             </div>
           </div>
@@ -143,7 +150,7 @@ const Ticket: React.FC = () => {
             <CurrentTime />
           </div>
 
-          {/* Tổng tiền c*/}
+          {/* Tổng tiền */}
           <div className="p-3 mb-4 border border-gray-300 rounded">
             <p className="text-base font-medium text-left">TỔNG CỘNG</p>
             <p className="mt-1 text-lg font-semibold text-left">THÀNH TIỀN</p>
@@ -152,8 +159,7 @@ const Ticket: React.FC = () => {
           <ButtonText
             label="Đặt Vé"
             onClick={() => {
-              {
-              }
+              console.log('Đặt vé');
             }}
             className="w-full py-2 text-xl font-bold text-white bg-green-600 border-none rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
           />
