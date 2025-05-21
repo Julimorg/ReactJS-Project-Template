@@ -4,7 +4,7 @@ import { persist } from 'zustand/middleware';
 interface AuthState {
   accessToken: string | null;
   refreshToken: string | null;
-  setTokens: (accessToken: string, refreshToken: string) => void;
+  setTokens: (accessToken: string|null, refreshToken: string|null) => void;
   clearTokens: () => void;
 }
 
