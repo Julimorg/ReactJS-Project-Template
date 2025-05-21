@@ -1,21 +1,41 @@
 import { Icons } from '@/Components/Icons';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 
 /**
  * Navbar component renders the application's header with branding, navigation menu, and logout functionality.
- *
- * - Displays the Zentry logo and title.
- * - Provides navigation links to Ticket, Cancel Ticket, Shift, and Report pages.
- * - Includes a logout button that navigates to the logout route.
- *
- * @component
- * @returns {JSX.Element} The rendered header navigation bar.
  */
 const Navbar: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const selectedKey = location.pathname.split('/')[1] || 'dashboard';
+
   const handleLogout = () => {
     navigate('/logout');
   };
+
+  const menuItems = [
+    {
+      key: 'dashboard',
+      label: <Link to="/dashboard">Hướng dẫn</Link>,
+    },
+    {
+      key: 'ticket',
+      label: <Link to="/ticket">Vé</Link>,
+    },
+    {
+      key: 'find-ticket',
+      label: <Link to="/find-ticket">Tìm Kiếm</Link>,
+    },
+    {
+      key: 'shift',
+      label: <Link to="/shift">Ca làm việc</Link>,
+    },
+    {
+      key: 'report',
+      label: <Link to="/report">Báo cáo</Link>,
+    },
+  ];
 
   return (
     <header className="flex items-center justify-between px-6 py-3 shadow-md bg-gradient-to-r from-green-900 to-green-700">
@@ -25,33 +45,29 @@ const Navbar: React.FC = () => {
         </div>
         <h1 className="text-3xl font-extrabold tracking-wide text-white">ZENTRY</h1>
       </div>
-      <Icons.Menu
-        mode="horizontal"
-        theme="dark"
-        defaultSelectedKeys={['ticket']}
-        className="text-white bg-transparent border-none"
-      >
-        <Icons.Menu.Item key="ticket">
-          <Link to="/ticket">Vé</Link>
-        </Icons.Menu.Item>
-        <Icons.Menu.Item key="cancel-ticket">
-          <Link to="/cancel-ticket">Hủy vé</Link>
-        </Icons.Menu.Item>
-        <Icons.Menu.Item key="shift">
-          <Link to="/shift">Ca làm việc</Link>
-        </Icons.Menu.Item>
-        <Icons.Menu.Item key="report">
-          <Link to="/report">Báo Cáo</Link>
-        </Icons.Menu.Item>
-      </Icons.Menu>
 
-      <button onClick={handleLogout} className="text-white transition-transform hover:scale-110">
-        <Icons.User style={{ fontSize: 25 }} />
-        <p>Nhân viên</p>
-      </button>
-      <button onClick={handleLogout} className="text-white transition-transform hover:scale-110">
-        <Icons.Logout style={{ fontSize: 25 }} />
-      </button>
+      <div className="flex-1 mx-8">
+        <Icons.Menu
+          mode="horizontal"
+          theme="dark"
+          selectedKeys={[selectedKey]}
+          className="flex justify-center text-white bg-transparent border-none"
+          items={menuItems}
+        />
+      </div>
+
+      <div className="flex items-center gap-4">
+        <button
+          onClick={handleLogout}
+          className="flex items-center gap-1 text-white transition-transform hover:scale-110"
+        >
+          <Icons.User style={{ fontSize: 25 }} />
+          <p>Nhân viên</p>
+        </button>
+        <button onClick={handleLogout} className="text-white transition-transform hover:scale-110">
+          <Icons.Logout style={{ fontSize: 25 }} />
+        </button>
+      </div>
     </header>
   );
 };

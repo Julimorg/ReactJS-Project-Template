@@ -68,7 +68,7 @@ npm install axios
 npm i zustand
 npm i @tanstack/react-query
 npm install tailwindcss @tailwindcss/vite
-npm i styled-components
+npm install --save-dev @types/styled-components
 
 ```
 
