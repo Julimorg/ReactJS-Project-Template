@@ -2,7 +2,7 @@ import ConfigProvider from 'antd/es/config-provider';
 import localeVN from 'antd/locale/vi_VN';
 
 import 'antd/dist/reset.css';
-import { useEffect, useState } from 'react';
+// import { useEffect, useState } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.css';
 import Loading from '@/Components/Loading';
@@ -14,6 +14,7 @@ function App() {
   // check loading react-query
   const isFetching = useIsFetching();
   const isMutating = useIsMutating();
+  console.log("Hello1");
 
   return (
     <ConfigProvider
