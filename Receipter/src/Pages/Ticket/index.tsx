@@ -13,12 +13,12 @@ const Ticket: React.FC = () => {
 
   const CurrentTime = () => {
     const [time, setTime] = useState(
-      moment().tz('Asia/Ho_Chi_Minh').format('DD/MM/YYYY - HH:mm:ss')
+      moment().tz('Asia/Ho_Chi_Minh').format('YYYY/MM/DD - HH:mm:ss')
     );
 
     useEffect(() => {
       const interval = setInterval(() => {
-        setTime(moment().tz('Asia/Ho_Chi_Minh').format('DD/MM/YYYY - HH:mm:ss'));
+        setTime(moment().tz('Asia/Ho_Chi_Minh').format('YYYY/MM/DD - HH:mm:ss'));
       }, 1000);
 
       return () => clearInterval(interval);
@@ -143,7 +143,7 @@ const Ticket: React.FC = () => {
             <CurrentTime />
           </div>
 
-          {/* Tổng tiền */}
+          {/* Tổng tiền c*/}
           <div className="p-3 mb-4 border border-gray-300 rounded">
             <p className="text-base font-medium text-left">TỔNG CỘNG</p>
             <p className="mt-1 text-lg font-semibold text-left">THÀNH TIỀN</p>
