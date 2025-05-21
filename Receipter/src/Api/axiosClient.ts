@@ -12,7 +12,7 @@ const axiosClient = axios.create({
 // bắt response từ api
 axiosClient.interceptors.response.use(
   (response: AxiosResponse) => {
-    console.log('Response:', response.data);
+    // console.log('Response:', response.data);
     return response;
   },
   (error) => {
