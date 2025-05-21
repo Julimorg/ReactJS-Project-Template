@@ -2,22 +2,22 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 interface AuthState {
-  token: string | null;
+  accessToken: string | null;
   refreshToken: string | null;
-  setTokens: (token: string | null, refreshToken: string | null) => void;
+  setTokens: (accessToken: string, refreshToken: string) => void;
+  clearTokens: () => void;
 }
 
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
-      token: null,
+      accessToken: null,
       refreshToken: null,
-      setTokens: (token, refreshToken) => set({ token, refreshToken }),
+      setTokens: (accessToken, refreshToken) => set({ accessToken, refreshToken }),
+      clearTokens: () => set({ accessToken: null, refreshToken: null }),
     }),
     {
-      name: 'auth-storage',
+      name: 'auth-storage', 
     }
   )
 );
-
-

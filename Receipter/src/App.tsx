@@ -14,7 +14,7 @@ function App() {
   // check loading react-query
   const isFetching = useIsFetching();
   const isMutating = useIsMutating();
-  console.log("Hello1");
+  // console.log("Hello1");
 
   return (
     <ConfigProvider
