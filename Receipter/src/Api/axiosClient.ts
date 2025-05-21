@@ -2,7 +2,7 @@ import axios from 'axios';
 import type { AxiosResponse } from 'axios';
 
 const axiosClient = axios.create({
-  baseURL: 'http://localhost:5010/api/v1',
+  baseURL: 'https://zen-api.stlsolution.com/api/v1',
 
   headers: {
     'Content-Type': 'application/json',
@@ -12,7 +12,7 @@ const axiosClient = axios.create({
 // bắt response từ api
 axiosClient.interceptors.response.use(
   (response: AxiosResponse) => {
-    console.log('Response:', response.data);
+    // console.log('Response:', response.data);
     return response;
   },
   (error) => {

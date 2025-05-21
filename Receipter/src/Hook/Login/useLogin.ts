@@ -11,12 +11,13 @@ export const useLogin = () => {
 
     onSuccess: (response: LoginResponseTokenData) => {
       const { accessToken, refreshToken } = response;
+      console.log('rsp: ', response);
 
       if (accessToken && refreshToken) {
         setTokens(accessToken, refreshToken);
         sessionStorage.setItem('accessToken', accessToken);
         sessionStorage.setItem('refreshToken', refreshToken);
-        console.log('Access Token:', accessToken);
+        console.log('rsp add: ', response);
       }
     },
   });
