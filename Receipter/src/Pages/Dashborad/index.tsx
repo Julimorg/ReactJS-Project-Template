@@ -1,77 +1,101 @@
-import Navbar from '@/Components/Header';
-// import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import GuideTabs from "@/Components/Button/GuideTabs";
+import {
+  Container,
+  Header,
+  Subtitle,
+  CardContainer,
+  SectionTitle,
+  GuideBox
+} from "./styles";
+// import NavBar from "@/Components/Header/index";
 
-const Dashboard: React.FC = () => {
-  const navigate = useNavigate();
+// import { Button } from "@/Components/Button";
+import Card from "@/Components/Card/Card";
+import TabSwitcher from "@/Components/Tab/TabSwitcher";
+import { useState } from "react";
+
+const Dashboard = () => {
+  const [activeTab, setActiveTab] = useState("QuanLyVe");
+
   return (
-    <>
-      <Navbar />
-      <><h1 className="text-4xl text-center font-bold text-green-700 mb-2">WELCOME TO ZENTRY</h1>
-      <h5 className="text-xl text-center text-gray-700 mb-2">
-        Hệ thống quản lý vé thông minh giúp bạn tối ưu hóa quy trình bán vé và nâng cao trải nghiệm khách hàng </h5>
-      <div className="flex flex-wrap justify-center gap-6 p-6">
+    <Container>
+      {/* <NavBar /> */}
+      {/* <Button>Click me</Button> */}
+      <Header>Chào mừng đến với ZENTRY</Header>
+      <Subtitle>
+        Hệ thống quản lý vé thông minh giúp bạn tối ưu hóa quy trình bán vé và nâng cao trải nghiệm khách hàng
+      </Subtitle>
 
-        <div className="w-80 p-6 border rounded-xl shadow-sm text-center bg-white">
-          <div className="flex justify-center items-center w-16 h-16 mx-auto rounded-full bg-green-100 mb-4">
-            <svg className="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M4 3a2 2 0 00-2 2v2h16V5a2 2 0 00-2-2H4zm14 5H2v7a2 2 0 002 2h12a2 2 0 002-2V8z" />
-            </svg>
-          </div>
-          <h2 className="text-xl font-semibold text-black mb-2">Bán vé</h2>
-          <p className="text-gray-700 mb-4">Tạo và bán vé cho khách hàng một cách nhanh chóng và hiệu quả</p>
-          <button
-            className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition"
-            onClick={() => {
-              navigate('/Ticket');
-            }}
-          >
-            Đi đến bán vé
-          </button>
-        </div>
+      <CardContainer>
+        <Card
+          icon="🎫"
+          title="Bán vé"
+          description="Tạo vé và bán cho khách hàng một cách nhanh chóng và hiệu quả"
+          buttonText="Đi đến bán vé"
+        />
+        <Card
+          icon="⏱️"
+          title="Ca làm việc"
+          description="Quản lý và theo dõi hiệu suất làm việc theo từng ca"
+          buttonText="Đi đến ca làm việc"
+        />
+        <Card
+          icon="🔍"
+          title="Tìm kiếm"
+          description="Tìm kiếm cho khách hàng có nhu cầu"
+          buttonText="Đi đến tìm kiếm"
+        />
+      </CardContainer>
+
+      <SectionTitle>Hướng dẫn sử dụng</SectionTitle>
+      <TabSwitcher activeTab={activeTab} onChange={setActiveTab} />
+
+      {activeTab === "QuanLyVe" ? (
+        <Container>
+          <Container>
+<div className="flex justify-between">
+  <div className="w-1/2 pr-4"> {/* Bán vé mới - bên trái */}
+    <h1>Bán vé mới</h1>
+    <ul>
+      <GuideBox>
+        <li>1. Đi đến trang Bán vé từ menu chính</li>
+        <li>2. Chọn loại vé: Vào cửa, Dịch vụ, Combo, Thẻ thành viên</li>
+        <li>3. Chọn đối tượng (Người lớn, Trẻ em, Gia đình)</li>
+        <li>4. Nhập số lượng và thông tin khách hàng</li>
+        <li>5. Áp dụng mã giảm giá nếu có</li>
+        <li>6. Chọn phương thức thanh toán</li>
+        <li>7. Hoàn tất giao dịch và in vé hoặc gửi vé qua email</li>              
+      </GuideBox>
+    </ul>
+  </div>
+  
+  <div className="w-1/2 pl-4 text-left"> {/* Hủy vé - bên phải */}
+    <h3>Hủy vé</h3>
+    <ul>
+      <GuideBox>
+        <li>1. Đi đến trang Bán vé từ menu chính</li>
+        <li>2. Chọn loại vé: Vào cửa, Dịch vụ, Combo, Thẻ thành viên</li>
+        <li>3. Chọn đối tượng (Người lớn, Trẻ em, Gia đình)</li>
+        <li>4. Nhập số lượng và thông tin khách hàng</li>
+        <li>5. Áp dụng mã giảm giá nếu có</li>
+        <li>6. Chọn phương thức thanh toán</li>
+        <li>7. Hoàn tất giao dịch và in vé hoặc gửi vé qua email</li>              
+      </GuideBox>
+    </ul>
+  </div>
+</div>
 
 
-        <div className="w-80 p-6 border rounded-xl shadow-sm text-center bg-white">
-          <div className="flex justify-center items-center w-16 h-16 mx-auto rounded-full bg-green-100 mb-4">
-            <svg className="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 2a2 2 0 00-2 2v2H4a1 1 0 000 2h1v10a2 2 0 002 2h10a2 2 0 002-2V8h1a1 1 0 000-2h-2V4a2 2 0 00-2-2H8zm0 4V4h8v2H8zm2 4h4v6h-4v-6z" />
-            </svg>
-          </div>
-          <h2 className="text-xl font-semibold text-black mb-2">Ca làm việc</h2>
-          <p className="text-gray-700 mb-4">Quản lý và theo dõi hiệu suất làm việc theo từng ca</p>
-          <button
-            className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition"
-            onClick={() => {
-              navigate('Shift');
-            }}
-          >
-            Đi đến ca làm việc
-          </button>
-        </div>
+    
+          </Container>
 
-
-        <div className="w-80 p-6 border rounded-xl shadow-sm text-center bg-white">
-          <div className="flex justify-center items-center w-16 h-16 mx-auto rounded-full bg-green-100 mb-4">
-            <svg className="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M12.9 14.32a8 8 0 111.414-1.414l4.387 4.386a1 1 0 01-1.414 1.415l-4.387-4.387zM10 16a6 6 0 100-12 6 6 0 000 12z" />
-            </svg>
-          </div>
-          <h2 className="text-xl font-semibold text-black mb-2">Tìm kiếm</h2>
-          <p className="text-gray-700 mb-4">Tìm kiếm cho khách hàng có nhu cầu</p>
-          <button
-            className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition"
-            onClick={() => {
-              navigate('cancel-ticket');
-            }}
-          >
-            Đi đến tim kiếm
-          </button>
-        </div>
-      </div>
-      <h2 className="text-xl text-center font-bold text-gray-700 mb-2">HƯỚNG DẪN SỬ DỤNG</h2></>
-      <GuideTabs />
-    </>
+        </Container>
+      ) : (
+        <GuideBox>
+          <h3>Ca làm việc</h3>
+          <p>Hệ thống quản lý ca làm việc giúp theo dõi thời gian làm việc của nhân viên, hiệu suất bán hàng và tạo báo cáo chi tiết cho từng ca</p>
+        </GuideBox>
+      )}
+    </Container>
   );
 };
 
