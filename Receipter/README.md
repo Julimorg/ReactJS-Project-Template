@@ -8,7 +8,7 @@ Currently, two official plugins are available:
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
 - [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## Expanding the ESLint configuration a
+## Expanding the ESLint configurationa
 
 If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
@@ -62,11 +62,15 @@ npm install antd
 npm install --save-dev @types/react-router-dom
 npm install --save-dev @types/react-i18next
 npm install flag-icon-css
+npm install @mui/material @mui/icons-material @emotion/react @emotion/styled
+
 npm install react-toastify
 npm install axios
 npm i zustand
 npm i @tanstack/react-query
 npm install tailwindcss @tailwindcss/vite
-npm i styled-components
+npm install --save-dev @types/styled-components
 
 ```
+
+Hiện tại sẽ dùng serve (Node static server) cho docker
