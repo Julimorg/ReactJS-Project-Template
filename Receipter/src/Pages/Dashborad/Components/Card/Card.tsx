@@ -1,14 +1,15 @@
 import styled from "styled-components";
+// import { Button } from "@/components/button"; // Import button tùy chỉnh nếu bạn có
 
 interface CardProps {
-  icon: string;
+  icon: React.ReactNode;
   title: string;
   description: string;
   buttonText: string;
   onClick?: () => void;
 }
 
-const Card = styled.div`
+const CardWrapper = styled.div`
   background: #fff;
   padding: 1.2rem;
   border-radius: 12px;
@@ -17,9 +18,14 @@ const Card = styled.div`
   flex: 1;
 `;
 
-const Icon = styled.div`
+const IconWrapper = styled.div`
   font-size: 36px;
   margin-bottom: 1rem;
+
+  svg {
+    width: 36px;
+    height: 36px;
+  }
 `;
 
 const Title = styled.h3`
@@ -33,15 +39,32 @@ const Description = styled.p`
   margin-bottom: 1rem;
 `;
 
+const StyledButton = styled.button`
+  background-color: #1aad88;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #33CC33
+
+;
+  }
+`;
+
 const TicketCard = ({ icon, title, description, buttonText, onClick }: CardProps) => {
   return (
-    <Card>
-      <Icon>{icon}</Icon>
+    <CardWrapper>
+      <IconWrapper>{icon}</IconWrapper>
       <Title>{title}</Title>
       <Description>{description}</Description>
-      <button onClick={onClick}>{buttonText}</button>
-    </Card>
+      <StyledButton onClick={onClick}>{buttonText}</StyledButton>
+    </CardWrapper>
   );
 };
+
 
 export default TicketCard;
