@@ -4,8 +4,10 @@ export type TServiceItem = {
   discount_type: 'PRICE' | 'PERCENTAGE' | null;
   discount_value_another: number | null;
   discount_value_vnd: number | null;
-  service_name: string;
-  service_description: string;
+  service_name?: string;
+  name?: string;
+  service_description?: string;
+  description?: string;
   discount_price: number;
   service_type: string;
   image: string;

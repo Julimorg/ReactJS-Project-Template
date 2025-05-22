@@ -4,14 +4,14 @@ import { Icons } from '@/Components/Icons';
 interface ProductCardProps {
   imageUrl?: string;
   icon?: React.ReactNode;
-  title: string;
+  title?: string;
   price: string;
   onAdd?: () => void;
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ imageUrl, icon, title, price, onAdd }) => {
   return (
-    <div className="flex items-center gap-4 border border-gray-300 rounded-lg p-3 w-[320px] bg-white">
+    <div className="flex items-center gap-4 border border-gray-300 rounded-lg p-3 w-[420px] h-[100px] bg-white mt-[5px]">
       <div className="w-[60px] h-[60px] flex items-center justify-center">
         {icon ? (
           icon
@@ -27,9 +27,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ imageUrl, icon, title, price,
 
       <button
         onClick={onAdd}
-        className="flex items-center justify-center w-8 h-8 transition bg-green-500 rounded-full hover:bg-green-600"
+        className="flex items-center justify-center transition bg-green-500 rounded-full w-14 h-14 hover:bg-green-600"
       >
-        <Icons.PlusProduct size={18} color="white" />
+        <Icons.PlusProduct className="text-[2rem]" />
       </button>
     </div>
   );

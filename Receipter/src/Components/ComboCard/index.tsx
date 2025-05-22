@@ -61,9 +61,9 @@ const ComboCard: React.FC<ComboCardProps> = ({
         {onAdd && (
           <button
             onClick={onAdd}
-            className="flex items-center justify-center w-8 h-8 transition bg-green-500 rounded-full hover:bg-green-600"
+            className="flex items-center justify-center transition bg-green-500 rounded-full w-14 h-14 hover:bg-green-600"
           >
-            <Icons.PlusProduct size={24} color="white" />
+            <Icons.PlusProduct className="text-[2rem]" />
           </button>
         )}
       </div>
