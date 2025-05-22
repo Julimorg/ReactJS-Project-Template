@@ -1,0 +1,26 @@
+export type TServiceItem = {
+  origin_price: number;
+  id: string;
+  discount_type: 'PRICE' | 'PERCENTAGE' | null;
+  discount_value_another: number | null;
+  discount_value_vnd: number | null;
+  service_name?: string;
+  name?: string;
+  service_description?: string;
+  description?: string;
+  discount_price: number;
+  service_type: string;
+  image: string;
+};
+
+export type TServiceListResponse = {
+  data: TServiceItem[];
+  totalRecords: number;
+  totalPage: number;
+  page: number;
+  offSet: number;
+  nextPage: number | null;
+  previousPage: number | null;
+  stCode: number;
+  msg: string;
+};

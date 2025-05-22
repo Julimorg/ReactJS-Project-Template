@@ -1,3 +1,4 @@
+import { useAuthStore } from '@/Store/auth';
 import axios from 'axios';
 import type { AxiosResponse } from 'axios';
 
@@ -21,12 +22,19 @@ axiosClient.interceptors.response.use(
   }
 );
 
-axiosClient.interceptors.request.use((config) => {
-  const token = sessionStorage.getItem('accessToken');
-  if (token && config.headers) {
-    config.headers.Authorization = `Bearer ${token}`;
+axiosClient.interceptors.request.use(
+  (config) => {
+    const token = useAuthStore.getState().accessToken;
+
+    if (token && config.headers) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
   }
-  return config;
-});
+);
 
 export default axiosClient;
