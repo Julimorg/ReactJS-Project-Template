@@ -1,6 +1,7 @@
 import ConfigProvider from 'antd/es/config-provider';
 import localeVN from 'antd/locale/vi_VN';
-
+// import GlobalStyles from './styles/GlobalStyles';
+// import { ThemeProvider } from 'styled-components';
 import 'antd/dist/reset.css';
 // import { useEffect, useState } from 'react';
 import { BrowserRouter } from 'react-router-dom';
@@ -53,6 +54,7 @@ function App() {
         <DefaultRouter />
         {/* <PrivateRoute /> */}
       </BrowserRouter>
+      
     </ConfigProvider>
   );
 }

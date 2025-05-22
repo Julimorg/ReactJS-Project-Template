@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from '@/Components/Header';
 import ProductCard from '@/Components/ProductCard';
+
+// import cvnImage from '@/Image/cvn.webp';
 import ButtonText from '@/Components/ButtonText';
 import { Icons } from '@/Components/Icons';
 import { getCurrentTime } from './Component/CurrentTime';
