@@ -22,5 +22,5 @@ export default TextBigTitle;
 export const TitleText = styled.h1<TextBigTitleProps>`
   font-size: ${({ $fontSize }) => $fontSize || '16px'};
   color: ${({ $color }) => $color || '#3B3B3B'};
-  font-weight:${({ $fontWeight }) => $fontWeight || 'bold'};
+  font-weight: ${({ $fontWeight }) => $fontWeight || 'bold'};
 `;

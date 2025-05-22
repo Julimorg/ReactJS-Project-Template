@@ -9,6 +9,8 @@ import cvnImage from '@/Image/cvn.webp';
 import ComboCard from '@/Components/ComboCard';
 import { useService } from './Hook/useGetService';
 import { TServiceItem } from '@/Interface/TServiceItems';
+import Loading from '@/Components/Loading';
+import TextBigTitle from '@/Components/TextBigTitle/TextBigTitle';
 
 const CurrentTime: React.FC = () => {
   const time = getCurrentTime();
@@ -18,16 +20,13 @@ const CurrentTime: React.FC = () => {
 const Ticket: React.FC = () => {
   const [selectedType, setSelectedType] = useState<'Người lớn' | 'Trẻ em'>('Người lớn');
   const { data, isLoading } = useService('0196cce9-cadf-7881-894d-b4a5ac0889ff', 'CHILDREN');
-
-  useEffect(() => {
-    if (data) {
-      console.log('Fetch thành công data:', data);
-    }
-  }, [data]);
-
-  if (isLoading) return <div>Đang tải...</div>;
-
-  const services: TServiceItem[] = Array.isArray(data) ? data : data ? [data] : [];
+  // useEffect(() => {
+  //   if (data) {
+  //     console.log('Fetch thành công data:', data);
+  //   }
+  // }, [data]);
+  if (isLoading) return <Loading />;
+  const services: TServiceItem[] = Array.isArray(data) ? data : [];
 
   return (
     <>
@@ -36,7 +35,7 @@ const Ticket: React.FC = () => {
       <div className="grid grid-cols-3 gap-6 p-4">
         <div className="col-span-2 space-y-6">
           <div className="flex items-center gap-4">
-            <p className="font-medium">Chọn loại vé:</p>
+            <TextBigTitle $fontSize="20px" title="Chọn loại vé:" />
             <ButtonText
               label="Người lớn"
               selected={selectedType === 'Người lớn'}
@@ -50,7 +49,7 @@ const Ticket: React.FC = () => {
           </div>
 
           <div>
-            <p className="mb-2 text-lg font-semibold">Khách tham quan</p>
+            <TextBigTitle $fontSize="20px" title="Khách tham quan" />
             <ProductCard
               icon={<Icons.person style={{ fontSize: '3rem' }} />}
               title="Người lớn"
@@ -63,7 +62,7 @@ const Ticket: React.FC = () => {
 
           {/* Dịch vụ có sẵn */}
           <div>
-            <p className="mb-2 text-lg font-semibold">Dịch vụ có sẵn</p>
+            <TextBigTitle $fontSize="20px" title="Dịch vụ có sẵn" />
             <div className="grid grid-cols-2 gap-4">
               {services.length === 0 ? (
                 <p>Không có dịch vụ nào</p>
@@ -72,7 +71,7 @@ const Ticket: React.FC = () => {
                   <ProductCard
                     key={service.id}
                     imageUrl={service.image || cvnImage}
-                    title={service.service_name}
+                    title={service.service_name ?? service.name}
                     price={
                       service.discount_price !== null && service.discount_price !== undefined
                         ? `${service.discount_price.toLocaleString()} VNĐ`
@@ -88,7 +87,7 @@ const Ticket: React.FC = () => {
           </div>
 
           <div>
-            <p className="mb-2 text-lg font-semibold">Gói combo</p>
+            <TextBigTitle $fontSize="20px" title="Gói combo" />
             <div className="grid grid-cols-2 gap-4">
               <ComboCard
                 imageUrl={cvnImage}
