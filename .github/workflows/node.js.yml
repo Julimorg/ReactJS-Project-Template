@@ -5,7 +5,7 @@ name: Node.js CI
 
 on:
   push:
-    branches: ["master", "Fong", "Huy", Nam", "Testing"]
+    branches: ["master", "Fong", "Huy", "Nam", "Testing"]
   # pull_request:
   #   branches: ["master"]
 
