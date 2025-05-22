@@ -9,6 +9,7 @@ interface TextFieldProps {
   height?: string | number;
   backgroundColor?: string;
   fontSize?: string | number;
+  border?: string | number;
 }
 
 const TextFieldText: React.FC<TextFieldProps> = ({
@@ -20,12 +21,14 @@ const TextFieldText: React.FC<TextFieldProps> = ({
   height,
   backgroundColor,
   fontSize,
+  border
 }) => {
   const inputStyle: React.CSSProperties = {
     width: width || '100%',
     height: height || 32,
     backgroundColor: backgroundColor || 'transparent',
     fontSize: fontSize || 14,
+    border: border || '1px solid #d9d9d9'
   };
 
   return (

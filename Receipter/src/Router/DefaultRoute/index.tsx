@@ -5,7 +5,8 @@ import FindTicket from '@/Pages/FindTicket/FindTicketPage';
 import Shift from '@/Pages/Shift';
 import Ticket from '@/Pages/Ticket';
 import Report from '@/Pages/Report';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route} from 'react-router-dom';
+import DetailTicket from '@/Pages/DetailTicket/DetailTicketPage';
 
 const DefaultRouter = () => {
   return (
@@ -14,7 +15,9 @@ const DefaultRouter = () => {
       <Route path="/logout" element={<Logout />} />
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/ticket" element={<Ticket />} />
-      <Route path="/find-ticket" element={<FindTicket />} />
+      <Route path="/find-ticket" element={<FindTicket />}>
+        <Route path="detail-ticket/:contractID" element={<DetailTicket/>} />
+      </Route>
       <Route path="/shift" element={<Shift />} />
       <Route path="/report" element={<Report />} />
     </Routes>
