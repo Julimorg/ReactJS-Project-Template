@@ -5,8 +5,23 @@ import TextBigTitle from '@/Components/TextBigTitle/TextBigTitle';
 import type React from 'react';
 import SearchTicket from './Components/SearchTicket';
 import DataContainer from './Components/DataContainer';
+import { Outlet, useLocation } from 'react-router-dom';
+import { useState } from 'react';
 
 const FindTicket: React.FC = () => {
+  //? --- parameter declared ---
+  const location = useLocation();
+  
+
+  //? --- React Hook declared ---
+  const [isSearched, setIsSearched] = useState(false);
+  
+
+  //? --- Logic Function Declared
+  const handleSearch = () => {
+    setIsSearched(true);
+  };
+
   return (
     <>
       <Navbar />
@@ -24,15 +39,19 @@ const FindTicket: React.FC = () => {
             $hoverBackgroundColor="#185F3E"
             $height="3em"
             $width="10em"
-            onClick={() => {
-              // console.log('Hello');
-            }}
+            onClick={handleSearch}
           />
         </div>
 
         {/* Table Data Modal */}
-        <div className="display-data-container mt-[2rem]">
-          <DataContainer />
+       <div className="display-data-container mt-[2rem]">
+          {location.pathname.includes('/detail-ticket') ? (
+            <Outlet /> // Ưu tiên render Outlet nếu URL chứa /detail-ticket
+          ) : isSearched ? (
+            <DataContainer />
+          ) : (
+            <p>Chưa có thông tin tìm kiếm</p>
+          )}
         </div>
       </div>
     </>
