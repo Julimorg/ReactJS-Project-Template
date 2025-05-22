@@ -1,19 +1,19 @@
-import { Input } from "antd";
+import { Input } from 'antd';
 
 interface TextFieldProps {
-  title: string; 
-  type?: string; 
+  title: string;
+  type?: string;
   value?: string | number;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void; 
-  width?: string | number; 
-  height?: string | number; 
-  backgroundColor?: string; 
-  fontSize?: string | number; 
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  width?: string | number;
+  height?: string | number;
+  backgroundColor?: string;
+  fontSize?: string | number;
 }
 
 const TextFieldText: React.FC<TextFieldProps> = ({
   title,
-  type = 'text', 
+  type = 'text',
   value,
   onChange,
   width,
@@ -21,22 +21,15 @@ const TextFieldText: React.FC<TextFieldProps> = ({
   backgroundColor,
   fontSize,
 }) => {
-  
   const inputStyle: React.CSSProperties = {
-    width: width || '100%', 
+    width: width || '100%',
     height: height || 32,
-    backgroundColor: backgroundColor || 'transparent', 
-    fontSize: fontSize || 14, 
+    backgroundColor: backgroundColor || 'transparent',
+    fontSize: fontSize || 14,
   };
 
   return (
-    <Input
-      type={type}
-      placeholder={title}
-      value={value}
-      onChange={onChange}
-      style={inputStyle}
-    />
+    <Input type={type} placeholder={title} value={value} onChange={onChange} style={inputStyle} />
   );
 };
 

@@ -9,17 +9,16 @@ export const useLogin = () => {
   return useMutation({
     mutationFn: (body: Login) => docApi.Login(body),
 
-    onSuccess: (response: LoginResponseTokenData) => {
-      const { accessToken, refreshToken } = response;
-      console.log('rsp: ', response);
+  onSuccess: (response: LoginResponseTokenData) => {
+    const accessToken = response.token?.accessToken;
+    const refreshToken = response.token?.refreshToken;
 
-      if (accessToken && refreshToken) {
-        setTokens(accessToken, refreshToken);
-        sessionStorage.setItem('accessToken', accessToken);
-        sessionStorage.setItem('refreshToken', refreshToken);
-        console.log('rsp add: ', response);
-      }
-    },
+    if (accessToken && refreshToken) {
+      setTokens(accessToken, refreshToken);
+      console.log('lưu token vào store:', accessToken, refreshToken);
+    } 
+  },
+
   });
 };
  

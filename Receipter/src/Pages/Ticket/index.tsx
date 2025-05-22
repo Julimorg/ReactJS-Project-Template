@@ -3,29 +3,30 @@ import Navbar from '@/Components/Header';
 import ProductCard from '@/Components/ProductCard';
 import ButtonText from '@/Components/ButtonText';
 import { Icons } from '@/Components/Icons';
-import moment from 'moment-timezone';
+import { getCurrentTime } from './Component/CurrentTime';
 
 import cvnImage from '@/Image/cvn.webp';
 import ComboCard from '@/Components/ComboCard';
+import { useService } from './Hook/useGetService';
+import { TServiceItem } from '@/Interface/TServiceItems';
+import Loading from '@/Components/Loading';
+import TextBigTitle from '@/Components/TextBigTitle/TextBigTitle';
+
+const CurrentTime: React.FC = () => {
+  const time = getCurrentTime();
+  return <p className="text-sm text-right text-gray-400">Ngày : {time}</p>;
+};
 
 const Ticket: React.FC = () => {
   const [selectedType, setSelectedType] = useState<'Người lớn' | 'Trẻ em'>('Người lớn');
-
-  const CurrentTime = () => {
-    const [time, setTime] = useState(
-      moment().tz('Asia/Ho_Chi_Minh').format('DD/MM/YYYY - HH:mm:ss')
-    );
-
-    useEffect(() => {
-      const interval = setInterval(() => {
-        setTime(moment().tz('Asia/Ho_Chi_Minh').format('DD/MM/YYYY - HH:mm:ss'));
-      }, 1000);
-
-      return () => clearInterval(interval);
-    }, []);
-
-    return <p className="text-sm text-right text-gray-400">Ngày : {time}</p>;
-  };
+  const { data, isLoading } = useService('0196cce9-cadf-7881-894d-b4a5ac0889ff', 'CHILDREN');
+  // useEffect(() => {
+  //   if (data) {
+  //     console.log('Fetch thành công data:', data);
+  //   }
+  // }, [data]);
+  if (isLoading) return <Loading />;
+  const services: TServiceItem[] = Array.isArray(data) ? data : [];
 
   return (
     <>
@@ -34,7 +35,7 @@ const Ticket: React.FC = () => {
       <div className="grid grid-cols-3 gap-6 p-4">
         <div className="col-span-2 space-y-6">
           <div className="flex items-center gap-4">
-            <p className="font-medium">Chọn loại vé:</p>
+            <TextBigTitle $fontSize="20px" title="Chọn loại vé:" />
             <ButtonText
               label="Người lớn"
               selected={selectedType === 'Người lớn'}
@@ -48,48 +49,45 @@ const Ticket: React.FC = () => {
           </div>
 
           <div>
-            <p className="mb-2 text-lg font-semibold">Khách tham quan</p>
+            <TextBigTitle $fontSize="20px" title="Khách tham quan" />
             <ProductCard
               icon={<Icons.person style={{ fontSize: '3rem' }} />}
               title="Người lớn"
               price="100,000 VNĐ"
-              onAdd={() => {}}
+              onAdd={() => {
+                console.log('Thêm vé Người lớn');
+              }}
             />
           </div>
 
           {/* Dịch vụ có sẵn */}
           <div>
-            <p className="mb-2 text-lg font-semibold">Dịch vụ có sẵn</p>
+            <TextBigTitle $fontSize="20px" title="Dịch vụ có sẵn" />
             <div className="grid grid-cols-2 gap-4">
-              <ProductCard
-                imageUrl={cvnImage}
-                title="Công viên nước"
-                price="100,000 VNĐ"
-                onAdd={() => {}}
-              />
-              <ProductCard
-                imageUrl={cvnImage}
-                title="Phiêu lưu"
-                price="100,000 VNĐ"
-                onAdd={() => {}}
-              />
-              <ProductCard
-                imageUrl={cvnImage}
-                title="Sở thú"
-                price="100,000 VNĐ"
-                onAdd={() => {}}
-              />
-              <ProductCard
-                imageUrl={cvnImage}
-                title="Trò chơi điện tử"
-                price="100,000 VNĐ"
-                onAdd={() => {}}
-              />
+              {services.length === 0 ? (
+                <p>Không có dịch vụ nào</p>
+              ) : (
+                services.map((service) => (
+                  <ProductCard
+                    key={service.id}
+                    imageUrl={service.image || cvnImage}
+                    title={service.service_name ?? service.name}
+                    price={
+                      service.discount_price !== null && service.discount_price !== undefined
+                        ? `${service.discount_price.toLocaleString()} VNĐ`
+                        : 'Liên hệ'
+                    }
+                    onAdd={() => {
+                      console.log('Thêm dịch vụ:', service.service_name);
+                    }}
+                  />
+                ))
+              )}
             </div>
           </div>
 
           <div>
-            <p className="mb-2 text-lg font-semibold">Gói combo</p>
+            <TextBigTitle $fontSize="20px" title="Gói combo" />
             <div className="grid grid-cols-2 gap-4">
               <ComboCard
                 imageUrl={cvnImage}
@@ -98,7 +96,9 @@ const Ticket: React.FC = () => {
                 oldPrice="130,000 VNĐ"
                 newPrice="99,000 VNĐ"
                 discountText="Tiết kiệm 15%"
-                onAdd={() => {}}
+                onAdd={() => {
+                  console.log('Thêm COMBO GIA ĐÌNH');
+                }}
               />
               <ComboCard
                 imageUrl={cvnImage}
@@ -107,7 +107,9 @@ const Ticket: React.FC = () => {
                 oldPrice="130,000 VNĐ"
                 newPrice="99,000 VNĐ"
                 discountText="Tiết kiệm 15%"
-                onAdd={() => {}}
+                onAdd={() => {
+                  console.log('Thêm COMBO CHƠI DƯỚI NƯỚC');
+                }}
               />
               <ComboCard
                 imageUrl={cvnImage}
@@ -116,7 +118,9 @@ const Ticket: React.FC = () => {
                 oldPrice="130,000 VNĐ"
                 newPrice="99,000 VNĐ"
                 discountText="Tiết kiệm 15%"
-                onAdd={() => {}}
+                onAdd={() => {
+                  console.log('Thêm COMBO PHIÊU LƯU');
+                }}
               />
               <ComboCard
                 imageUrl={cvnImage}
@@ -125,7 +129,9 @@ const Ticket: React.FC = () => {
                 oldPrice="130,000 VNĐ"
                 newPrice="99,000 VNĐ"
                 discountText="Tiết kiệm 15%"
-                onAdd={() => {}}
+                onAdd={() => {
+                  console.log('Thêm TRẢI NGHIỆM ĐỈNH CAO');
+                }}
               />
             </div>
           </div>
@@ -152,8 +158,7 @@ const Ticket: React.FC = () => {
           <ButtonText
             label="Đặt Vé"
             onClick={() => {
-              {
-              }
+              console.log('Đặt vé');
             }}
             className="w-full py-2 text-xl font-bold text-white bg-green-600 border-none rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
           />

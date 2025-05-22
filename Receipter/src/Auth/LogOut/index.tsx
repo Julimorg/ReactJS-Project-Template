@@ -4,12 +4,12 @@ import { useAuthStore } from '@/Store/auth';
 import Loading from '@/Components/Loading';
 
 const Logout: React.FC = () => {
-  const setToken = useAuthStore((state) => state.setTokens);
+  const clearTokens = useAuthStore((state) => state.clearTokens);
   const navigate = useNavigate();
   const [loading] = useState(true);
 
   useEffect(() => {
-    setToken(null, null);
+    clearTokens();
     localStorage.removeItem('isAuthenticated');
 
     const timer = setTimeout(() => {
@@ -17,7 +17,7 @@ const Logout: React.FC = () => {
     }, 800);
 
     return () => clearTimeout(timer);
-  }, [setToken, navigate]);
+  }, [clearTokens, navigate]);
 
   return <>{loading && <Loading />}</>;
 };

@@ -12,14 +12,12 @@ import { useIsFetching, useIsMutating } from '@tanstack/react-query';
 // import PrivateRoute from './Router/PrivateRoute';
 function App() {
   // check loading react-query
-  const isFetching = useIsFetching();
-  const isMutating = useIsMutating();
-  console.log("Hello1");
+  // const isFetching = useIsFetching();
+  // const isMutating = useIsMutating();
+  // console.log("Hello1");
 
   return (
     <ConfigProvider
-      // change global language app
-
       locale={localeVN}
       theme={{
         components: {
@@ -49,7 +47,7 @@ function App() {
       }}
     >
       {/* <Loading></Loading> */}
-      {isFetching + isMutating !== 0 && <Loading />}
+      {/* {isFetching + isMutating !== 0 && <Loading />} */}
 
       <BrowserRouter>
         <DefaultRouter />

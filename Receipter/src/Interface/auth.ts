@@ -5,13 +5,16 @@ export interface Login {
 }
 
 export interface LoginResponseTokenData {
-
-  refreshToken: string;
-  accessToken: string;
-  expiresIn: number;
-  tokenType: string;
-  createdAt: string; 
+  token: {
+    refreshToken: string;
+    accessToken: string;
+    expiresIn: number;
+    tokenType: string;
+    createdAt: string;
+  };
+  userName: string;
 }
+
 
 
 
