@@ -3,6 +3,7 @@
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 # hello huy, hello thanh
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
@@ -70,6 +71,14 @@ npm i zustand
 npm i @tanstack/react-query
 npm install tailwindcss @tailwindcss/vite
 npm install --save-dev @types/styled-components
+
+# Xóa thư mục node_modules và file package-lock.json
+Remove-Item -Recurse -Force node_modules
+Remove-Item -Force package-lock.json
+
+# Cài đặt lại bằng yarn
+yarn install
+
 
 ```
 
