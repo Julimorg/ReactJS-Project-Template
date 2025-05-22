@@ -53,7 +53,8 @@ const Dashboard = () => {
             icon={<Icons.SaleTicket style={{ color: "#29a36a" }} />}
             title="Bán vé"
             description="Tạo vé và bán cho khách hàng một cách nhanh chóng và hiệu quả"
-            buttonText="Đi đến bán vé"
+            buttonText ="Đi đến bán vé"
+            
           />
           <Card
             icon={<Icons.Calendar style={{ color: "#29a36a" }} />}
