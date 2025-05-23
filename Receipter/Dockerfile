@@ -3,8 +3,13 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
+<<<<<<< HEAD
 COPY package.json yarn.lock ./     
 RUN yarn install
+=======
+COPY package*.json ./
+RUN yarn
+>>>>>>> 6ad804dfb568729373b7421a2abb05e669c26b2e
 
 COPY . .
 RUN yarn build
