@@ -4,12 +4,13 @@ const TabWrapper = styled.div`
   display: flex;
   background: #e5e7eb;
   border-radius: 8px;
-  margin: 1rem 0;
+  margin: 0;
+  padding: 0.5rem;
 `;
 const Box = styled.div`
   border: 1px solid #514b4b;
   border-radius: 8px;
-  padding: 16px;
+  padding: 5px;
   background-color: #fff;
   flex: 1;
   text-align: center;
@@ -32,18 +33,19 @@ interface TabSwitcherProps {
 
 const TabSwitcher = ({ activeTab, onChange }: TabSwitcherProps) => {
   return (
-  <TabWrapper>
+  
     <Box>
-    <Tab active={activeTab === "QuanLyVe"} onClick={() => onChange("QuanLyVe")}>
-      Quản lý vé
-    </Tab>
+      <TabWrapper>
+        <Tab active={activeTab === "QuanLyVe"} onClick={() => onChange("QuanLyVe")}>
+          Quản lý vé
+        </Tab>
+
+        <Tab active={activeTab === "CaLamViec"} onClick={() => onChange("CaLamViec")}>
+          Ca làm việc
+        </Tab>
+        </TabWrapper>
     </Box>
-    <Box>
-    <Tab active={activeTab === "CaLamViec"} onClick={() => onChange("CaLamViec")}>
-      Ca làm việc
-    </Tab>
-    </Box>
-  </TabWrapper>
+
 
   );
 };

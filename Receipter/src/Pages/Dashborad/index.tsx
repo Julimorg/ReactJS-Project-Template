@@ -15,10 +15,11 @@ import { Icons } from '@/Components/Icons';
 import TicketTypeBox from "./Components/TicketTypeBox/TicketTypeBox";
 import InstructionBox from "./Components/InstructionBox/Instructionbox";
 import Card2 from "./Components/Card/Card2";
+import { useNavigate } from "react-router-dom";
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState("QuanLyVe");
-
+  const navigate = useNavigate();
   const banVeMoiSteps = [
     'Đi đến trang Bán vé từ menu chính',
     'Chọn loại vé: Vào cửa, Dịch vụ, Combo, Thẻ thành viên',
@@ -52,21 +53,23 @@ const Dashboard = () => {
           <Card
             icon={<Icons.SaleTicket style={{ color: "#29a36a" }} />}
             title="Bán vé"
-            description="Tạo vé và bán cho khách hàng một cách nhanh chóng và hiệu quả"
+            description="Bán cho khách hàng một cách nhanh chóng"
             buttonText ="Đi đến bán vé"
-            
+            onClick={() => navigate("/ticket")}
           />
           <Card
             icon={<Icons.Calendar style={{ color: "#29a36a" }} />}
             title="Ca làm việc"
             description="Quản lý và theo dõi hiệu suất làm việc theo từng ca"
             buttonText="Đi đến ca làm việc"
+            onClick={() => navigate("/shift")}
           />
           <Card
             icon={<Icons.Search style={{ color: "#29a36a" }} />}
             title="Tìm kiếm"
             description="Tìm kiếm cho khách hàng có nhu cầu"
             buttonText="Đi đến tìm kiếm"
+            onClick={() => navigate("/find-ticket")}
           />
         </CardContainer>
 
