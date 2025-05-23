@@ -5,7 +5,7 @@ interface ProductCardProps {
   imageUrl?: string;
   icon?: React.ReactNode;
   title?: string;
-  price: string;
+  price: number | string;
   onAdd?: () => void;
 }
 
