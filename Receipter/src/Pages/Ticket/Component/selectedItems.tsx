@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import ButtonText from '@/Components/ButtonText-H';
 import { Icons } from '@/Components/Icons';
+import { formatCurrency } from '@/Utils';
 
 type ActionType = 'increase' | 'decrease' | 'remove' | 'set';
 
@@ -13,6 +14,28 @@ type SelectedItemProps = {
 };
 
 const SelectedItem: React.FC<SelectedItemProps> = ({ title, price, quantity, onAction, type }) => {
+  const [inputValue, setInputValue] = useState(quantity.toString());
+
+  useEffect(() => {
+    setInputValue(quantity.toString());
+  }, [quantity]);
+
+  const validateAndSetQuantity = () => {
+    const num = parseInt(inputValue);
+    if (!isNaN(num) && num >= 1 && num <= 999) {
+      onAction('set', num);
+    } else {
+      setInputValue(quantity.toString());
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      validateAndSetQuantity();
+      (e.target as HTMLInputElement).blur();
+    }
+  };
+
   return (
     <li className="flex items-center justify-between w-full p-2 bg-gray-100 rounded-md gap-x-6">
       <div className="flex-1">
@@ -21,7 +44,7 @@ const SelectedItem: React.FC<SelectedItemProps> = ({ title, price, quantity, onA
       </div>
 
       <span className="mx-4 text-base font-semibold whitespace-nowrap">
-        {price.toLocaleString()} VNĐ
+        {formatCurrency(price)}
       </span>
 
       <div className="flex items-center mr-4 space-x-2">
@@ -40,13 +63,12 @@ const SelectedItem: React.FC<SelectedItemProps> = ({ title, price, quantity, onA
         <input
           type="number"
           min={1}
-          value={quantity}
-          onChange={(e) => {
-            const newQuantity = parseInt(e.target.value);
-            if (isNaN(newQuantity)) return;
-            onAction('set', newQuantity);
-          }}
-          className="w-12 text-center border border-gray-300 rounded-md"
+          max={999}
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          onBlur={validateAndSetQuantity}
+          onKeyDown={handleKeyDown}
+          className="w-12 text-center border border-gray-300 rounded-md no-spinner"
         />
 
         <ButtonText
@@ -65,7 +87,6 @@ const SelectedItem: React.FC<SelectedItemProps> = ({ title, price, quantity, onA
         }
         onClick={() => onAction('remove')}
         className="text-red-500 bg-transparent border-none hover:text-red-700"
-        aria-label="Xóa mục đã chọn"
       />
     </li>
   );

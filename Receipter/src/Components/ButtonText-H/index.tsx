@@ -9,7 +9,7 @@ interface ButtonTextProps {
 }
 
 const ButtonText: React.FC<ButtonTextProps> = ({ label, icon, onClick, selected, className }) => {
-  const defaultClass = `inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-semibold transition ${
+  const defaultClass = `inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-2xl font-semibold transition ${
     selected
       ? 'bg-green-100 text-black border-green-300'
       : 'bg-white text-gray-700 border-gray-300 hover:bg-green-200'
