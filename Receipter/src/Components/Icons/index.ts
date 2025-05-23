@@ -9,6 +9,7 @@ import SaleTicket from '@mui/icons-material/ConfirmationNumber';
 import Calendar from '@mui/icons-material/CalendarToday';
 import NumberOne from '@mui/icons-material/LooksOne';
 import NumberTwo from '@mui/icons-material/LooksTwo';
+import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
 import NumberThree from '@mui/icons-material/Looks3';
 
 
@@ -32,6 +33,7 @@ export const Icons = {
   NumberOne: NumberOne,
   NumberTwo: NumberTwo,
   NumberThree: NumberThree,
+  trash :DeleteForeverIcon
   
 
 };
