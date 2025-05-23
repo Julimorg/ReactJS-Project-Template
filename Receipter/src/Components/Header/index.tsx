@@ -38,34 +38,34 @@ const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className="flex items-center justify-between px-6 py-3 shadow-md bg-gradient-to-r from-green-900 to-green-700">
-      <div className="flex items-center gap-2">
+    <header className="fixed top-0 left-0 right-0 flex items-center justify-between px-6 py-6 shadow-md bg-gradient-to-r from-green-900 to-green-700 z-[1000]">
+      <div className="flex items-center gap-2 ml-3">
         <div className="flex items-center justify-center w-12 h-12 bg-black rounded-lg">
-          <span className="text-3xl font-bold text-pink-100">Z</span>
+          <span className="text-4xl font-bold text-pink-100">Z</span>
         </div>
-        <h1 className="text-3xl font-extrabold tracking-wide text-white">ZENTRY</h1>
+        <h1 className="text-4xl font-extrabold tracking-wide text-white">ZENTRY</h1>
       </div>
 
-      <div className="flex-1 mx-8">
+      <div className="flex-1 mx-2 ">
         <Icons.Menu
           mode="horizontal"
           theme="dark"
           selectedKeys={[selectedKey]}
-          className="flex justify-center text-white bg-transparent border-none"
+          className="flex justify-center gap-3 text-2xl text-white bg-transparent border-none"
           items={menuItems}
         />
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-14">
         <button
           onClick={handleLogout}
           className="flex items-center gap-1 text-white transition-transform hover:scale-110"
         >
-          <Icons.User style={{ fontSize: 25 }} />
-          <p>Nhân viên</p>
+          <Icons.User style={{ fontSize: 60 }} />
+          <p className="text-xl">Nhân viên</p>
         </button>
         <button onClick={handleLogout} className="text-white transition-transform hover:scale-110">
-          <Icons.Logout style={{ fontSize: 25 }} />
+          <Icons.Logout style={{ fontSize: 60 }} />
         </button>
       </div>
     </header>
