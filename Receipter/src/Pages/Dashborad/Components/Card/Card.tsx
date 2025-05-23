@@ -1,5 +1,5 @@
 import styled from "styled-components";
-// import { Button } from "@/components/button"; // Import button tùy chỉnh nếu bạn có
+// import { Button } from "@/components/button";
 
 interface CardProps {
   icon: React.ReactNode;
@@ -16,6 +16,7 @@ const CardWrapper = styled.div`
   text-align: center;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   flex: 1;
+  height: 100%;
 `;
 
 const IconWrapper = styled.div`
@@ -55,16 +56,16 @@ const StyledButton = styled.button`
   }
 `;
 
-const TicketCard = ({ icon, title, description, buttonText, onClick }: CardProps) => {
+const Card = ({ icon, title, description, buttonText, onClick, }: CardProps) => {
   return (
     <CardWrapper>
       <IconWrapper>{icon}</IconWrapper>
       <Title>{title}</Title>
       <Description>{description}</Description>
-      <StyledButton onClick={onClick}>{buttonText}</StyledButton>
+      <StyledButton onClick={onClick}>{buttonText}</StyledButton> 
     </CardWrapper>
   );
 };
 
 
-export default TicketCard;
+export default Card;

@@ -30,7 +30,7 @@ const StepItem = styled.li`
   margin-bottom: 0.25rem;
 `;
 
-const TicketInstructionBox: React.FC<TicketInstructionBoxProps> = ({ title, steps }) => {
+const InstructionBox: React.FC<TicketInstructionBoxProps> = ({ title, steps }) => {
   return (
     <Box>
       <Title>{title}</Title>
@@ -43,4 +43,4 @@ const TicketInstructionBox: React.FC<TicketInstructionBoxProps> = ({ title, step
   );
 };
 
-export default TicketInstructionBox;
+export default InstructionBox;
