@@ -2,7 +2,7 @@ import Login from '@/Auth/Login';
 import Logout from '@/Auth/LogOut';
 import Dashboard from '@/Pages/Dashborad';
 import FindTicket from '@/Pages/FindTicket/FindTicketPage';
-import Shift from '@/Pages/Shift';
+import Shift from '@/Pages/Shift/ShiftPage';
 import Ticket from '@/Pages/Ticket';
 import Report from '@/Pages/Report';
 import { Routes, Route} from 'react-router-dom';
