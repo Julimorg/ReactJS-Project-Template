@@ -25,25 +25,25 @@ const ComboCard: React.FC<ComboCardProps> = ({
   onAdd,
 }) => {
   return (
-    <div className="border rounded-lg p-3 flex flex-col justify-between relative shadow-sm bg-white w-full max-w-[30.75rem]">
+    <div className="border rounded-lg p-3 flex flex-col justify-between relative shadow-sm bg-white  w-[36rem] h-[20rem]">
       <div className="flex items-start justify-between mb-2">
-        <p className="text-sm font-bold">{title}</p>
+        <p className="text-2xl text-gray-800 ">{title}</p>
         {discountText && (
-          <div className="px-2 py-1 text-xs font-semibold text-white bg-green-500 rounded">
+          <div className="px-2 py-1 text-[1rem] font-semibold text-white bg-green-500 rounded">
             {discountText}
           </div>
         )}
       </div>
 
-      <div className="flex items-center justify-center w-full h-20 mb-2 overflow-hidden rounded-md bg-gray-50">
+      <div className="flex items-center justify-center w-full h-[7rem] mb-2 overflow-hidden rounded-md bg-gray-50">
         {icon ? (
           icon
         ) : imageUrl ? (
           <img
             src={imageUrl}
             alt={title || 'combo image'}
-            width={100}
-            height={80}
+            width={600}
+            height={200}
             style={{ objectFit: 'contain' }}
           />
         ) : (
@@ -51,21 +51,26 @@ const ComboCard: React.FC<ComboCardProps> = ({
         )}
       </div>
 
-      {description && <p className="text-xs text-gray-600">{description}</p>}
-
-      <div className="flex items-center justify-between mt-auto">
-        <div>
-          <p className="text-xs text-gray-400 line-through">{oldPrice}</p>
-          <p className="text-sm font-semibold text-green-600">{newPrice}</p>
+      <div className="flex items-start justify-between gap-4 mt-auto">
+        <div className="flex items-start flex-1">
+          {description && <p className="text-[1.5rem] text-gray-600 leading-snug">{description}</p>}
         </div>
-        {onAdd && (
-          <button
-            onClick={onAdd}
-            className="flex items-center justify-center transition bg-green-500 rounded-full w-14 h-14 hover:bg-green-600"
-          >
-            <Icons.PlusProduct className="text-[2rem]" />
-          </button>
-        )}
+
+        <div className="flex flex-col items-end justify-between h-full">
+          <div className="mb-2 text-right">
+            <p className="text-xl font-bold text-gray-400 line-through">{oldPrice}</p>
+            <p className="text-xl font-bold text-green-600">{newPrice}</p>
+          </div>
+
+          {onAdd && (
+            <button
+              onClick={onAdd}
+              className="flex items-center justify-center transition bg-green-500 rounded-full w-14 h-14 hover:bg-green-600"
+            >
+              <Icons.PlusProduct className="text-[2rem]" />
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
