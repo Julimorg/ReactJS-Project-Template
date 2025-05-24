@@ -16,9 +16,10 @@ import TicketTypeBox from "./Components/TicketTypeBox/TicketTypeBox";
 import InstructionBox from "./Components/InstructionBox/Instructionbox";
 import Card2 from "./Components/Card/Card2";
 import { useNavigate } from "react-router-dom";
+import { Box } from "@mui/material";
 
 const Dashboard = () => {
-  const [activeTab, setActiveTab] = useState("QuanLyVe");
+  const [activeTab, setActiveTab] = useState("QuanLyVe"); 
   const navigate = useNavigate();
   const banVeMoiSteps = [
     'Đi đến trang Bán vé từ menu chính',
@@ -77,7 +78,15 @@ const Dashboard = () => {
         <TabSwitcher activeTab={activeTab} onChange={setActiveTab} />
 
         {activeTab === "QuanLyVe" ? (
-          <Container>
+          <Box
+            sx={{
+              backgroundColor: "#f9f9f9",
+              padding: 4,
+              borderRadius: 2,
+              // boxShadow: 2,
+              mt: 4,
+            }}
+          >
             <div className="flex justify-between gap-4 mb-6">
               <div className="w-1/2">
                 <InstructionBox title="Bán vé mới" steps={banVeMoiSteps} />
@@ -91,26 +100,26 @@ const Dashboard = () => {
             <div className="grid grid-cols-2 gap-4">
               <TicketTypeBox
                 title="Vé vào cửa"
-                description="Vé cơ bản cho phép khách hàng vào khu vực. Có các loại: tiêu chuẩn, VIP, và ưu tiên. Giá vé có thể thay đổi vào cuối tuần và ngày lễ."
+                description="Vé cơ bản cho phép khách hàng vào khu vực..."
               />
               <TicketTypeBox
                 title="Vé dịch vụ"
-                description="Dành cho các dịch vụ đơn lẻ như công viên nước, khu trò chơi mạo hiểm, khu trò chơi trẻ em. Tùy chọn theo khung giờ và khu vực."
+                description="Dành cho các dịch vụ đơn lẻ như công viên nước..."
               />
               <TicketTypeBox
                 title="Vé combo"
-                description="Kết hợp nhiều dịch vụ với giá ưu đãi. Bao gồm các gói như: Gia đình, Mạo hiểm, Trọn gói, hay Ngày vui trọn vẹn."
+                description="Kết hợp nhiều dịch vụ với giá ưu đãi..."
               />
               <TicketTypeBox
                 title="Thẻ thành viên"
-                description="Thẻ hàng tháng hoặc hàng năm cho khách hàng thường xuyên. Cung cấp lợi ích đặc biệt và giảm giá cho người dùng thẻ."
+                description="Thẻ hàng tháng hoặc hàng năm cho khách hàng thường xuyên..."
               />
             </div>
-          </Container>
+          </Box>
         ) : (
           <GuideBox>
-            <h3>Ca làm việc</h3>
-            <p>Hệ thống quản lý ca làm việc giúp theo dõi thời gian làm việc của nhân viên, hiệu suất bán hàng và tạo báo cáo chi tiết cho từng ca</p>
+            <h3 className="text-lg font-semibold mb-4">Ca làm việc</h3>
+            <p className="text-lg mb-4">Hệ thống quản lý ca làm việc giúp theo dõi thời gian làm việc của nhân viên, hiệu suất bán hàng và tạo báo cáo chi tiết cho từng ca</p>
 
             <div className="flex justify-between gap-1">
               <div className="w-full sm:w-1/2 lg:w-1/3">
