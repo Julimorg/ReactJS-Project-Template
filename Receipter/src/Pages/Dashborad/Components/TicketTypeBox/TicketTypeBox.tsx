@@ -18,6 +18,8 @@ const Box = styled.div`
 const Title = styled.h4`
   font-weight: 600;
   margin-bottom: 0.5rem;
+  font-size: 1rem;
+
 `;
 
 const Description = styled.p`
