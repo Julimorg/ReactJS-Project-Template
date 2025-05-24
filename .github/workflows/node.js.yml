@@ -5,7 +5,8 @@ name: Node.js CI
 
 on:
   push:
-    branches: ["master", "Fong", "Huy", "Nam", "Testing"]
+    branches: ["master"]
+    # , "Fong", "Huy", "Nam", "Testing"
   # pull_request:
   #   branches: ["master"]
 
@@ -15,7 +16,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20.x,22.x]
+        node-version: [20.x]
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
