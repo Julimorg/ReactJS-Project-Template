@@ -17,7 +17,7 @@ const CardWrapper = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-`;
+  `;
 
 const IconWrapper = styled.div`
   font-size: 36px;
