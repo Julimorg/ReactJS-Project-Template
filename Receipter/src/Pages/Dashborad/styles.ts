@@ -37,7 +37,8 @@ export const SectionTitle = styled.h2`
 `;
 
 export const GuideBox = styled.div`
-  background-color: #f9fafb;
+  background-color: #f9f9f9;
   padding: 1rem;
   border-radius: 8px;
+  margin-top: 2rem;
 `;

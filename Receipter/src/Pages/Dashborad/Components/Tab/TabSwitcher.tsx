@@ -24,6 +24,7 @@ const Tab = styled.button<{ active: boolean }>`
   border-radius: 8px;
   border: none;
   cursor: pointer;
+  /* font-size: 2rem; */
 `;
 
 interface TabSwitcherProps {
