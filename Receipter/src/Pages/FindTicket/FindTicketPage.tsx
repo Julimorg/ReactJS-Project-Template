@@ -12,10 +12,9 @@ const FindTicket: React.FC = () => {
   //? --- parameter declared ---
   const location = useLocation();
 
-
   //? --- React Hook declared ---
   const [isSearched, setIsSearched] = useState(false);
-  const [searchValue, setSearchValue] = useState("");
+  const [searchValue, setSearchValue] = useState('');
   const [error, setIsError] = useState(false);
 
   //? --- Logic Function Declared
@@ -28,16 +27,15 @@ const FindTicket: React.FC = () => {
     }
   };
 
-
   return (
     <>
-      <Navbar />
+      {/* <Navbar /> */}
       <div className="find-ticket-container  ml-[2rem] mt-[1rem] ">
         <TextBigTitle $fontSize="30px" title="Tìm Kiếm Vé" />
 
         {/* Search Modal */}
         <div className="search-container flex gap-[5em] border-b-[1px] border-solid border-[#333333]/20 pb-[1rem] mr-[2rem]">
-          <SearchTicket searchValue={searchValue} setSearchValue={setSearchValue} error = {error} />
+          <SearchTicket searchValue={searchValue} setSearchValue={setSearchValue} error={error} />
           <ButtonTextOnly
             title="Tìm kiếm"
             $fontSize="20px"
@@ -57,12 +55,13 @@ const FindTicket: React.FC = () => {
           ) : isSearched ? (
             <DataContainer />
           ) : (
-            <TextBigTitle 
-            $fontSize="30px" 
-            $color ="#d9d9d9"
-            $fontWeight='300'
-            $textalign='center'
-            title="Vui lòng nhập thông tin tìm kiếm"  />
+            <TextBigTitle
+              $fontSize="30px"
+              $color="#d9d9d9"
+              $fontWeight="300"
+              $textalign="center"
+              title="Vui lòng nhập thông tin tìm kiếm"
+            />
           )}
         </div>
       </div>

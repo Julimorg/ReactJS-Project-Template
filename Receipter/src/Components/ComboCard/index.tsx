@@ -10,7 +10,7 @@ interface ComboCardProps {
   description?: string;
   oldPrice: string;
   newPrice: string;
-  discountText?: string;
+  discountText?: number;
   onAdd?: () => void;
 }
 
@@ -67,7 +67,7 @@ const ComboCard: React.FC<ComboCardProps> = ({
               onClick={onAdd}
               className="flex items-center justify-center transition bg-green-500 rounded-full w-14 h-14 hover:bg-green-600"
             >
-              <Icons.PlusProduct className="text-[2rem]" />
+              <Icons.PlusProduct className="text-[2rem] text-white" />
             </button>
           )}
         </div>

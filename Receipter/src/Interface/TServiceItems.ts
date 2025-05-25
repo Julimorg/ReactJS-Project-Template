@@ -11,6 +11,7 @@ export type TServiceItem = {
   discount_price: number;
   service_type: string;
   image: string;
+ is_Combo: boolean;
 };
 
 export type TServiceListResponse = {
