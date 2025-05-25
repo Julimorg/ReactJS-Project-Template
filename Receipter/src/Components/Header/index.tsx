@@ -17,23 +17,68 @@ const Navbar: React.FC = () => {
   const menuItems = [
     {
       key: 'dashboard',
-      label: <Link to="/dashboard">Hướng dẫn</Link>,
+      label: (
+        <Link
+          to="/dashboard"
+          className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
+            selectedKey === 'dashboard' ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
+          }`}
+        >
+          Hướng dẫn
+        </Link>
+      ),
     },
     {
       key: 'ticket',
-      label: <Link to="/ticket">Vé</Link>,
+      label: (
+        <Link
+          to="/ticket"
+          className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
+            selectedKey === 'ticket' ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
+          }`}
+        >
+          Vé
+        </Link>
+      ),
     },
     {
       key: 'find-ticket',
-      label: <Link to="/find-ticket">Tìm Kiếm</Link>,
+      label: (
+        <Link
+          to="/find-ticket"
+          className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
+            selectedKey === 'find-ticket' ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
+          }`}
+        >
+          Tìm Kiếm
+        </Link>
+      ),
     },
     {
       key: 'shift',
-      label: <Link to="/shift">Ca làm việc</Link>,
+      label: (
+        <Link
+          to="/shift"
+          className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
+            selectedKey === 'shift' ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
+          }`}
+        >
+          Ca làm việc
+        </Link>
+      ),
     },
     {
       key: 'report',
-      label: <Link to="/report">Báo cáo</Link>,
+      label: (
+        <Link
+          to="/report"
+          className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
+            selectedKey === 'report' ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
+          }`}
+        >
+          Báo cáo
+        </Link>
+      ),
     },
   ];
 
@@ -46,14 +91,12 @@ const Navbar: React.FC = () => {
         <h1 className="text-4xl font-extrabold tracking-wide text-white">ZENTRY</h1>
       </div>
 
-      <div className="flex-1 mx-2 ">
-        <Icons.Menu
-          mode="horizontal"
-          theme="dark"
-          selectedKeys={[selectedKey]}
-          className="flex justify-center gap-3 text-2xl text-white bg-transparent border-none"
-          items={menuItems}
-        />
+      <div className="flex-1 mx-2">
+        <nav className="flex justify-center gap-4 text-xl text-white">
+          {menuItems.map(({ key, label }) => (
+            <div key={key}>{label}</div>
+          ))}
+        </nav>
       </div>
 
       <div className="flex items-center gap-14">

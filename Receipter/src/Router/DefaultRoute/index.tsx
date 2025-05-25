@@ -1,25 +1,38 @@
+import { Routes, Route, Outlet } from 'react-router-dom';
 import Login from '@/Auth/Login';
 import Logout from '@/Auth/LogOut';
 import Dashboard from '@/Pages/Dashborad';
 import FindTicket from '@/Pages/FindTicket/FindTicketPage';
+import DetailTicket from '@/Pages/DetailTicket/DetailTicketPage';
 import Shift from '@/Pages/Shift';
 import Ticket from '@/Pages/Ticket';
 import Report from '@/Pages/Report';
-import { Routes, Route} from 'react-router-dom';
-import DetailTicket from '@/Pages/DetailTicket/DetailTicketPage';
+import Navbar from '@/Components/Header';
 
 const DefaultRouter = () => {
+  const LayoutWithNavbar = () => (
+    <>
+      <Navbar />
+      <main className="p-4 mb-[1rem] mt-[6rem]">
+        <Outlet />
+      </main>
+    </>
+  );
+
   return (
     <Routes>
       <Route path="/" element={<Login />} />
       <Route path="/logout" element={<Logout />} />
-      <Route path="/dashboard" element={<Dashboard />} />
-      <Route path="/ticket" element={<Ticket />} />
-      <Route path="/find-ticket" element={<FindTicket />}>
-        <Route path="detail-ticket/:contractID" element={<DetailTicket/>} />
+{/* -------------------------------------------------------------------------------------- */}
+      <Route element={<LayoutWithNavbar />}>
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/ticket" element={<Ticket />} />
+        <Route path="/find-ticket" element={<FindTicket />}>
+          <Route path="detail-ticket/:contractID" element={<DetailTicket />} />
+        </Route>
+        <Route path="/shift" element={<Shift />} />
+        <Route path="/report" element={<Report />} />
       </Route>
-      <Route path="/shift" element={<Shift />} />
-      <Route path="/report" element={<Report />} />
     </Routes>
   );
 };
