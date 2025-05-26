@@ -10,6 +10,7 @@ interface TextFieldProps {
   backgroundColor?: string;
   fontSize?: string | number;
   border?: string | number;
+  placeholderColor?: string;
 }
 
 const TextFieldText: React.FC<TextFieldProps> = ({
@@ -21,18 +22,35 @@ const TextFieldText: React.FC<TextFieldProps> = ({
   height,
   backgroundColor,
   fontSize,
-  border
+  border,
+  placeholderColor
 }) => {
   const inputStyle: React.CSSProperties = {
     width: width || '100%',
     height: height || 32,
     backgroundColor: backgroundColor || 'transparent',
     fontSize: fontSize || 14,
-    border: border || '1px solid #d9d9d9'
+    border: border || '1px solid #d9d9d9',
   };
-
   return (
-    <Input type={type} placeholder={title} value={value} onChange={onChange} style={inputStyle} />
+    <>
+      <style>
+        {`
+          .custom-placeholder::placeholder {
+            color: ${placeholderColor || '#d9d9d9'};
+            opacity: 1;
+          }
+        `}
+      </style>
+      <Input
+        type={type}
+        placeholder={title}
+        value={value}
+        onChange={onChange}
+        style={inputStyle}
+        className="custom-placeholder"
+      />
+    </>
   );
 };
 
