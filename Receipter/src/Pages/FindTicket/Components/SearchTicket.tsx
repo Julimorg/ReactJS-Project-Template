@@ -10,22 +10,17 @@ const SearchTicket: React.FC<SearchTicketProps> = ({ searchValue, setSearchValue
     console.log(searchValue);
     return (
         <>
-            {error ?
-                (<TextField title="Tìm kiếm vé"
-                    width="50rem"
-                    height="4rem"
-                    fontSize="20px"
-                    border="1px solid red"
-                    value={searchValue}
-                    onChange={(e) => setSearchValue(e.target.value)}
-                />) :
-                (<TextField title="Tìm kiếm vé"
-                    width="50rem"
-                    height="4rem"
-                    fontSize="20px"
-                    value={searchValue}
-                    onChange={(e) => setSearchValue(e.target.value)}
-                />)}
+            <TextField 
+                title={error ? "Vui lòng không bỏ trống thông tin": "Tìm kiếm vé"}
+                width="50rem"
+                height="4rem"
+                fontSize="20px"
+                border={error ? "1px solid red" : "1px solid #d9d9d9"}
+                placeholderColor= {error ? "#CD5C5C" : "#d9d9d9"}
+                value={searchValue}
+                onChange={(e) => setSearchValue(e.target.value)}
+            />
+
         </>
     )
 }

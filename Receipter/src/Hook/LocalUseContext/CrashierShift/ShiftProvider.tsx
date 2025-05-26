@@ -1,0 +1,43 @@
+// ShiftProvider.tsx
+import React, { useState, useEffect } from 'react';
+import { ShiftContext, ShiftContextType } from './ShiftContext';
+
+const ShiftProvider = ({ children }: { children: React.ReactNode }) => {
+  const [shiftState, setShiftState] = useState(() => {
+    const saved = localStorage.getItem('shiftState');
+    return saved
+      ? JSON.parse(saved)
+      : { checkOffShift: false, checkOnShift: true, timeShift: '' };
+  });
+
+  useEffect(() => {
+    localStorage.setItem('shiftState', JSON.stringify(shiftState));
+  }, [shiftState]);
+
+  const setCheckOffShift = (value: boolean) =>
+    setShiftState((prev) => ({ ...prev, checkOffShift: value }));
+  const setCheckOnShift = (value: boolean) =>
+    setShiftState((prev) => ({ ...prev, checkOnShift: value }));
+  const setTimeShift = (value: string) =>
+    setShiftState((prev) => ({ ...prev, timeShift: value }));
+
+  const resetShift = () => {
+    const initialState = { checkOffShift: false, checkOnShift: true, timeShift: '' };
+    setShiftState(initialState);
+    localStorage.removeItem('shiftState'); // Xóa key shiftState khỏi localStorage
+  };
+
+  const value: ShiftContextType = {
+    checkOffShift: shiftState.checkOffShift,
+    setCheckOffShift,
+    checkOnShift: shiftState.checkOnShift,
+    setCheckOnShift,
+    timeShift: shiftState.timeShift,
+    setTimeShift,
+    resetShift,
+  };
+
+  return <ShiftContext.Provider value={value}>{children}</ShiftContext.Provider>;
+};
+
+export default ShiftProvider;

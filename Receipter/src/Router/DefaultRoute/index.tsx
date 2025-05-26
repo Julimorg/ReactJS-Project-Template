@@ -3,11 +3,11 @@ import Login from '@/Auth/Login';
 import Logout from '@/Auth/LogOut';
 import Dashboard from '@/Pages/Dashborad';
 import FindTicket from '@/Pages/FindTicket/FindTicketPage';
-import DetailTicket from '@/Pages/DetailTicket/DetailTicketPage';
-import Shift from '@/Pages/Shift';
+import Shift from '@/Pages/Shift/ShiftPage';
 import Ticket from '@/Pages/Ticket';
 import Report from '@/Pages/Report';
 import Navbar from '@/Components/Header';
+import DetailTicketPage from '@/Pages/DetailTicket/DetailTicketPage';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -23,12 +23,12 @@ const DefaultRouter = () => {
     <Routes>
       <Route path="/" element={<Login />} />
       <Route path="/logout" element={<Logout />} />
-{/* -------------------------------------------------------------------------------------- */}
+      {/* -------------------------------------------------------------------------------------- */}
       <Route element={<LayoutWithNavbar />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/ticket" element={<Ticket />} />
         <Route path="/find-ticket" element={<FindTicket />}>
-          <Route path="detail-ticket/:contractID" element={<DetailTicket />} />
+          <Route path="detail-ticket/:contractID" element={<DetailTicketPage />} />
         </Route>
         <Route path="/shift" element={<Shift />} />
         <Route path="/report" element={<Report />} />
