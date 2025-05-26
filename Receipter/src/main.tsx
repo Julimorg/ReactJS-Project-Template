@@ -10,20 +10,23 @@ import './i18n';
 import 'flag-icon-css/css/flag-icons.min.css';
 
 import { App as AntdApp } from 'antd';
+import GlobalProvider from './Hook/GlobalProviderContext/GlobalProviderContext';
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
     <ReactQueryProvider>
-      <AntdApp>
-        <App />
-        <ToastContainer
-          theme="light"
-          position="top-right"
-          autoClose={3000}
-          closeOnClick
-          pauseOnHover={false}
-        />
-      </AntdApp>
+      <GlobalProvider>
+        <AntdApp>
+          <App />
+          <ToastContainer
+            theme="light"
+            position="top-right"
+            autoClose={3000}
+            closeOnClick
+            pauseOnHover={false}
+          />
+        </AntdApp>
+      </GlobalProvider>
     </ReactQueryProvider>
   </React.StrictMode>
 );
