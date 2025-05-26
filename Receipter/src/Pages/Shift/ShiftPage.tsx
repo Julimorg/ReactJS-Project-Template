@@ -27,7 +27,7 @@ const ShiftPage: React.FC = () => {
         <div className="shift-title mt-[2rem] l-[10rem] border-b-[1px] border-solid border-[#d9d9d9] mb-[20px]">
           <TextBigTitle
             $fontSize="30px"
-            title={checkOnShift ? 'Bắt đầu ca làm' : 'Kết thúc ca làm'}
+            title={checkOnShift ? 'Bắt đầu ca làm' : (checkOffShift ? "Kết thúc ca" : "Đã bắt đầu ca" )}
             $textalign="center"
           />
           <p className="text-xl font-bold m-5 ml-[30rem]">
