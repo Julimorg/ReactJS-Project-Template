@@ -1,4 +1,5 @@
 import { Icons } from '@/Components/Icons';
+import { useShiftContext } from '@/Hook/LocalUseContext/CrashierShift/ShiftContext';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 
 /**
@@ -7,11 +8,16 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-
+  const { checkOffShift, resetShift } = useShiftContext();
   const selectedKey = location.pathname.split('/')[1] || 'dashboard';
 
   const handleLogout = () => {
-    navigate('/logout');
+    if (!checkOffShift) {
+      alert("Bạn cần kết thúc ca làm trước khi đăng xuất.");
+    } else {
+      resetShift();
+      navigate('/logout');
+    }
   };
 
   const menuItems = [
