@@ -8,19 +8,21 @@ import { formattedTime } from '@/Utils';
 import { useShiftContext } from '@/Hook/LocalUseContext/CrashierShift/ShiftContext';
 
 const ShiftPage: React.FC = () => {
-  const { timeShift, setTimeShift, checkOnShift, setCheckOnShift, checkOffShift, setCheckOffShift } =
+  const { timeOnShift, setTimeOffShift, timeOffShift, setTimeOnShift, checkOnShift, setCheckOnShift, checkOffShift, setCheckOffShift } =
     useShiftContext();
 
   function handleShiftOnWork() {
-    setTimeShift(formattedTime);
+    setTimeOnShift(formattedTime);
     setCheckOnShift(false);
   }
 
   function handleShiftOffWork() {
+    setTimeOffShift(formattedTime);
     setCheckOffShift(true);
   }
   function shift(){
-    console.log(timeShift)
+    console.log(timeOnShift);
+    console.log(timeOffShift);
   }
   shift();
 
@@ -35,13 +37,13 @@ const ShiftPage: React.FC = () => {
             $textalign="center"
           />
           <p className="text-2xl font-bold m-5 ml-[20rem]">
-            Ca làm: {timeShift || 'Chưa bắt đầu'}
+            Ca làm: {timeOnShift || 'Chưa bắt đầu'}
           </p>
           <p className="text-2xl font-bold m-5 ml-[20rem]">
             Thu Ngân: {checkOnShift ? '' : 'Fong Tran'}
           </p>
           {checkOffShift && (
-            <p className="text-2xl font-bold m-5 ml-[20rem]">Bạn đã kết thúc vào {timeShift}</p>
+            <p className="text-2xl font-bold m-5 ml-[20rem]">Kế thúc: {timeOffShift}</p>
           )}
         </div>
         <div className="shift-data">

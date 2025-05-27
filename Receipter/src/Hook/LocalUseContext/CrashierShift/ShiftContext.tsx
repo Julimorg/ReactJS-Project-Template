@@ -1,4 +1,4 @@
-// ShiftContext.tsx
+
 import { createContext, useContext } from 'react';
 
 export interface ShiftContextType {
@@ -6,8 +6,10 @@ export interface ShiftContextType {
   setCheckOffShift: (value: boolean) => void;
   checkOnShift: boolean;
   setCheckOnShift: (value: boolean) => void;
-  timeShift: string;
-  setTimeShift: (value: string) => void;
+  timeOnShift: string;
+  setTimeOnShift: (value: string) => void;
+  timeOffShift: string;
+  setTimeOffShift: (value: string) => void;
   resetShift: () => void; 
 }
 
