@@ -8,7 +8,7 @@ export interface ShiftContextType {
   setCheckOnShift: (value: boolean) => void;
   timeShift: string;
   setTimeShift: (value: string) => void;
-  resetShift: () => void; // Thêm resetShift vào interface
+  resetShift: () => void; 
 }
 
 export const ShiftContext = createContext<ShiftContextType | null>(null);
