@@ -19,6 +19,10 @@ const ShiftPage: React.FC = () => {
   function handleShiftOffWork() {
     setCheckOffShift(true);
   }
+  function shift(){
+    console.log(timeShift)
+  }
+  shift();
 
   return (
     <>
@@ -30,14 +34,14 @@ const ShiftPage: React.FC = () => {
             title={checkOnShift ? 'Bắt đầu ca làm' : (checkOffShift ? "Kết thúc ca" : "Đã bắt đầu ca" )}
             $textalign="center"
           />
-          <p className="text-xl font-bold m-5 ml-[30rem]">
+          <p className="text-2xl font-bold m-5 ml-[20rem]">
             Ca làm: {timeShift || 'Chưa bắt đầu'}
           </p>
-          <p className="text-xl font-bold m-5 ml-[30rem]">
+          <p className="text-2xl font-bold m-5 ml-[20rem]">
             Thu Ngân: {checkOnShift ? '' : 'Fong Tran'}
           </p>
           {checkOffShift && (
-            <p className="text-xl font-bold m-5 ml-[30rem]">Bạn đã kết thúc ca làm</p>
+            <p className="text-2xl font-bold m-5 ml-[20rem]">Bạn đã kết thúc vào {timeShift}</p>
           )}
         </div>
         <div className="shift-data">
