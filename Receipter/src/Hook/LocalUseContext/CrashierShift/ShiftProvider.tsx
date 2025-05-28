@@ -16,15 +16,21 @@ const ShiftProvider = ({ children }: { children: React.ReactNode }) => {
 
   const setCheckOffShift = (value: boolean) =>
     setShiftState((prev) => ({ ...prev, checkOffShift: value }));
+  
   const setCheckOnShift = (value: boolean) =>
     setShiftState((prev) => ({ ...prev, checkOnShift: value }));
-  const setTimeShift = (value: string) =>
-    setShiftState((prev) => ({ ...prev, timeShift: value }));
+
+  const setTimeOnShift = (value: string) =>
+    setShiftState((prev) => ({ ...prev, timeOnShift: value }));
+
+  const setTimeOffShift = (value: string) =>
+    setShiftState((prev) => ({ ...prev, timeOffShift: value }));
+  
 
   const resetShift = () => {
-    const initialState = { checkOffShift: false, checkOnShift: true, timeShift: '' };
+    const initialState = { checkOffShift: false, checkOnShift: true};
     setShiftState(initialState);
-    localStorage.removeItem('shiftState'); // Xóa key shiftState khỏi localStorage
+    localStorage.removeItem('shiftState'); 
   };
 
   const value: ShiftContextType = {
@@ -32,8 +38,10 @@ const ShiftProvider = ({ children }: { children: React.ReactNode }) => {
     setCheckOffShift,
     checkOnShift: shiftState.checkOnShift,
     setCheckOnShift,
-    timeShift: shiftState.timeShift,
-    setTimeShift,
+    timeOnShift: shiftState.timeOnShift,
+    setTimeOnShift,
+    timeOffShift: shiftState.timeOffShift,
+    setTimeOffShift,
     resetShift,
   };
 

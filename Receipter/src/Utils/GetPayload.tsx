@@ -7,8 +7,7 @@ export function getBookingPayload(selectedItems: BookingItem[], userInfo: UserIn
       service_id: item.item_id,
       quantity: item.quantity,
       price: item.price,
-      customerType: item.type === 'Người lớn' ? 'ADULT' : 'CHILDREN',
-      
+      // customerType: item.type === 'Người lớn' ? 'ADULT' : 'CHILDREN',
     })),
     ...(userInfo.name && { customer_name: userInfo.name }),
     ...(userInfo.phone && { customer_phone_number: userInfo.phone }),
@@ -18,3 +17,4 @@ export function getBookingPayload(selectedItems: BookingItem[], userInfo: UserIn
 
   return payload;
 }
+

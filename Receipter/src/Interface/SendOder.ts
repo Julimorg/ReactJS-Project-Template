@@ -5,7 +5,7 @@ export type  ServiceItem ={
   service_id: string;
   quantity: number;
   price: number;
-  customerType: CustomerType;
+  customerType?: CustomerType;
 }
 
 export type  OrderPayload= {
