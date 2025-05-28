@@ -4,39 +4,56 @@ import cashimg from '@/Image/cash.jpg';
 import momo from '@/Image/momo.png';
 import { useState } from 'react';
 import { useAuthStore } from '@/Store/auth';
+import { useOrderResponseStore } from '@/Store/OderResponseStore';
+import { useOrderSuccess } from '../Hook/useOrderSuccess';
+import { log } from 'console';
 
 const PayInfo: React.FC = () => {
-  const { selectedItems, totalPrice, userInfo, bookingTime, clearBooking } = useBookingStore();
+  const { orderResponse } = useOrderResponseStore();
+
+  const { clearOrderResponse } = useOrderResponseStore();
 
   const [selectedMethod, setSelectedMethod] = useState<'cash' | 'momo'>('cash');
   const staff = useAuthStore((state) => state.userName);
+  const { mutate: confirmOrder } = useOrderSuccess({
+    onSuccess: () => {
+      alert('Thanh toán thành công');
+
+      clearOrderResponse();
+    },
+    onError: () => {
+      alert('Thanh toán thất bại');
+    },
+  });
+
   const handlePayment = () => {
-    // api payment
-
-    clearBooking();
+    if (!orderResponse?.cart_id) {
+      alert('Không tìm thấy mã đơn hàng!');
+      return;
+    }
+    confirmOrder({ cart_id: orderResponse.cart_id, method: selectedMethod });
   };
-
   return (
     <div className="max-w-2xl p-6 mx-auto mt-6 bg-white shadow-md">
       <h2 className="mb-4 text-2xl font-bold">THÔNG TIN THANH TOÁN</h2>
       <div className="flex items-center justify-between mb-4 text-xl">
         <div>
           <p>
-            <strong>Khách hàng:</strong> {userInfo.name}
+            <strong>Khách hàng:</strong> {orderResponse?.customer_name}
           </p>
           <p>
-            <strong>Sđt:</strong> {userInfo.phone}
+            <strong>Sđt:</strong> {orderResponse?.customer_phone_number}
           </p>
           <p>
-            <strong>Email:</strong> {userInfo.email}
+            <strong>Email:</strong> {orderResponse?.customer_email}
           </p>
         </div>
         <div>
           <p>
-            <strong>Nhân viên:</strong> {staff}
+            <strong>Nhân viên:</strong> {orderResponse?.receipter_name}
           </p>
           <p>
-            <strong>Thời gian đặt vé:</strong> {bookingTime}
+            <strong>Thời gian đặt vé:</strong> {orderResponse?.create_at}
           </p>
         </div>
       </div>
@@ -44,21 +61,21 @@ const PayInfo: React.FC = () => {
       <table className="w-full mb-6">
         <thead>
           <tr className="text-left border-b">
-            <th className="py-2 ">STT</th>
-            <th>Tên vé</th>
+            <th className="py-2">STT</th>
+            <th>Tên dịch vụ</th>
             <th>Khách</th>
             <th>Số lượng</th>
             <th>Giá</th>
           </tr>
         </thead>
         <tbody>
-          {selectedItems.map((item, index) => (
-            <tr key={`${item.title}-${item.type}`} className="border-b ">
+          {orderResponse?.services.map((item, index) => (
+            <tr key={index} className="border-b">
               <td className="py-2">{index + 1}</td>
-              <td>{item.title}</td>
-              <td>{item.type}</td>
+              <td>{item.name}</td>
+              <td>{item.customer_type === 'ADULT' ? 'Người lớn' : 'Trẻ em'}</td>
               <td>{item.quantity}</td>
-              <td>{formatCurrency(item.price)}</td>
+              <td>{item.price}</td>
             </tr>
           ))}
         </tbody>
@@ -66,7 +83,7 @@ const PayInfo: React.FC = () => {
 
       <div className="flex items-center justify-between pt-4 text-xl font-semibold border-t">
         <span>Tổng cộng:</span>
-        <span>{formatCurrency(totalPrice)}</span>
+        <span>{orderResponse?.total_price || 0}</span>
       </div>
 
       {/* Phương thức thanh toán */}

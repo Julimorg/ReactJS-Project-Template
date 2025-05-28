@@ -8,8 +8,8 @@ interface ComboCardProps {
   icon?: React.ReactNode;
   title: string;
   description?: string;
-  oldPrice: string;
-  newPrice: string;
+  oldPrice: number;
+  newPrice: number;
   discountText?: number;
   onAdd?: () => void;
 }

@@ -10,12 +10,12 @@ import Loading from '@/Components/Loading';
 import TextBigTitle from '@/Components/TextBigTitle/TextBigTitle';
 import SelectedItem from './Component/selectedItems';
 import UserForm from './Component/userForm';
-import { formatCurrency } from '@/Utils';
 import { useBookingStore } from '@/Store/BookingStore';
 import { useNavigate } from 'react-router-dom';
 import { useSendOrder } from './Hook/useSendOder';
 import { getBookingPayload } from '@/Utils/GetPayload';
 import { log } from 'console';
+import { useOrderResponseStore } from '@/Store/OderResponseStore';
 
 const CurrentTime: React.FC = () => {
   const time = useCurrentTime();
@@ -28,10 +28,13 @@ const Ticket: React.FC = () => {
   const [selectedType, setSelectedType] = useState<'Người lớn' | 'Trẻ em'>('Người lớn');
   const selectedParam = selectedType === 'Trẻ em' ? 'CHILDREN' : 'ADULT';
   const { data, isLoading } = useService('0196cce9-cadf-7881-894d-b4a5ac0889ff', selectedParam);
+  {
+    /* fetch ngôn ngữ + hàm convert sang tiền VND*/
+  }
   const [userInfo, setUserInfo] = useState({ name: '', phone: '', email: '' });
   const time = useCurrentTime();
   const services: TServiceItem[] = Array.isArray(data) ? data : [];
-
+  const setOderResponse = useOrderResponseStore((state) => state.setOrderResponse);
   const [selectItems, setselectItems] = useState<
     {
       item_id: string;
@@ -126,7 +129,7 @@ const Ticket: React.FC = () => {
   };
 
   const totalPrice = selectItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const handleOrder = () => {
+  const handleOrder = async () => {
     if (selectItems.length === 0) {
       alert('Vui lòng chọn ít nhất một dịch vụ hoặc combo!');
       return;
@@ -137,12 +140,15 @@ const Ticket: React.FC = () => {
     const payload = getBookingPayload(selectItems, userInfo);
     console.log('Order Payload:', payload);
 
-    sendOrder.mutate(payload, {
-      onSuccess: () => {
-        navigate('/pay-info');
-      },
-      onError: () => alert('Đặt vé thất bại, vui lòng thử lại!'),
-    });
+    try {
+      const response = await sendOrder.mutateAsync(payload);
+      setOderResponse(response);
+      console.log('Order Response:', response);
+
+      navigate('/pay-info');
+    } catch (error) {
+      alert('Đặt vé thất bại, vui lòng thử lại!');
+    }
   };
 
   if (isLoading) {
@@ -178,7 +184,7 @@ const Ticket: React.FC = () => {
                     key={service.service_id}
                     imageUrl={cvnImage}
                     title={service.service_name ?? service.name}
-                    price={formatCurrency(service.origin_price ?? 0)}
+                    price={service.origin_price ?? 0}
                     onAdd={() => handleAddItem(service)}
                   />
                 ))
@@ -198,8 +204,8 @@ const Ticket: React.FC = () => {
                     imageUrl={cvnImage}
                     title={combo.service_name ?? combo.name ?? ''}
                     description={combo.service_description ?? ''}
-                    oldPrice={formatCurrency(combo.origin_price ?? 0)}
-                    newPrice={formatCurrency(combo.discount_price ?? 0)}
+                    oldPrice={combo.origin_price ?? 0}
+                    newPrice={combo.discount_price ?? 0}
                     discountText={combo.discount_price}
                     onAdd={() => handleAddItem(combo)}
                   />
@@ -230,7 +236,7 @@ const Ticket: React.FC = () => {
 
         <div className="flex items-center justify-between p-3 mb-4 border border-gray-300 rounded">
           <p className="text-base font-medium">TỔNG CỘNG</p>
-          <p className="text-lg font-semibold">{formatCurrency(totalPrice)}</p>
+          <p className="text-lg font-semibold">{totalPrice}</p>
         </div>
 
         <ButtonText

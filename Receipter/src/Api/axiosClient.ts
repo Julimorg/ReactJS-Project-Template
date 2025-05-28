@@ -16,20 +16,18 @@ axiosClient.interceptors.response.use(
     // console.log('Response:', response.data);
     return response;
   },
-  (error) => {
-    console.error('API Error:', error);
-    return Promise.reject(error);
-  }
+  // (error) => {
+  //   console.error('API Error:', error);
+  //   return Promise.reject(error);
+  // }
 );
 
 axiosClient.interceptors.request.use(
   (config) => {
     const token = useAuthStore.getState().accessToken;
-
     if (token && config.headers) {
       config.headers.Authorization = `Bearer ${token}`;
     }
-
     return config;
   },
   (error) => {

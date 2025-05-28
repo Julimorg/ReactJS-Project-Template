@@ -43,9 +43,7 @@ const SelectedItem: React.FC<SelectedItemProps> = ({ title, price, quantity, onA
         {type && <p className="text-sm text-gray-500">{type}</p>}
       </div>
 
-      <span className="mx-4 text-base font-semibold whitespace-nowrap">
-        {formatCurrency(price)}
-      </span>
+      <span className="mx-4 text-base font-semibold whitespace-nowrap">{price}</span>
 
       <div className="flex items-center mr-4 space-x-2">
         <ButtonText
