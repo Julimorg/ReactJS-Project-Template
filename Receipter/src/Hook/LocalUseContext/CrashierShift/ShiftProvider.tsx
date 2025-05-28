@@ -1,13 +1,24 @@
-// ShiftProvider.tsx
 import React, { useState, useEffect } from 'react';
 import { ShiftContext, ShiftContextType } from './ShiftContext';
 
+type ShiftState = {
+  checkOffShift: boolean;
+  checkOnShift: boolean;
+  timeOnShift: string;
+  timeOffShift: string;
+};
+
 const ShiftProvider = ({ children }: { children: React.ReactNode }) => {
-  const [shiftState, setShiftState] = useState(() => {
+  const [shiftState, setShiftState] = useState<ShiftState>(() => {
     const saved = localStorage.getItem('shiftState');
     return saved
       ? JSON.parse(saved)
-      : { checkOffShift: false, checkOnShift: true, timeShift: '' };
+      : {
+          checkOffShift: false,
+          checkOnShift: true,
+          timeOnShift: '',
+          timeOffShift: '',
+        };
   });
 
   useEffect(() => {
@@ -15,22 +26,26 @@ const ShiftProvider = ({ children }: { children: React.ReactNode }) => {
   }, [shiftState]);
 
   const setCheckOffShift = (value: boolean) =>
-    setShiftState((prev) => ({ ...prev, checkOffShift: value }));
-  
+    setShiftState((prev: ShiftState) => ({ ...prev, checkOffShift: value }));
+
   const setCheckOnShift = (value: boolean) =>
-    setShiftState((prev) => ({ ...prev, checkOnShift: value }));
+    setShiftState((prev: ShiftState) => ({ ...prev, checkOnShift: value }));
 
   const setTimeOnShift = (value: string) =>
-    setShiftState((prev) => ({ ...prev, timeOnShift: value }));
+    setShiftState((prev: ShiftState) => ({ ...prev, timeOnShift: value }));
 
   const setTimeOffShift = (value: string) =>
-    setShiftState((prev) => ({ ...prev, timeOffShift: value }));
-  
+    setShiftState((prev: ShiftState) => ({ ...prev, timeOffShift: value }));
 
   const resetShift = () => {
-    const initialState = { checkOffShift: false, checkOnShift: true};
+    const initialState: ShiftState = {
+      checkOffShift: false,
+      checkOnShift: true,
+      timeOnShift: '',
+      timeOffShift: '',
+    };
     setShiftState(initialState);
-    localStorage.removeItem('shiftState'); 
+    localStorage.removeItem('shiftState');
   };
 
   const value: ShiftContextType = {
