@@ -12,10 +12,11 @@ export const useLogin = () => {
   onSuccess: (response: LoginResponseTokenData) => {
     const accessToken = response.token?.accessToken;
     const refreshToken = response.token?.refreshToken;
+    const userName = response.userName;
 
-    if (accessToken && refreshToken) {
-      setTokens(accessToken, refreshToken);
-      console.log('lưu token vào store:', accessToken, refreshToken);
+    if (accessToken && refreshToken && userName) {
+      setTokens(accessToken, refreshToken,userName);
+      console.log('lưu token vào store:', accessToken, refreshToken,userName);
     } 
   },
 

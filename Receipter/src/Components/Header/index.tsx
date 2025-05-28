@@ -1,5 +1,6 @@
 import { Icons } from '@/Components/Icons';
 import { useShiftContext } from '@/Hook/LocalUseContext/CrashierShift/ShiftContext';
+import { useAuthStore } from '@/Store/auth';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 
 /**
@@ -7,13 +8,14 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
  */
 const Navbar: React.FC = () => {
   const navigate = useNavigate();
+  const userName = useAuthStore((state) => state.userName);
   const location = useLocation();
   const { checkOffShift, resetShift } = useShiftContext();
   const selectedKey = location.pathname.split('/')[1] || 'dashboard';
 
   const handleLogout = () => {
     if (!checkOffShift) {
-      alert("Bạn cần kết thúc ca làm trước khi đăng xuất.");
+      alert('Bạn cần kết thúc ca làm trước khi đăng xuất.');
     } else {
       resetShift();
       navigate('/logout');
@@ -107,11 +109,11 @@ const Navbar: React.FC = () => {
 
       <div className="flex items-center gap-14">
         <button
-          onClick={handleLogout}
+          onClick={() => alert('Chức năng này chưa được triển khai.')}
           className="flex items-center gap-1 text-white transition-transform hover:scale-110"
         >
           <Icons.User style={{ fontSize: 60 }} />
-          <p className="text-xl">Nhân viên</p>
+          <p className="text-xl">{userName}</p>
         </button>
         <button onClick={handleLogout} className="text-white transition-transform hover:scale-110">
           <Icons.Logout style={{ fontSize: 60 }} />

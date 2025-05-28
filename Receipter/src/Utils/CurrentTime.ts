@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import moment from 'moment-timezone';
 
-export const getCurrentTime = () => {
+export const useCurrentTime = () => {
   const [time, setTime] = useState(
     moment().tz('Asia/Ho_Chi_Minh').format('YYYY/MM/DD - HH:mm:ss')
   );

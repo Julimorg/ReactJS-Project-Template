@@ -8,6 +8,7 @@ import Ticket from '@/Pages/Ticket';
 import Report from '@/Pages/Report';
 import Navbar from '@/Components/Header';
 import DetailTicketPage from '@/Pages/DetailTicket/DetailTicketPage';
+import PayInfo from '@/Pages/Ticket/Payment/PayInfo';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -27,6 +28,7 @@ const DefaultRouter = () => {
       <Route element={<LayoutWithNavbar />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/ticket" element={<Ticket />} />
+        <Route path="/pay-info" element={<PayInfo />} />
         <Route path="/find-ticket" element={<FindTicket />}>
           <Route path="detail-ticket/:contractID" element={<DetailTicketPage />} />
         </Route>
