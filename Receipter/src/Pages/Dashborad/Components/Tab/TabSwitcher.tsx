@@ -28,19 +28,18 @@ const Tab = styled.button<{ $active: boolean }>`
 `;
 
 interface TabSwitcherProps {
-  $activeTab: string;
+  activeTab: string;
   onChange: (tab: string) => void;
 }
 
-const TabSwitcher = ({ $activeTab, onChange }: TabSwitcherProps) => {
+const TabSwitcher = ({ activeTab, onChange }: TabSwitcherProps) => {
   return (
     <Box>
       <TabWrapper>
-        <Tab $active={$activeTab === 'QuanLyVe'} onClick={() => onChange('QuanLyVe')}>
+        <Tab $active={activeTab === 'QuanLyVe'} onClick={() => onChange('QuanLyVe')}>
           Quản lý vé
         </Tab>
-
-        <Tab $active={$activeTab === 'CaLamViec'} onClick={() => onChange('CaLamViec')}>
+        <Tab $active={activeTab === 'CaLamViec'} onClick={() => onChange('CaLamViec')}>
           Ca làm việc
         </Tab>
       </TabWrapper>
