@@ -12,12 +12,13 @@ type UseServiceOptions = Omit<
 export const useService = (
   id: string,
   typeOfCustomer: string,
+  is_Available:string,
   options?: UseServiceOptions
 ) => {
   return useQuery({
     ...options,
     queryKey: [QueryKeys.SERVICE, id, typeOfCustomer],
-    queryFn: () => docApi.getService(id, typeOfCustomer),
+    queryFn: () => docApi.getService(id, typeOfCustomer,is_Available),
     enabled: !!id && !!typeOfCustomer, 
   });
 };
