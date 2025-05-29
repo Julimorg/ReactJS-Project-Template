@@ -27,7 +27,11 @@ const Ticket: React.FC = () => {
   const sendOrder = useSendOrder();
   const [selectedType, setSelectedType] = useState<'Người lớn' | 'Trẻ em'>('Người lớn');
   const selectedParam = selectedType === 'Trẻ em' ? 'CHILDREN' : 'ADULT';
-  const { data, isLoading } = useService('0196cce9-cadf-7881-894d-b4a5ac0889ff', selectedParam);
+  const { data, isLoading } = useService(
+    '0196cce9-cadf-7881-894d-b4a5ac0889ff',
+    selectedParam,
+    'true'
+  );
   {
     /* fetch ngôn ngữ + hàm convert sang tiền VND*/
   }
