@@ -3,7 +3,7 @@ import { useShiftContext } from '@/Hook/LocalUseContext/CrashierShift/ShiftConte
 import { useAuthStore } from '@/Store/auth';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import ModalBox from '../ModalBox/ModalBox';
-import { useState } from 'react'; // Thêm import useState
+import { useState } from 'react';
 
 /**
  * Navbar component renders the application's header with branding, navigation menu, and logout functionality.
@@ -12,29 +12,31 @@ const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const userName = useAuthStore((state) => state.userName);
   const location = useLocation();
-  const { checkOffShift, resetShift, checkOnShift } = useShiftContext();
-  const [isOnShift, setIsOnShift] = useState(false);
-  const [isOffShift, setIsOffShift] = useState(false);
+  const { resetShift, checkOnShift, checkOffShift } = useShiftContext();
+
+
+  const [showOnShiftModal, setShowOnShiftModal] = useState(false);
+  const [showOffShiftModal, setShowOffShiftModal] = useState(false);
+
   const selectedKey = location.pathname.split('/')[1] || 'dashboard';
 
   const handleLogout = () => {
     if (!checkOffShift) {
-      setIsOffShift(true);
-    } else {
-      resetShift();
-      setIsOnShift(true);
-      navigate('/logout');
+      setShowOffShiftModal(true); 
+      return;
     }
+    resetShift();
+    navigate('/logout');
   };
 
   const handleTicketNavigation = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
     if (checkOnShift) {
       e.preventDefault();
-      setIsOnShift(true);
-      console.log('hello');
+      setShowOnShiftModal(true); 
     }
   };
 
+  // off false on false  off true on false
   const menuItems = [
     {
       key: 'dashboard',
@@ -133,41 +135,41 @@ const Navbar: React.FC = () => {
           <Icons.Logout style={{ fontSize: 60 }} />
         </button>
       </div>
+
       {/* Modal Box check OnShift */}
-      {isOnShift && (
+      {showOnShiftModal && (
         <ModalBox
-          title="Vui lòng bắt đầu ca làm  "
+          title="Vui lòng bắt đầu ca làm"
           width="max-w-2xl"
           height="h-[10rem]"
           className="border border-gray-200 bg-gray-50"
           onOk={() => {
-            console.log('OK clicked');
-            setIsOnShift(false);
+            setShowOnShiftModal(false); 
+            navigate('/shift'); 
           }}
           onCancel={() => {
-            console.log('Cancel clicked');
-            setIsOnShift(false);
+            setShowOnShiftModal(false); 
           }}
         >
           <div>
-            <h3>Vui lòng chuyển sang trang " Ca Làm việc " để bắt đầu ca làm</h3>
+            <h3>Vui lòng chuyển sang trang "Ca Làm Việc" để bắt đầu ca làm</h3>
           </div>
         </ModalBox>
       )}
+
       {/* Modal Box check OffShift */}
-      {isOffShift && (
+      {showOffShiftModal &&  (
         <ModalBox
-          title="Vui lòng kết thúc ra để đăng xuất  "
+          title="Vui lòng kết thúc ca để đăng xuất"
           width="max-w-2xl"
           height="h-[10rem]"
           className="border border-gray-200 bg-gray-50"
           onOk={() => {
-            console.log('OK clicked');
-            setIsOffShift(false);
+            setShowOffShiftModal(false); 
+            navigate('/shift'); 
           }}
           onCancel={() => {
-            console.log('Cancel clicked');
-            setIsOffShift(false);
+            setShowOffShiftModal(false); 
           }}
         >
           <div>
