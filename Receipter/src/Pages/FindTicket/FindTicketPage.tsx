@@ -1,12 +1,12 @@
 import ButtonTextOnly from '@/Components/ButtonTextOnly/ButtonTextOnly';
-import Navbar from '@/Components/Header';
 import TextBigTitle from '@/Components/TextBigTitle/TextBigTitle';
-
 import type React from 'react';
-import SearchTicket from './Components/SearchTicket';
+import TextField from '@/Components/TextField/TextFieldText';
 import DataContainer from './Components/DataContainer';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useState } from 'react';
+import Keyboard from 'react-simple-keyboard';
+import 'react-simple-keyboard/build/css/index.css';
 
 const FindTicket: React.FC = () => {
   //? --- parameter declared ---
@@ -16,6 +16,7 @@ const FindTicket: React.FC = () => {
   const [isSearched, setIsSearched] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const [error, setIsError] = useState(false);
+  const [showKeyboard, setShowKeyboard] = useState<boolean>(false);
 
   //? --- Logic Function Declared
   const handleSearch = () => {
@@ -26,16 +27,34 @@ const FindTicket: React.FC = () => {
       setIsSearched(true);
     }
   };
+  const handleFocus = () => {
+    setShowKeyboard(true);
+  };
+  const handleKeyboardChange = (input: string) => {
+    setSearchValue(input);
+  };
 
   return (
     <>
       {/* <Navbar /> */}
       <div className="find-ticket-container  ml-[2rem] mt-[1rem] ">
-        <TextBigTitle $fontSize="30px" title="Tìm Kiếm Vé" />
+        <TextBigTitle $fontSize="30px" title="Tìm kiếm vé" />
 
         {/* Search Modal */}
         <div className="search-container flex gap-[5em] border-b-[1px] border-solid border-[#333333]/20 pb-[1rem] mr-[2rem]">
-          <SearchTicket searchValue={searchValue} setSearchValue={setSearchValue} error={error} />
+          <TextField
+            title={
+              error ? 'Vui lòng không bỏ trống thông tin' : 'Nhập tên khách hàng hoặc số điện thoại'
+            }
+            width="50rem"
+            height="4rem"
+            fontSize="20px"
+            border={error ? '1px solid red' : '1px solid #d9d9d9'}
+            placeholderColor={error ? '#CD5C5C' : '#d9d9d9'}
+            value={searchValue}
+            onFocus={handleFocus}
+            onChange={(e) => setSearchValue(e.target.value)}
+          />
           <ButtonTextOnly
             title="Tìm kiếm"
             $fontSize="20px"
@@ -49,7 +68,7 @@ const FindTicket: React.FC = () => {
         </div>
 
         {/* Table Data Modal */}
-        <div className="display-data-container mt-[2rem]">
+        <div className="display-data-container mt-[2rem] ">
           {location.pathname.includes('/detail-ticket') ? (
             <Outlet /> // Ưu tiên render Outlet nếu URL chứa /detail-ticket
           ) : isSearched ? (
@@ -64,7 +83,9 @@ const FindTicket: React.FC = () => {
             />
           )}
         </div>
+         {showKeyboard && <Keyboard onChange={handleKeyboardChange} />}
       </div>
+     
     </>
   );
 };

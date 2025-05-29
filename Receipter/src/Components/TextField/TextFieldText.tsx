@@ -5,6 +5,7 @@ interface TextFieldProps {
   type?: string;
   value?: string | number;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onFocus?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   width?: string | number;
   height?: string | number;
   backgroundColor?: string;
@@ -18,6 +19,7 @@ const TextFieldText: React.FC<TextFieldProps> = ({
   type = 'text',
   value,
   onChange,
+  onFocus,
   width,
   height,
   backgroundColor,
@@ -48,6 +50,7 @@ const TextFieldText: React.FC<TextFieldProps> = ({
         value={value}
         onChange={onChange}
         style={inputStyle}
+        onFocus={onFocus}
         className="custom-placeholder"
       />
     </>
