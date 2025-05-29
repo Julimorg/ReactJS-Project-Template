@@ -13,11 +13,12 @@ export const docApi = {
     },
 
   /*--------------------------------------Sẻvice---------------------------------------------------------------- */
-  getService: async (id: string, typeOfCustomer: string): Promise<TServiceItem> => {
-    const url = `/service/${id}?typeOfCustomer=${typeOfCustomer}`;
-    const res = await axiosClient.get(url);
-    return res.data.data;
-  },
+ getService: async (id: string, typeOfCustomer: string, is_Available: string): Promise<TServiceItem> => {
+  const url = `/service/${id}?typeOfCustomer=${typeOfCustomer}&is_Available=${is_Available='true'}`;
+  const res = await axiosClient.get(url);
+  return res.data.data;
+},
+
   /*--------------------------------------PostOder---------------------------------------------------------------- */
   sendOrder: async (body: OrderPayload): Promise<OrderResponse> => {
     // console.log('BODY:',body);
