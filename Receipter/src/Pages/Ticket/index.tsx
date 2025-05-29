@@ -225,7 +225,7 @@ const Ticket: React.FC = () => {
           <UserForm onChange={setUserInfo} />
           <CurrentTime />
         </div>
-        <ul className="mb-3 space-y-2">
+        <ul className="mb-3 space-y-2 h-[30rem] overflow-x-auto ">
           {selectItems.map((item) => (
             <SelectedItem
               key={`${item.item_id}-${item.type}`}

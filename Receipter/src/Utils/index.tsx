@@ -8,10 +8,20 @@ export const parseCurrency = (value: string): number => {
 };
 
 
-const now = new Date();
-const vietnamTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh" }));
-export const formattedTime = vietnamTime.toLocaleString('vi-VN', {
-  weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
-  hour: '2-digit', minute: '2-digit', second: '2-digit',
-  hour12: false
-});
+export const getFormattedTime = (): string => {
+  const now = new Date();
+  const vietnamTime = new Date(
+    now.toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' })
+  );
+
+  return vietnamTime.toLocaleString('vi-VN', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+};
