@@ -16,6 +16,7 @@ import { useSendOrder } from './Hook/useSendOder';
 import { getBookingPayload } from '@/Utils/GetPayload';
 import { log } from 'console';
 import { useOrderResponseStore } from '@/Store/OderResponseStore';
+import { formatCurrency } from '@/Utils';
 
 const CurrentTime: React.FC = () => {
   const time = useCurrentTime();
@@ -240,7 +241,7 @@ const Ticket: React.FC = () => {
 
         <div className="flex items-center justify-between p-3 mb-4 border border-gray-300 rounded">
           <p className="text-base font-medium">TỔNG CỘNG</p>
-          <p className="text-lg font-semibold">{totalPrice}</p>
+          <p className="text-lg font-semibold">{formatCurrency(totalPrice)}</p>
         </div>
 
         <ButtonText
