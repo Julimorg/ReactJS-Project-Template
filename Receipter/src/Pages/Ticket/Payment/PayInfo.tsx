@@ -19,7 +19,7 @@ const PayInfo: React.FC = () => {
     onSuccess: () => {
       alert('Thanh toán thành công');
 
-      clearOrderResponse();
+      // clearOrderResponse();
     },
     onError: () => {
       alert('Thanh toán thất bại');
