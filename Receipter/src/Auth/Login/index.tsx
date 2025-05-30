@@ -1,22 +1,40 @@
 import { Icons } from '@/Components/Icons';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 import Loading from '@/Components/Loading/index';
-import { useLogin } from '@/Hook/Login/useLogin';
+import { useLogin } from '@/Auth/Login/Hook/useLogin';
+import { useLanguage } from './Hook/usegetLanguage';
+import { useAuthStore } from '@/Store/auth';
 
 const Login: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
+  const { data: languageData } = useLanguage();
+  const setLanguageId = useAuthStore((state) => state.setLanguageId);
 
   const loginMutation = useLogin();
   const { Option } = Icons.Select;
 
-  const onFinish = (values: { username: string; password: string }) => {
-    // console.log(values);
+  const codeMap: Record<string, string> = {
+    vi: 'vi-VN',
+    en: 'en-US',
+  };
 
+  useEffect(() => {
+    if (!languageData?.data) return;
+
+    const matchedLang = languageData.data.find((lang) => lang.code === codeMap[i18n.language]);
+
+    if (matchedLang) {
+      setLanguageId(matchedLang.id);
+      console.log('Đã lưu languageId :', matchedLang.id);
+    }
+  }, [languageData, i18n.language, setLanguageId]);
+
+  const onFinish = (values: { username: string; password: string }) => {
     setLoading(true);
     loginMutation.mutate(
       {
@@ -43,15 +61,24 @@ const Login: React.FC = () => {
       {loading && <Loading />}
 
       <div className="relative flex items-center justify-center min-h-screen bg-loginbg">
+        {/* Logo và tên */}
         <div className="absolute flex items-center space-x-4 top-10">
           <div className="flex items-center justify-center w-12 h-12 bg-black rounded-lg">
             <span className="text-3xl font-bold text-pink-100">Z</span>
           </div>
           <h1 className="text-3xl font-extrabold tracking-wide text-white">ZENTRY</h1>
         </div>
+
+        {/* Dropdown chọn ngôn ngữ */}
         <Icons.Select
           defaultValue={i18n.language}
-          onChange={(lng) => i18n.changeLanguage(lng)}
+          onChange={(lng) => {
+            i18n.changeLanguage(lng);
+            const matchedLang = languageData?.data?.find((lang) => lang.code === codeMap[lng]);
+            if (matchedLang) {
+              setLanguageId(matchedLang.id);
+            }
+          }}
           className="absolute w-40 top-6 right-6"
         >
           <Option value="vi">
@@ -64,6 +91,7 @@ const Login: React.FC = () => {
           </Option>
         </Icons.Select>
 
+        {/* Khung đăng nhập */}
         <div className="w-full max-w-md p-8 bg-white shadow-md rounded-xl">
           <h2 className="text-2xl font-bold text-center text-gray-800">{t('login.title')}</h2>
           <p className="mb-6 text-sm text-center text-gray-500">{t('login.description')}</p>

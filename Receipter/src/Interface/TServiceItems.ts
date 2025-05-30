@@ -7,7 +7,7 @@ export type TServiceItem = {
   service_name?: string;
   name?: string;
   service_description?: string;
-  description?: string;
+
   discount_price: number;
   service_type: string;
   image: string;
