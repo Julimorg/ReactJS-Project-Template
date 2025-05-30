@@ -10,7 +10,7 @@ type UseServiceOptions = Omit<
 >;
 
 export const useService = (
-  id: string|null,
+  id: string,
   typeOfCustomer: string,
   is_Available:string,
   is_Combo:string,

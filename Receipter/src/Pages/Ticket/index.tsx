@@ -25,17 +25,12 @@ const CurrentTime: React.FC = () => {
 const Ticket: React.FC = () => {
   const navigate = useNavigate();
   const sendOrder = useSendOrder();
-  const languageID = useAuthStore(state => state.id);
+  const languageID = useAuthStore((state) => state.id);
 
   const [selectedType, setSelectedType] = useState<'Người lớn' | 'Trẻ em'>('Người lớn');
   const selectedParam = selectedType === 'Trẻ em' ? 'CHILDREN' : 'ADULT';
 
-  const { data, isLoading } = useService(
-    languageID,
-    selectedParam,
-    'true',
-    'null'
-  );
+  const { data, isLoading } = useService(languageID!, selectedParam, 'true', 'null');
 
   const [userInfo, setUserInfo] = useState({ name: '', phone: '', email: '' });
   const time = useCurrentTime();
