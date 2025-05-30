@@ -2,7 +2,6 @@ import { useState } from 'react';
 import ProductCard from '@/Components/ProductCard';
 import ButtonText from '@/Components/ButtonText-H';
 import { useCurrentTime } from '../../Utils/CurrentTime';
-import cvnImage from '@/Image/cvn.webp';
 import ComboCard from '@/Components/ComboCard';
 import { useService } from './Hook/useGetService';
 import { TServiceItem } from '@/Interface/TServiceItems';
@@ -14,9 +13,9 @@ import { useBookingStore } from '@/Store/BookingStore';
 import { useNavigate } from 'react-router-dom';
 import { useSendOrder } from './Hook/useSendOder';
 import { getBookingPayload } from '@/Utils/GetPayload';
-import { log } from 'console';
 import { useOrderResponseStore } from '@/Store/OderResponseStore';
 import { formatCurrency } from '@/Utils';
+import { useAuthStore } from '@/Store/auth';
 
 const CurrentTime: React.FC = () => {
   const time = useCurrentTime();
@@ -26,21 +25,26 @@ const CurrentTime: React.FC = () => {
 const Ticket: React.FC = () => {
   const navigate = useNavigate();
   const sendOrder = useSendOrder();
+  const languageID = useAuthStore(state => state.id);
+
   const [selectedType, setSelectedType] = useState<'Người lớn' | 'Trẻ em'>('Người lớn');
   const selectedParam = selectedType === 'Trẻ em' ? 'CHILDREN' : 'ADULT';
+
   const { data, isLoading } = useService(
-    '0196cce9-cadf-7881-894d-b4a5ac0889ff',
+    languageID,
     selectedParam,
-    'true'
+    'true',
+    'null'
   );
-  {
-    /* fetch ngôn ngữ + hàm convert sang tiền VND*/
-  }
+
   const [userInfo, setUserInfo] = useState({ name: '', phone: '', email: '' });
   const time = useCurrentTime();
   const services: TServiceItem[] = Array.isArray(data) ? data : [];
-  const setOderResponse = useOrderResponseStore((state) => state.setOrderResponse);
-  const [selectItems, setselectItems] = useState<
+
+  const setOrderResponse = useOrderResponseStore((state) => state.setOrderResponse);
+  const setBooking = useBookingStore((state) => state.setBooking);
+
+  const [selectItems, setSelectItems] = useState<
     {
       item_id: string;
       title: string;
@@ -52,14 +56,13 @@ const Ticket: React.FC = () => {
 
   const comboItems = services.filter((item) => item.is_Combo);
   const productItems = services.filter((item) => !item.is_Combo);
-  const setBooking = useBookingStore((state) => state.setBooking);
 
   const handleAddItem = (service: TServiceItem) => {
     const title = service.service_name ?? service.name ?? '';
     const item_id = service.service_id;
     const numericPrice = service.discount_price || service.origin_price;
 
-    setselectItems((prevItems) => {
+    setSelectItems((prevItems) => {
       const existingItem = prevItems.find(
         (item) =>
           item.item_id === item_id &&
@@ -98,7 +101,7 @@ const Ticket: React.FC = () => {
     action: 'increase' | 'decrease' | 'remove' | 'set',
     value?: number
   ) => {
-    setselectItems((items) => {
+    setSelectItems((items) => {
       switch (action) {
         case 'increase':
           return items.map((item) =>
@@ -109,11 +112,7 @@ const Ticket: React.FC = () => {
         case 'decrease':
           return items.flatMap((item) => {
             if (item.title === title && item.type === type) {
-              if (item.quantity > 1) {
-                return [{ ...item, quantity: item.quantity - 1 }];
-              } else {
-                return [];
-              }
+              return item.quantity > 1 ? [{ ...item, quantity: item.quantity - 1 }] : [];
             }
             return [item];
           });
@@ -134,6 +133,7 @@ const Ticket: React.FC = () => {
   };
 
   const totalPrice = selectItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+
   const handleOrder = async () => {
     if (selectItems.length === 0) {
       alert('Vui lòng chọn ít nhất một dịch vụ hoặc combo!');
@@ -141,15 +141,11 @@ const Ticket: React.FC = () => {
     }
 
     setBooking(selectItems, totalPrice, userInfo, time);
-
     const payload = getBookingPayload(selectItems, userInfo);
-    console.log('Order Payload:', payload);
 
     try {
       const response = await sendOrder.mutateAsync(payload);
-      setOderResponse(response);
-      console.log('Order Response:', response);
-
+      setOrderResponse(response);
       navigate('/pay-info');
     } catch (error) {
       alert('Đặt vé thất bại, vui lòng thử lại!');
@@ -159,6 +155,35 @@ const Ticket: React.FC = () => {
   if (isLoading) {
     return <Loading />;
   }
+
+  // hiển thị ComboCard hoặc ProductCard
+  const renderServiceCard = (service: TServiceItem) => {
+    if (service.is_Combo) {
+      return (
+        <ComboCard
+          key={service.service_id}
+          imageUrl={service.image}
+          title={service.service_name ?? service.name ?? ''}
+          description={service.service_description ?? ''}
+          oldPrice={service.origin_price ?? 0}
+          newPrice={service.discount_price ?? 0}
+          discountText={service.discount_price}
+          onAdd={() => handleAddItem(service)}
+        />
+      );
+    }
+
+    return (
+      <ProductCard
+        key={service.service_id}
+        imageUrl={service.image}
+        title={service.service_name ?? service.name}
+        description={service.service_description}
+        price={service.origin_price ?? 0}
+        onAdd={() => handleAddItem(service)}
+      />
+    );
+  };
 
   return (
     <>
@@ -178,49 +203,33 @@ const Ticket: React.FC = () => {
             />
           </div>
 
+          {/* dịch vụ */}
           <div>
             <TextBigTitle $fontSize="30px" title="Dịch vụ có sẵn" />
             <div className="grid grid-cols-2 gap-4">
               {productItems.length === 0 ? (
                 <p>Không có dịch vụ nào</p>
               ) : (
-                productItems.map((service) => (
-                  <ProductCard
-                    key={service.service_id}
-                    imageUrl={cvnImage}
-                    title={service.service_name ?? service.name}
-                    price={service.origin_price ?? 0}
-                    onAdd={() => handleAddItem(service)}
-                  />
-                ))
+                productItems.map(renderServiceCard)
               )}
             </div>
           </div>
 
+          {/* Combo */}
           <div>
             <TextBigTitle $fontSize="30px" title="Gói combo" />
             <div className="grid grid-cols-2 gap-4">
               {comboItems.length === 0 ? (
                 <p>Không có combo nào</p>
               ) : (
-                comboItems.map((combo) => (
-                  <ComboCard
-                    key={combo.service_id}
-                    imageUrl={cvnImage}
-                    title={combo.service_name ?? combo.name ?? ''}
-                    description={combo.service_description ?? ''}
-                    oldPrice={combo.origin_price ?? 0}
-                    newPrice={combo.discount_price ?? 0}
-                    discountText={combo.discount_price}
-                    onAdd={() => handleAddItem(combo)}
-                  />
-                ))
+                comboItems.map(renderServiceCard)
               )}
             </div>
           </div>
         </div>
       </div>
 
+      {/*  đặt vé */}
       <div className="fixed top-[7.9rem] right-0 w-[38rem] p-4 border-l border-gray-300 z-[999] bg-white h-[49rem] flex flex-col">
         <div className="flex items-start justify-between mb-4 shrink-0">
           <UserForm onChange={setUserInfo} />

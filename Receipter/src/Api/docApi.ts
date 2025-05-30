@@ -1,8 +1,9 @@
 import type { Login, LoginResponseTokenData } from '@/Interface/auth';
 import axiosClient from './axiosClient';
-import type { TServiceListResponse,TServiceItem } from '@/Interface/TServiceItems';
-import { OrderedService, OrderPayload, OrderResponse } from '@/Interface/SendOder';
+import type { TServiceItem } from '@/Interface/TServiceItems';
+import {  OrderPayload, OrderResponse } from '@/Interface/SendOder';
 import { OrderSuccessResponse } from '@/Interface/OderSuccess';
+import { LanguageResponse } from '@/Interface/TLanguage';
 
 
 export const docApi = {
@@ -11,10 +12,16 @@ export const docApi = {
         const res = await axiosClient.post(url, body)
         return res.data
     },
+  /*--------------------------------------PostOder---------------------------------------------------------------- */
+    getLanguage:async ():Promise<LanguageResponse>=>{
+      const url = `/language `
+      const res = await axiosClient.get<LanguageResponse>(url);
+      return res.data
+    },
 
   /*--------------------------------------Sẻvice---------------------------------------------------------------- */
- getService: async (id: string, typeOfCustomer: string, is_Available: string): Promise<TServiceItem> => {
-  const url = `/service/${id}?typeOfCustomer=${typeOfCustomer}&is_Available=${is_Available}`;
+ getService: async (id: string, typeOfCustomer: string, is_Available: string,is_Combo:string): Promise<TServiceItem> => {
+  const url = `/service/${id}?typeOfCustomer=${typeOfCustomer}&is_Available=${is_Available}&is_Combo=${is_Combo}`;
   const res = await axiosClient.get(url);
   return res.data.data;
 },
