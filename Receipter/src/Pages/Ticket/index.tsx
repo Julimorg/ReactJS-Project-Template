@@ -221,12 +221,13 @@ const Ticket: React.FC = () => {
         </div>
       </div>
 
-      <div className="fixed top-[7.9rem] right-0 w-[38rem] p-4 border-l border-gray-300 z-[999] bg-white h-[calc(100vh-64px)]">
-        <div className="flex items-start justify-between mb-6">
+      <div className="fixed top-[7.9rem] right-0 w-[38rem] p-4 border-l border-gray-300 z-[999] bg-white h-[49rem] flex flex-col">
+        <div className="flex items-start justify-between mb-4 shrink-0">
           <UserForm onChange={setUserInfo} />
           <CurrentTime />
         </div>
-        <ul className="mb-3 space-y-2 h-[30rem] overflow-x-auto ">
+
+        <ul className="flex-1 min-h-0 mb-3 space-y-2 overflow-y-auto">
           {selectItems.map((item) => (
             <SelectedItem
               key={`${item.item_id}-${item.type}`}
@@ -239,16 +240,18 @@ const Ticket: React.FC = () => {
           ))}
         </ul>
 
-        <div className="flex items-center justify-between p-3 mb-4 border border-gray-300 rounded">
-          <p className="text-base font-medium">TỔNG CỘNG</p>
-          <p className="text-lg font-semibold">{formatCurrency(totalPrice)}</p>
-        </div>
+        <div className="shrink-0">
+          <div className="flex items-center justify-between p-3 mb-4 border border-gray-300 rounded">
+            <p className="text-base font-medium">TỔNG CỘNG</p>
+            <p className="text-lg font-semibold">{formatCurrency(totalPrice)}</p>
+          </div>
 
-        <ButtonText
-          label="Đặt Vé"
-          onClick={handleOrder}
-          className="w-full py-2 text-xl font-bold text-white bg-green-600 border-none rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
-        />
+          <ButtonText
+            label="Đặt Vé"
+            onClick={handleOrder}
+            className="w-full py-2 text-xl font-bold text-white bg-green-600 border-none rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
+          />
+        </div>
       </div>
     </>
   );
