@@ -9,7 +9,7 @@ interface AuthState {
   id: string | null;
   setTokens: (accessToken: string | null, refreshToken: string | null, userName: string | null) => void;
   clearTokens: () => void;
-  setLanguageId: (languageId: string) => void;
+  setLanguageId: (id: string|null) => void;
 }
 
 export const useAuthStore = create<AuthState>()(
