@@ -5,6 +5,7 @@ import cashimg from '@/Image/cash.jpg';
 import momo from '@/Image/momo.png';
 import { useOrderResponseStore } from '@/Store/OderResponseStore';
 import PaymentKeyboard from '../Component/PaymentKeyboard';
+import QRCodeDisplay from './QR';
 
 const PayInfo: React.FC = () => {
   const { orderResponse, clearOrderResponse } = useOrderResponseStore();
@@ -157,25 +158,13 @@ const PayInfo: React.FC = () => {
 
         {/* QR Code */}
         {qrCode && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-            <div className="p-6 text-center bg-white rounded-lg shadow-lg">
-              <p className="mb-4 text-xl font-semibold">QR Vé</p>
-              <img
-                src={qrCode}
-                alt="Mã QR thanh toán tiền mặt"
-                className="w-64 h-64 mx-auto border"
-              />
-              <button
-                onClick={() => {
-                  setQrCode(null);
-                  navigate('/ticket');
-                }}
-                className="px-6 py-2 mt-6 text-white bg-red-500 rounded hover:bg-red-600"
-              >
-                Đóng mã QR
-              </button>
-            </div>
-          </div>
+          <QRCodeDisplay
+            src={qrCode}
+            onClose={() => {
+              setQrCode(null);
+              navigate('/ticket');
+            }}
+          />
         )}
       </div>
 
