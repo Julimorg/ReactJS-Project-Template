@@ -34,14 +34,17 @@ export const docApi = {
     const res = await axiosClient.post(url, body);
     return res.data;
   },
-/*--------------------------------------Payment---------------------------------------------------------------- */
+ /*--------------------------------------Payment---------------------------------------------------------------- */
   OrderSuccess: async (cart_id: string, method: 'cash' | 'momo'): Promise<OrderSuccessResponse> => {
     const url = `/order/order-successfully/${cart_id}`;
     const res = await axiosClient.post(url,{method});
     console.log('OrderSuccess response data:', res.data);
     return res.data;
   }
-
+  /*--------------------------------------Payment---------------------------------------------------------------- */
+  // getInvoice:async(id:string):Promise<>=>{
+  //   reutrn res.data
+  // }
 
 
 }
