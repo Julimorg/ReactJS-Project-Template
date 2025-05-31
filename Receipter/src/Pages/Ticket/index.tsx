@@ -141,6 +141,8 @@ const Ticket: React.FC = () => {
     try {
       const response = await sendOrder.mutateAsync(payload);
       setOrderResponse(response);
+      console.log('odersuccess:', response);
+
       navigate('/pay-info');
     } catch (error) {
       alert('Đặt vé thất bại, vui lòng thử lại!');
@@ -151,7 +153,6 @@ const Ticket: React.FC = () => {
     return <Loading />;
   }
 
- 
   const renderServiceCard = (service: TServiceItem) => {
     if (service.is_Combo) {
       return (
