@@ -9,6 +9,7 @@ import Report from '@/Pages/Report';
 import Navbar from '@/Components/Header';
 import DetailTicketPage from '@/Pages/DetailTicket/DetailTicketPage';
 import PayInfo from '@/Pages/Ticket/Payment/PayInfo';
+import Invoice from '@/Pages/Ticket/Invoice/Invoice';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -24,6 +25,7 @@ const DefaultRouter = () => {
     <Routes>
       <Route path="/" element={<Login />} />
       <Route path="/logout" element={<Logout />} />
+      <Route path="/invoice" element={<Invoice />} />
       {/* -------------------------------------------------------------------------------------- */}
       <Route element={<LayoutWithNavbar />}>
         <Route path="/dashboard" element={<Dashboard />} />

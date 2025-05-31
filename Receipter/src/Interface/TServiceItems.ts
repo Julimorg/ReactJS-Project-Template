@@ -7,11 +7,10 @@ export type TServiceItem = {
   service_name?: string;
   name?: string;
   service_description?: string;
-
   discount_price: number;
   service_type: string;
   image: string;
- is_Combo: boolean;
+  is_Combo: boolean;
 };
 
 export type TServiceListResponse = {
