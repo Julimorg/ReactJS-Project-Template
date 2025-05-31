@@ -1,63 +1,97 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useOrderResponseStore } from '@/Store/OderResponseStore';
+import { useEffect } from 'react';
+import { useGetinvoice } from '../Hook/useGetInvoice';
 
 const Invoice: React.FC = () => {
-  const { orderResponse, clearOrderResponse } = useOrderResponseStore();
   const navigate = useNavigate();
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const transactionId = queryParams.get('transaction_id');
+  const { data: invoiceData } = useGetinvoice(transactionId || '');
+
+  useEffect(() => {
+    if (transactionId) {
+      console.log('Transaction ID:', transactionId);
+    }
+  }, [transactionId]);
 
   return (
-    <div className="flex flex-col gap-6 mt-6 ml-[33rem] lg:flex-row max-w-6xl">
-      <div className="w-full p-6 bg-white rounded shadow-md lg:w-2/3">
-        <h2 className="mb-4 text-2xl font-bold text-center">THÔNG TIN VÉ</h2>
+    <div className="flex justify-center min-h-screen px-4 py-8 bg-gradient-to-b from-gray-50 to-gray-100">
+      <div className="w-full p-6 transition-all duration-300 bg-white shadow-xl max-w-7xl rounded-2xl sm:p-8 md:p-10 lg:p-12 hover:shadow-2xl">
+        <h2 className="mb-8 text-2xl font-extrabold text-center text-[#016136] sm:text-3xl md:text-4xl tracking-tight">
+          THÔNG TIN VÉ
+        </h2>
 
-        <div className="flex items-center justify-between mb-4 text-xl">
-          <div>
-            <p>
-              <strong>Khách hàng:</strong> {orderResponse?.customer_name}
-            </p>
-            <p>
-              <strong>Sđt:</strong> {orderResponse?.customer_phone_number}
-            </p>
-            <p>
-              <strong>Email:</strong> {orderResponse?.customer_email}
-            </p>
-          </div>
-          <div>
-            <p>
-              <strong>Nhân viên:</strong> {orderResponse?.receipter_name}
-            </p>
-            <p>
-              <strong>Thời gian đặt vé:</strong> {orderResponse?.create_at}
-            </p>
+        {/* Customer + Staff Info */}
+        <div className="flex flex-col gap-8 mb-8 text-sm sm:text-base md:text-lg">
+          <div className="grid grid-cols-1 gap-6 p-6 shadow-sm sm:grid-cols-2 lg:gap-10 bg-gray-50 rounded-xl">
+            <div className="space-y-3">
+              <p className="flex items-center gap-2">
+                <span className="font-semibold text-[#016136]">Khách hàng:</span>
+                <span className="text-gray-700">{invoiceData?.customer_name}</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <span className="font-semibold text-[#016136]">Sđt:</span>
+                <span className="text-gray-700">{invoiceData?.customer_phone_number}</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <span className="font-semibold text-[#016136]">Email:</span>
+                <span className="text-gray-700">{invoiceData?.customer_email}</span>
+              </p>
+            </div>
+            <div className="space-y-3">
+              <p className="flex items-center gap-2">
+                <span className="font-semibold text-[#016136]">Nhân viên:</span>
+                <span className="text-gray-700">{invoiceData?.receipter_name}</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <span className="font-semibold text-[#016136]">Thời gian đặt vé:</span>
+                <span className="text-gray-700">{invoiceData?.create_at}</span>
+              </p>
+            </div>
           </div>
         </div>
 
-        <table className="w-full mb-6">
-          <thead>
-            <tr className="text-left border-b">
-              <th className="py-2">STT</th>
-              <th>Tên dịch vụ</th>
-              <th>Khách</th>
-              <th>Số lượng</th>
-              <th>Giá</th>
-            </tr>
-          </thead>
-          <tbody>
-            {orderResponse?.services.map((item, index) => (
-              <tr key={index} className="border-b">
-                <td className="py-2">{index + 1}</td>
-                <td>{item.name}</td>
-                <td>{item.customer_type === 'ADULT' ? 'Người lớn' : 'Trẻ em'}</td>
-                <td>{item.quantity}</td>
-                <td>{item.price}</td>
+        {/* Table */}
+        <div className="overflow-x-auto border border-gray-200 shadow-sm rounded-xl">
+          <table className="w-full text-sm sm:text-base md:text-lg">
+            <thead>
+              <tr className="font-semibold bg-[#016136] text-white">
+                <th className="px-4 py-3 text-left rounded-tl-xl">STT</th>
+                <th className="px-4 py-3 text-left">Tên dịch vụ</th>
+                <th className="px-4 py-3 text-left">Khách</th>
+                <th className="px-4 py-3 text-left">Số lượng</th>
+                <th className="px-4 py-3 text-left rounded-tr-xl">Giá</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {invoiceData?.services.map((item, index) => (
+                <tr
+                  key={index}
+                  className="border-b border-gray-200 hover:bg-[#e6f4ea] transition-colors duration-200"
+                >
+                  <td className="px-4 py-3 text-gray-700">{index + 1}</td>
+                  <td className="px-4 py-3 text-gray-700">{item.name}</td>
+                  <td className="px-4 py-3 text-gray-700">
+                    {item.customer_type === 'ADULT' ? 'Người lớn' : 'Trẻ em'}
+                  </td>
+                  <td className="px-4 py-3 text-gray-700">{item.quantity}</td>
+                  <td className="px-4 py-3 text-[#016136] font-medium">
+                    {item.price.toLocaleString()} đ
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
-        <div className="flex items-center justify-between pt-4 text-xl font-semibold border-t">
-          <span>Tổng cộng:</span>
-          <span>{orderResponse?.total_price?.toLocaleString() || 0} đ</span>
+        {/* Total */}
+        <div className="flex items-center justify-between pt-6 mt-8 text-base font-bold border-t-2 border-[#016136] sm:text-lg md:text-xl">
+          <span className="text-[#016136]">Tổng cộng:</span>
+          <span className="text-[#016136]">
+            {invoiceData?.total_price?.toLocaleString() || 0} đ
+          </span>
         </div>
       </div>
     </div>
