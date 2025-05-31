@@ -9,7 +9,7 @@ import Loading from '@/Components/Loading';
 import TextBigTitle from '@/Components/TextBigTitle/TextBigTitle';
 import SelectedItem from './Component/selectedItems';
 import UserForm from './Component/userForm';
-import { useBookingStore } from '@/Store/BookingStore';
+// import { useBookingStore } from '@/Store/BookingStore';
 import { useNavigate } from 'react-router-dom';
 import { useSendOrder } from './Hook/useSendOder';
 import { getBookingPayload } from '@/Utils/GetPayload';
@@ -37,7 +37,7 @@ const Ticket: React.FC = () => {
   const services: TServiceItem[] = Array.isArray(data) ? data : [];
 
   const setOrderResponse = useOrderResponseStore((state) => state.setOrderResponse);
-  const setBooking = useBookingStore((state) => state.setBooking);
+  // const setBooking = useBookingStore((state) => state.setBooking);
 
   const [selectItems, setSelectItems] = useState<
     {
@@ -135,7 +135,7 @@ const Ticket: React.FC = () => {
       return;
     }
 
-    setBooking(selectItems, totalPrice, userInfo, time);
+    // setBooking(selectItems, totalPrice, userInfo, time);
     const payload = getBookingPayload(selectItems, userInfo);
 
     try {
@@ -151,7 +151,7 @@ const Ticket: React.FC = () => {
     return <Loading />;
   }
 
-  // hiển thị ComboCard hoặc ProductCard
+ 
   const renderServiceCard = (service: TServiceItem) => {
     if (service.is_Combo) {
       return (
