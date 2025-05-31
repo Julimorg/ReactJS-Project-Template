@@ -40,11 +40,13 @@ export const docApi = {
     const res = await axiosClient.post(url,{method});
     console.log('OrderSuccess response data:', res.data);
     return res.data;
-  }
+  },
   /*--------------------------------------Payment---------------------------------------------------------------- */
-  // getInvoice:async(id:string):Promise<>=>{
-  //   reutrn res.data
-  // }
+  getInvoice:async(id:string):Promise<OrderResponse>=>{
+    const url = `/order/scan-QR/${id}`
+    const res = await axiosClient.get(url)
+    return res.data
+  }
 
 
 }
