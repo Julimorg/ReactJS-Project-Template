@@ -2,6 +2,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useOrderResponseStore } from '@/Store/OderResponseStore';
 import { useEffect } from 'react';
 import { useGetinvoice } from '../Hook/useGetInvoice';
+import moment from 'moment';
 
 const Invoice: React.FC = () => {
   const navigate = useNavigate();
@@ -47,7 +48,13 @@ const Invoice: React.FC = () => {
               </p>
               <p className="flex items-center gap-2">
                 <span className="font-semibold text-[#016136]">Thời gian đặt vé:</span>
-                <span className="text-gray-700">{invoiceData?.create_at}</span>
+                <span className="text-gray-700">
+                  {invoiceData?.create_at &&
+                    moment
+                      .utc(invoiceData.create_at, 'YYYY-MM-DD, HH:mm:ss')
+                      .tz('Asia/Ho_Chi_Minh')
+                      .format('YYYY/MM/DD - HH:mm:ss')}
+                </span>
               </p>
             </div>
           </div>

@@ -1,15 +1,19 @@
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useOrderSuccess } from '../Hook/useOrderSuccess';
-import cashimg from '@/Image/cash.jpg';
-import momo from '@/Image/momo.png';
 import { useOrderResponseStore } from '@/Store/OderResponseStore';
 import PaymentKeyboard from '../Component/PaymentKeyboard';
 import QRCodeDisplay from './QR';
+import { useMomoOrder } from '../Hook/useMomopay';
+import ButtonLoading from '@/Components/ButtonLoading/ButtonLoading';
+
+import PaymentMethodSelector from './Component/PaymentMethodSelector';
+import OrderInfo from './Component/OrderInfo';
 
 const PayInfo: React.FC = () => {
   const { orderResponse, clearOrderResponse } = useOrderResponseStore();
   const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(false);
   const [selectedMethod, setSelectedMethod] = useState<'cash' | 'momo'>('cash');
   const [qrCode, setQrCode] = useState<string | null>(null);
 
@@ -22,8 +26,17 @@ const PayInfo: React.FC = () => {
         clearOrderResponse();
       }
     },
-    onError: () => {
-      alert('Thanh toán thất bại');
+    onError: () => alert('Thanh toán thất bại'),
+  });
+
+  const { mutate: orderWithMomo } = useMomoOrder({
+    onSuccess: (data) => {
+      if (data.isSuccess === 'true' && data.value) {
+        setQrCode(data.value);
+      } else {
+        alert('Thanh toán MoMo thành công');
+        clearOrderResponse();
+      }
     },
   });
 
@@ -32,131 +45,51 @@ const PayInfo: React.FC = () => {
       alert('Không tìm thấy mã đơn hàng!');
       return;
     }
-    confirmOrder({ cart_id: orderResponse.cart_id, method: selectedMethod });
+
+    setIsLoading(true);
+
+    if (selectedMethod === 'cash') {
+      confirmOrder(
+        {
+          cart_id: orderResponse.cart_id,
+          method: 'cash',
+        },
+        {
+          onSettled: () => setIsLoading(false),
+        }
+      );
+    } else if (selectedMethod === 'momo') {
+      const totalAmount = Math.round(orderResponse.total_price || 0);
+      orderWithMomo(
+        {
+          cart_id: orderResponse.cart_id,
+          amount: totalAmount,
+          description: `Thanh toán MoMo cho đơn hàng ${orderResponse.total_price}`,
+        },
+        {
+          onSettled: () => setIsLoading(false),
+        }
+      );
+    }
   };
 
   return (
     <div className="flex flex-col gap-6 mt-6 ml-[33rem] lg:flex-row max-w-6xl">
-      {/* Thông tin thanh toán **/}
       <div className="w-full p-6 bg-white rounded shadow-md lg:w-2/3">
-        <h2 className="mb-4 text-2xl font-bold">THÔNG TIN THANH TOÁN</h2>
+        <OrderInfo {...orderResponse} />
 
-        <div className="flex items-center justify-between mb-4 text-xl">
-          <div>
-            <p>
-              <strong>Khách hàng:</strong> {orderResponse?.customer_name}
-            </p>
-            <p>
-              <strong>Sđt:</strong> {orderResponse?.customer_phone_number}
-            </p>
-            <p>
-              <strong>Email:</strong> {orderResponse?.customer_email}
-            </p>
-          </div>
-          <div>
-            <p>
-              <strong>Nhân viên:</strong> {orderResponse?.receipter_name}
-            </p>
-            <p>
-              <strong>Thời gian đặt vé:</strong> {orderResponse?.create_at}
-            </p>
-          </div>
-        </div>
-
-        <table className="w-full mb-6">
-          <thead>
-            <tr className="text-left border-b">
-              <th className="py-2">STT</th>
-              <th>Tên dịch vụ</th>
-              <th>Khách</th>
-              <th>Số lượng</th>
-              <th>Giá</th>
-            </tr>
-          </thead>
-          <tbody>
-            {orderResponse?.services.map((item, index) => (
-              <tr key={index} className="border-b">
-                <td className="py-2">{index + 1}</td>
-                <td>{item.name}</td>
-                <td>{item.customer_type === 'ADULT' ? 'Người lớn' : 'Trẻ em'}</td>
-                <td>{item.quantity}</td>
-                <td>{item.price}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <div className="flex items-center justify-between pt-4 text-xl font-semibold border-t">
-          <span>Tổng cộng:</span>
-          <span>{orderResponse?.total_price?.toLocaleString() || 0} đ</span>
-        </div>
-
-        {/* Phương thức thanh toán */}
-        <div className="mt-6 text-xl">
-          <p className="mb-2">Phương thức thanh toán:</p>
-          <div className="space-y-4">
-            {/* Cash */}
-            <label
-              className={`flex items-center justify-between border rounded-lg px-4 py-3 cursor-pointer transition ${
-                selectedMethod === 'cash'
-                  ? 'border-green-500 bg-green-50 shadow-md'
-                  : 'border-gray-300 bg-white'
-              }`}
-              onClick={() => setSelectedMethod('cash')}
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                    selectedMethod === 'cash'
-                      ? 'border-green-500 bg-green-500'
-                      : 'border-gray-400 bg-white'
-                  }`}
-                >
-                  {selectedMethod === 'cash' && <div className="w-2 h-2 bg-white rounded-full" />}
-                </span>
-                <span className="text-lg font-medium">Tiền mặt</span>
-              </div>
-              <img
-                src={cashimg}
-                alt="Tiền mặt"
-                className="object-contain w-16 h-16 border rounded"
-              />
-            </label>
-
-            {/* MoMo */}
-            <label
-              className={`flex items-center justify-between border rounded-lg px-4 py-3 cursor-pointer transition ${
-                selectedMethod === 'momo'
-                  ? 'border-green-500 bg-green-50 shadow-md'
-                  : 'border-gray-300 bg-white'
-              }`}
-              onClick={() => setSelectedMethod('momo')}
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                    selectedMethod === 'momo'
-                      ? 'border-green-500 bg-green-500'
-                      : 'border-gray-400 bg-white'
-                  }`}
-                >
-                  {selectedMethod === 'momo' && <div className="w-2 h-2 bg-white rounded-full" />}
-                </span>
-                <span className="text-lg font-medium">MoMo</span>
-              </div>
-              <img src={momo} alt="MoMo" className="object-contain w-16 h-16 border rounded" />
-            </label>
-          </div>
-        </div>
+        <PaymentMethodSelector selectedMethod={selectedMethod} onSelect={setSelectedMethod} />
 
         <button
           onClick={handlePayment}
-          className="w-full py-3 mt-6 text-xl font-bold text-white bg-green-600 rounded hover:bg-green-700"
+          disabled={isLoading}
+          className={`w-full py-3 mt-6 text-xl font-bold text-white rounded transition ${
+            isLoading ? 'bg-gray-400 cursor-not-allowed' : 'bg-green-600 hover:bg-green-700'
+          }`}
         >
-          Tiến hành thanh toán
+          {isLoading ? <ButtonLoading /> : 'Tiến hành thanh toán'}
         </button>
 
-        {/* QR Code */}
         {qrCode && (
           <QRCodeDisplay
             src={qrCode}
