@@ -4,6 +4,7 @@ import type { TServiceItem } from '@/Interface/TServiceItems';
 import {  OrderPayload, OrderResponse } from '@/Interface/SendOder';
 import { OrderSuccessResponse } from '@/Interface/OderSuccess';
 import { LanguageResponse } from '@/Interface/TLanguage';
+import { MomoResponse, oderMomo } from '@/Interface/TMomo';
 
 
 export const docApi = {
@@ -34,13 +35,24 @@ export const docApi = {
     const res = await axiosClient.post(url, body);
     return res.data;
   },
- /*--------------------------------------Payment---------------------------------------------------------------- */
-  OrderSuccess: async (cart_id: string, method: 'cash' | 'momo'): Promise<OrderSuccessResponse> => {
+ /*--------------------------------------Payment - cash---------------------------------------------------------------- */
+  OrderSuccess: async (cart_id: string, method: 'cash' ): Promise<OrderSuccessResponse> => {
     const url = `/order/order-successfully/${cart_id}`;
     const res = await axiosClient.post(url,{method});
-    console.log('OrderSuccess response data:', res.data);
+    // console.log('OrderSuccess response data:', res.data);
     return res.data;
   },
+  /*--------------------------------------Payment - momo---------------------------------------------------------------- */
+  momoPay: async(body:oderMomo) : Promise<MomoResponse>=>{
+    const url = `/momo/momo-payment`;
+    const res = await axiosClient.post(url , body);
+    return res.data;
+  },
+  
+
+
+
+
   /*--------------------------------------Payment---------------------------------------------------------------- */
   getInvoice:async(id:string):Promise<OrderResponse>=>{
     const url = `/order/scan-QR/${id}`
