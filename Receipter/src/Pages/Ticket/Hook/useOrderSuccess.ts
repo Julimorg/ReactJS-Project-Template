@@ -5,7 +5,7 @@ import type { OrderSuccessResponse } from '@/Interface/OderSuccess';
 
 type OrderSuccessPayload = {
   cart_id: string;
-  method: 'cash' | 'momo';
+  method: 'cash' ;
 };
 
 type UseOrderSuccessOptions = Omit<
