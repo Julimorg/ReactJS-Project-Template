@@ -13,13 +13,13 @@ export const useService = (
   id: string,
   typeOfCustomer: string,
   is_Available:string,
-  is_Combo:string,
+
   options?: UseServiceOptions
 ) => {
   return useQuery({
     ...options,
     queryKey: [QueryKeys.SERVICE, id, typeOfCustomer],
-    queryFn: () => docApi.getService(id, typeOfCustomer,is_Available,is_Combo),
+    queryFn: () => docApi.getService(id, typeOfCustomer,is_Available),
     enabled: !!id && !!typeOfCustomer, 
   });
 };

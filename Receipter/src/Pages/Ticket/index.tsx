@@ -30,7 +30,7 @@ const Ticket: React.FC = () => {
   const [selectedType, setSelectedType] = useState<'Người lớn' | 'Trẻ em'>('Người lớn');
   const selectedParam = selectedType === 'Trẻ em' ? 'CHILDREN' : 'ADULT';
 
-  const { data, isLoading } = useService(languageID!, selectedParam, 'true', 'null');
+  const { data, isLoading } = useService(languageID!, selectedParam, 'true');
 
   const [userInfo, setUserInfo] = useState({ name: '', phone: '', email: '' });
   const time = useCurrentTime();
