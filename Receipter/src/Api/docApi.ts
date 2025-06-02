@@ -5,6 +5,7 @@ import {  OrderPayload, OrderResponse } from '@/Interface/SendOder';
 import { OrderSuccessResponse } from '@/Interface/OderSuccess';
 import { LanguageResponse } from '@/Interface/TLanguage';
 import { MomoResponse, oderMomo } from '@/Interface/TMomo';
+import { OffShift, OnShift } from '@/Interface/TShift';
 
 
 export const docApi = {
@@ -54,7 +55,25 @@ export const docApi = {
     const url = `/order/scan-QR/${id}`
     const res = await axiosClient.get(url)
     return res.data
-  }
+  },
+
+
+  /*--------------------------------------OnShift---------------------------------------------------------------- */
+  OnShift: async():Promise<OnShift> => {
+    const url = `shift/onshift`
+    const res = await axiosClient.post(url)
+    return res.data
+  },
+
+    /*--------------------------------------OffShift---------------------------------------------------------------- */
+  OffShift: async():Promise<OffShift> => {
+    const url = `shift/offshift`
+    const res = await axiosClient.post(url)
+    return res.data
+  },
+
+  
+  
 
 
 }

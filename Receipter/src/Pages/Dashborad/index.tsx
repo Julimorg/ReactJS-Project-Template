@@ -10,12 +10,13 @@ import InstructionBox from './Components/InstructionBox/Instructionbox';
 import Card2 from './Components/Card/Card2';
 import { useNavigate } from 'react-router-dom';
 import { Box } from '@mui/material';
-import { useShiftContext } from '@/Hook/LocalUseContext/CrashierShift/ShiftContext';
+
 import ModalBox from '@/Components/ModalBox/ModalBox';
+import { useShiftStore } from '@/Hook/LocalUseContext/CrashierShift/ShiftProvider';
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState('QuanLyVe');
-  const { checkOnShift } = useShiftContext();
+  const { checkOnShift } = useShiftStore();
 
   const [showOnShiftModal, setShowOnShiftModal] = useState(false);
 
