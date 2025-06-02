@@ -6,12 +6,14 @@ interface TextFieldProps {
   value?: string | number;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onFocus?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onBlur?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   width?: string | number;
   height?: string | number;
   backgroundColor?: string;
   fontSize?: string | number;
   border?: string | number;
   placeholderColor?: string;
+
 }
 
 const TextFieldText: React.FC<TextFieldProps> = ({
@@ -20,6 +22,7 @@ const TextFieldText: React.FC<TextFieldProps> = ({
   value,
   onChange,
   onFocus,
+  onBlur,
   width,
   height,
   backgroundColor,
@@ -51,6 +54,7 @@ const TextFieldText: React.FC<TextFieldProps> = ({
         onChange={onChange}
         style={inputStyle}
         onFocus={onFocus}
+        onBlur={onBlur}
         className="custom-placeholder"
       />
     </>

@@ -6,7 +6,7 @@ import DataContainer from './Components/DataContainer';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import Keyboard from 'react-simple-keyboard';
-import 'react-simple-keyboard/build/css/index.css';
+// import 'react-simple-keyboard/build/css/index.css';
 
 const FindTicket: React.FC = () => {
   //? --- parameter declared ---
@@ -17,7 +17,7 @@ const FindTicket: React.FC = () => {
   const [searchValue, setSearchValue] = useState('');
   const [error, setIsError] = useState(false);
   const [showKeyboard, setShowKeyboard] = useState<boolean>(false);
-
+  
   //? --- Logic Function Declared
   const handleSearch = () => {
     if (searchValue.trim() === '') {
@@ -54,6 +54,7 @@ const FindTicket: React.FC = () => {
             value={searchValue}
             onFocus={handleFocus}
             onChange={(e) => setSearchValue(e.target.value)}
+            onBlur={() => setShowKeyboard(false)}
           />
           <ButtonTextOnly
             title="Tìm kiếm"
@@ -69,8 +70,10 @@ const FindTicket: React.FC = () => {
 
         {/* Table Data Modal */}
         <div className="display-data-container mt-[2rem] ">
+          
           {location.pathname.includes('/detail-ticket') ? (
             <Outlet /> // Ưu tiên render Outlet nếu URL chứa /detail-ticket
+            
           ) : isSearched ? (
             <DataContainer />
           ) : (
@@ -82,8 +85,9 @@ const FindTicket: React.FC = () => {
               title="Vui lòng nhập thông tin tìm kiếm"
             />
           )}
+            {showKeyboard && <Keyboard onChange={handleKeyboardChange} />}
         </div>
-         {showKeyboard && <Keyboard onChange={handleKeyboardChange} />}
+       
       </div>
      
     </>
