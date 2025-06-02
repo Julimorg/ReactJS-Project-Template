@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useOrderSuccess } from '../Hook/useOrderSuccess';
 import { useOrderResponseStore } from '@/Store/OderResponseStore';
 import PaymentKeyboard from '../Component/PaymentKeyboard';
-import QRCodeDisplay from './QR';
+import QRCode from './Component/QRCode';
 import { useMomoOrder } from '../Hook/useMomopay';
 import ButtonLoading from '@/Components/ButtonLoading/ButtonLoading';
 
@@ -17,24 +17,24 @@ const PayInfo: React.FC = () => {
   const [selectedMethod, setSelectedMethod] = useState<'cash' | 'momo'>('cash');
   const [qrCode, setQrCode] = useState<string | null>(null);
 
-  const { mutate: confirmOrder } = useOrderSuccess({
+  const { mutate: cashPayment } = useOrderSuccess({
     onSuccess: (data) => {
       if (selectedMethod === 'cash') {
         setQrCode(data.msg);
       } else {
-        alert('Thanh toán thành công');
+        alert('Thanh toán không thành công');
         clearOrderResponse();
       }
     },
     onError: () => alert('Thanh toán thất bại'),
   });
 
-  const { mutate: orderWithMomo } = useMomoOrder({
+  const { mutate: momoPayment } = useMomoOrder({
     onSuccess: (data) => {
-      if (data.isSuccess === 'true' && data.value) {
+      if (data.isSuccess && data.value) {
         setQrCode(data.value);
       } else {
-        alert('Thanh toán MoMo thành công');
+        alert('Thanh toán không thành công');
         clearOrderResponse();
       }
     },
@@ -49,7 +49,7 @@ const PayInfo: React.FC = () => {
     setIsLoading(true);
 
     if (selectedMethod === 'cash') {
-      confirmOrder(
+      cashPayment(
         {
           cart_id: orderResponse.cart_id,
           method: 'cash',
@@ -60,7 +60,7 @@ const PayInfo: React.FC = () => {
       );
     } else if (selectedMethod === 'momo') {
       const totalAmount = Math.round(orderResponse.total_price || 0);
-      orderWithMomo(
+      momoPayment(
         {
           cart_id: orderResponse.cart_id,
           amount: totalAmount,
@@ -78,30 +78,36 @@ const PayInfo: React.FC = () => {
       <div className="w-full p-6 bg-white rounded shadow-md lg:w-2/3">
         <OrderInfo {...orderResponse} />
 
-        <PaymentMethodSelector selectedMethod={selectedMethod} onSelect={setSelectedMethod} />
+        {!(qrCode && selectedMethod === 'cash') && (
+          <PaymentMethodSelector selectedMethod={selectedMethod} onSelect={setSelectedMethod} />
+        )}
 
-        <button
-          onClick={handlePayment}
-          disabled={isLoading}
-          className={`w-full py-3 mt-6 text-xl font-bold text-white rounded transition ${
-            isLoading ? 'bg-gray-400 cursor-not-allowed' : 'bg-green-600 hover:bg-green-700'
-          }`}
-        >
-          {isLoading ? <ButtonLoading /> : 'Tiến hành thanh toán'}
-        </button>
+        {!(qrCode && selectedMethod === 'cash') && (
+          <button
+            onClick={handlePayment}
+            disabled={isLoading}
+            className={`w-full py-3 mt-6 text-xl font-bold text-white rounded transition ${
+              isLoading ? 'bg-gray-400 cursor-not-allowed' : 'bg-green-600 hover:bg-green-700'
+            }`}
+          >
+            {isLoading ? <ButtonLoading /> : 'Tiến hành thanh toán'}
+          </button>
+        )}
 
         {qrCode && (
-          <QRCodeDisplay
+          <QRCode
             src={qrCode}
+            mode={selectedMethod === 'momo' ? 'modal' : 'inline'}
             onClose={() => {
               setQrCode(null);
+              clearOrderResponse();
               navigate('/ticket');
             }}
           />
         )}
       </div>
 
-      {selectedMethod === 'cash' && orderResponse?.total_price && (
+      {selectedMethod === 'cash' && orderResponse?.total_price && !qrCode && (
         <div className="w-full lg:w-1/3">
           <PaymentKeyboard total={orderResponse.total_price} />
         </div>

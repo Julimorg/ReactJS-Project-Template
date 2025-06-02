@@ -21,8 +21,8 @@ export const docApi = {
     },
 
   /*--------------------------------------Sẻvice---------------------------------------------------------------- */
- getService: async (id: string, typeOfCustomer: string, is_Available: string,is_Combo:string): Promise<TServiceItem> => {
-  const url = `/service/${id}?typeOfCustomer=${typeOfCustomer}&is_Available=${is_Available}&is_Combo=${is_Combo}`;
+ getService: async (id: string, typeOfCustomer: string, is_Available: string): Promise<TServiceItem> => {
+  const url = `/service/${id}?typeOfCustomer=${typeOfCustomer}&is_Available=${is_Available}`;
   const res = await axiosClient.get(url);
   return res.data.data;
 },
@@ -49,10 +49,6 @@ export const docApi = {
     return res.data;
   },
   
-
-
-
-
   /*--------------------------------------Payment---------------------------------------------------------------- */
   getInvoice:async(id:string):Promise<OrderResponse>=>{
     const url = `/order/scan-QR/${id}`
