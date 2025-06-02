@@ -1,9 +1,10 @@
 import { Icons } from '@/Components/Icons';
-import { useShiftContext } from '@/Hook/LocalUseContext/CrashierShift/ShiftContext';
+
 import { useAuthStore } from '@/Store/auth';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import ModalBox from '../ModalBox/ModalBox';
 import { useState } from 'react';
+import { useShiftStore } from '@/Hook/LocalUseContext/CrashierShift/ShiftProvider';
 
 /**
  * Navbar component renders the application's header with branding, navigation menu, and logout functionality.
@@ -12,7 +13,7 @@ const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const userName = useAuthStore((state) => state.userName);
   const location = useLocation();
-  const { resetShift, checkOnShift, checkOffShift } = useShiftContext();
+  const { resetShift, checkOnShift, checkOffShift } = useShiftStore();
 
 
   const [showOnShiftModal, setShowOnShiftModal] = useState(false);
@@ -96,6 +97,7 @@ const Navbar: React.FC = () => {
       label: (
         <Link
           to="/report"
+          onClick = {() => resetShift()}
           className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
             selectedKey === 'report' ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
           }`}
