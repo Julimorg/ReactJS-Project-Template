@@ -5,6 +5,7 @@ export function getBookingPayload(selectedItems: BookingItem[], userInfo: UserIn
   const payload: OrderPayload = {
     services: selectedItems.map((item) => ({
       service_id: item.item_id,
+      id: item.item_id,
       quantity: item.quantity,
       price: item.price,
       // customerType: item.type === 'Người lớn' ? 'ADULT' : 'CHILDREN',
@@ -17,4 +18,3 @@ export function getBookingPayload(selectedItems: BookingItem[], userInfo: UserIn
 
   return payload;
 }
-

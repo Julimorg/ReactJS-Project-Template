@@ -54,7 +54,7 @@ const Ticket: React.FC = () => {
 
   const handleAddItem = (service: TServiceItem) => {
     const title = service.service_name ?? service.name ?? '';
-    const item_id = service.service_id;
+    const item_id = service.service_id!;
     const numericPrice = service.discount_price || service.origin_price;
 
     setSelectItems((prevItems) => {
