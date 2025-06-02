@@ -1,6 +1,6 @@
 export type TServiceItem = {
   origin_price: number;
-  service_id: string;
+  service_id?: string;
   discount_type: 'PRICE' | 'PERCENTAGE' | null;
   discount_value_another: number | null;
   discount_value_vnd: number | null;
