@@ -2,10 +2,14 @@ import ButtonTextOnly from '@/Components/ButtonTextOnly/ButtonTextOnly';
 import TextBigTitle from '@/Components/TextBigTitle/TextBigTitle';
 import type React from 'react';
 import TextField from '@/Components/TextField/TextFieldText';
-import DataContainer from './Components/DataContainer';
+
 import { Outlet, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import Keyboard from 'react-simple-keyboard';
+import { useSearchTicket } from './Hook/useSearchTicket';
+import { ReqSearchTicket } from '@/Interface/TSearchTicket';
+import { DataContainer } from './Components/DataContainer';
+import Loading from '@/Components/Loading';
 // import 'react-simple-keyboard/build/css/index.css';
 
 const FindTicket: React.FC = () => {
@@ -17,7 +21,9 @@ const FindTicket: React.FC = () => {
   const [searchValue, setSearchValue] = useState('');
   const [error, setIsError] = useState(false);
   const [showKeyboard, setShowKeyboard] = useState<boolean>(false);
-  
+  const [isLoading, setIsLoading] = useState(false);
+  const { mutate, data } = useSearchTicket();
+
   //? --- Logic Function Declared
   const handleSearch = () => {
     if (searchValue.trim() === '') {
@@ -25,6 +31,22 @@ const FindTicket: React.FC = () => {
     } else {
       setIsError(false);
       setIsSearched(true);
+      setIsLoading(true);
+      const isEmail = searchValue.includes('@');
+      const searchPayload: ReqSearchTicket = isEmail
+        ? { customer_email: searchValue }
+        : { customer_phone_number: searchValue };
+
+      mutate(searchPayload, {
+        onSuccess: (response) => {
+          setIsLoading(false);
+          console.log('API Response:', response);
+        },
+        onError: (error) => {
+          setIsLoading(false);
+          console.error('Search Error:', error);
+        },
+      });
     }
   };
   const handleFocus = () => {
@@ -38,6 +60,7 @@ const FindTicket: React.FC = () => {
     <>
       {/* <Navbar /> */}
       <div className="find-ticket-container  ml-[2rem] mt-[1rem] ">
+         {(isLoading || isLoading) && <Loading />}
         <TextBigTitle $fontSize="30px" title="Tìm kiếm vé" />
 
         {/* Search Modal */}
@@ -70,12 +93,10 @@ const FindTicket: React.FC = () => {
 
         {/* Table Data Modal */}
         <div className="display-data-container mt-[2rem] ">
-          
           {location.pathname.includes('/detail-ticket') ? (
             <Outlet /> // Ưu tiên render Outlet nếu URL chứa /detail-ticket
-            
           ) : isSearched ? (
-            <DataContainer />
+            <DataContainer data={data ?? undefined} isLoading={false} />
           ) : (
             <TextBigTitle
               $fontSize="30px"
@@ -85,11 +106,9 @@ const FindTicket: React.FC = () => {
               title="Vui lòng nhập thông tin tìm kiếm"
             />
           )}
-            {showKeyboard && <Keyboard onChange={handleKeyboardChange} />}
+          {/* {showKeyboard && <Keyboard onChange={handleKeyboardChange} />} */}
         </div>
-       
       </div>
-     
     </>
   );
 };
