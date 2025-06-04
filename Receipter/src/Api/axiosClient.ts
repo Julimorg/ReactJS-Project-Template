@@ -3,8 +3,8 @@ import axios from 'axios';
 import type { AxiosResponse } from 'axios';
 
 const axiosClient = axios.create({
-  // baseURL: 'https://zen-api.stlsolution.com/api/v1',
-  baseURL: 'http://192.168.1.13:5005/api/v1',
+  baseURL: 'https://zen-api.stlsolution.com/api/v1',
+  // baseURL: 'http://192.168.1.13:5005/api/v1',yarn
   
 
 

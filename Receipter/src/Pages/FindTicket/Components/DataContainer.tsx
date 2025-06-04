@@ -14,8 +14,6 @@ interface DataType {
   customer_phone_number: string;
   customer_email: string;
   customer_name: string;
-  org_name: string;
-  receipter_id: string;
   create_at: string;
 }
 
@@ -44,8 +42,6 @@ export const DataContainer: React.FC<DataContainerProps> = ({ data, isLoading })
             customer_phone_number: transaction.customer_phone_number || 'N/A',
             customer_email: transaction.customer_email || 'N/A',
             customer_name: transaction.customer_name || 'N/A',
-            org_name: transaction.org_name || 'N/A',
-            receipter_id: transaction.receipter_id || 'N/A',
             create_at: formatToVietnamTime(transaction.create_at),
           }))
         : [],
@@ -63,6 +59,12 @@ export const DataContainer: React.FC<DataContainerProps> = ({ data, isLoading })
       title: 'Số Điện Thoại',
       dataIndex: 'customer_phone_number',
       key: 'customer_phone_number',
+      render: (text: string) => <a>{text || 'N/A'}</a>,
+    },
+    {
+      title: 'Email',
+      dataIndex: 'customer_email',
+      key: 'customer_email',
       render: (text: string) => <a>{text || 'N/A'}</a>,
     },
     {
