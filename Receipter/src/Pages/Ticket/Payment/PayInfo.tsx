@@ -18,11 +18,13 @@ const PayInfo: React.FC = () => {
   const [selectedMethod, setSelectedMethod] = useState<'cash' | 'momo'>('cash');
   const [qrCode, setQrCode] = useState<string | null>(null);
 
+  const clearBooking = useBookingStore((state) => state.clearBooking);
+
   const { mutate: cashPayment } = useOrderSuccess({
     onSuccess: (data) => {
       if (selectedMethod === 'cash') {
         setQrCode(data.msg);
-        clearOrderResponse();
+        clearBooking();
       } else {
         alert('Thanh toán không thành công');
         clearOrderResponse();
@@ -35,7 +37,7 @@ const PayInfo: React.FC = () => {
     onSuccess: (data) => {
       if (data.isSuccess && data.value) {
         setQrCode(data.value);
-        clearOrderResponse();
+        clearBooking();
       } else {
         alert('Thanh toán không thành công');
         clearOrderResponse();
@@ -89,19 +91,21 @@ const PayInfo: React.FC = () => {
   return (
     <div className="flex flex-col max-w-6xl gap-6 px-4 mx-auto mt-6 lg:flex-row ml-[32rem]">
       <div className="w-full lg:w-2/3">
-        <div className="flex gap-4 mb-6">
-          <ButtonText
-            label="Quay lại"
-            onClick={handleBack}
-            className="flex-1 py-3 text-lg font-semibold text-white transition duration-200 bg-gray-500 border-none rounded-lg shadow-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50"
-          />
+        {!qrCode && (
+          <div className="flex gap-4 mb-6">
+            <ButtonText
+              label="Quay lại"
+              onClick={handleBack}
+              className="flex-1 py-3 text-lg font-semibold text-white transition duration-200 bg-gray-500 border-none rounded-lg shadow-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50"
+            />
 
-          <ButtonText
-            label="Hủy"
-            onClick={handleCancel}
-            className="flex-1 py-3 text-lg font-semibold text-white transition duration-200 bg-red-500 border-none rounded-lg shadow-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-50"
-          />
-        </div>
+            <ButtonText
+              label="Hủy"
+              onClick={handleCancel}
+              className="flex-1 py-3 text-lg font-semibold text-white transition duration-200 bg-red-500 border-none rounded-lg shadow-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-50"
+            />
+          </div>
+        )}
 
         <div className="p-6 bg-white border border-gray-200 rounded-lg shadow-md">
           <OrderInfo {...orderResponse} />
@@ -149,3 +153,6 @@ const PayInfo: React.FC = () => {
 };
 
 export default PayInfo;
+function clearBooking() {
+  throw new Error('Function not implemented.');
+}
