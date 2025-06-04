@@ -61,7 +61,6 @@ const Login: React.FC = () => {
       {loading && <Loading />}
 
       <div className="relative flex items-center justify-center min-h-screen bg-loginbg">
-        {/* Logo và tên */}
         <div className="absolute flex items-center space-x-4 top-10">
           <div className="flex items-center justify-center w-12 h-12 bg-black rounded-lg">
             <span className="text-3xl font-bold text-pink-100">Z</span>
@@ -69,7 +68,6 @@ const Login: React.FC = () => {
           <h1 className="text-3xl font-extrabold tracking-wide text-white">ZENTRY</h1>
         </div>
 
-        {/* Dropdown chọn ngôn ngữ */}
         <Icons.Select
           defaultValue={i18n.language}
           onChange={(lng) => {
@@ -91,7 +89,6 @@ const Login: React.FC = () => {
           </Option>
         </Icons.Select>
 
-        {/* Khung đăng nhập */}
         <div className="w-full max-w-md p-8 bg-white shadow-md rounded-xl">
           <h2 className="text-2xl font-bold text-center text-gray-800">{t('login.title')}</h2>
           <p className="mb-6 text-sm text-center text-gray-500">{t('login.description')}</p>

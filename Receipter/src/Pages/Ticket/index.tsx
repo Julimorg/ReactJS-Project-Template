@@ -31,7 +31,7 @@ const Ticket: React.FC = () => {
 
   const [selectedType, setSelectedType] = useState<'Người lớn' | 'Trẻ em'>('Người lớn');
   const selectedParam = selectedType === 'Trẻ em' ? 'CHILDREN' : 'ADULT';
-  const currentTime = useCurrentTime(); // Lấy thời gian trong thân component
+  const currentTime = useCurrentTime();
 
   const { data, isLoading } = useService(languageID!, selectedParam, 'true');
   const services: TServiceItem[] = Array.isArray(data) ? data : [];

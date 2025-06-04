@@ -121,7 +121,7 @@ const Dashboard = () => {
               </div>
             </div>
 
-            <h2 className="text-lg font-semibold mb-4">Các loại vé được hỗ trợ</h2>
+            <h2 className="mb-4 text-lg font-semibold">Các loại vé được hỗ trợ</h2>
             <div className="grid grid-cols-2 gap-4">
               <TicketTypeBox
                 title="Vé vào cửa"
@@ -143,8 +143,8 @@ const Dashboard = () => {
           </Box>
         ) : (
           <GuideBox>
-            <h3 className="text-lg font-semibold mb-4">Ca làm việc</h3>
-            <p className="text-lg mb-4">
+            <h3 className="mb-4 text-lg font-semibold">Ca làm việc</h3>
+            <p className="mb-4 text-lg">
               Hệ thống quản lý ca làm việc giúp theo dõi thời gian làm việc của nhân viên, hiệu suất
               bán hàng và tạo báo cáo chi tiết cho từng ca
             </p>
