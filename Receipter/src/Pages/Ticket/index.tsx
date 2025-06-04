@@ -9,7 +9,7 @@ import Loading from '@/Components/Loading';
 import TextBigTitle from '@/Components/TextBigTitle/TextBigTitle';
 import SelectedItem from './Component/selectedItems';
 import UserForm from './Component/userForm';
-// import { useBookingStore } from '@/Store/BookingStore';
+import { useBookingStore } from '@/Store/BookingStore';
 import { useNavigate } from 'react-router-dom';
 import { useSendOrder } from './Hook/useSendOder';
 import { getBookingPayload } from '@/Pages/Ticket/Payment/GetPayload';
@@ -26,39 +26,26 @@ const Ticket: React.FC = () => {
   const navigate = useNavigate();
   const sendOrder = useSendOrder();
   const languageID = useAuthStore((state) => state.id);
+  const { selectedItems, userInfo, setBooking } = useBookingStore();
+  const setOrderResponse = useOrderResponseStore((state) => state.setOrderResponse);
 
   const [selectedType, setSelectedType] = useState<'Người lớn' | 'Trẻ em'>('Người lớn');
   const selectedParam = selectedType === 'Trẻ em' ? 'CHILDREN' : 'ADULT';
+  const currentTime = useCurrentTime(); // Lấy thời gian trong thân component
 
   const { data, isLoading } = useService(languageID!, selectedParam, 'true');
-
-  const [userInfo, setUserInfo] = useState({ name: '', phone: '', email: '' });
-  const time = useCurrentTime();
   const services: TServiceItem[] = Array.isArray(data) ? data : [];
-
-  const setOrderResponse = useOrderResponseStore((state) => state.setOrderResponse);
-  // const setBooking = useBookingStore((state) => state.setBooking);
-
-  const [selectItems, setSelectItems] = useState<
-    {
-      item_id: string;
-      title: string;
-      price: number;
-      quantity: number;
-      type: 'Người lớn' | 'Trẻ em';
-    }[]
-  >([]);
 
   const comboItems = services.filter((item) => item.is_Combo);
   const productItems = services.filter((item) => !item.is_Combo);
 
   const handleAddItem = (service: TServiceItem) => {
-    const title = service.service_name ?? service.name ?? '';
+    const title = service.service_name;
     const item_id = service.service_id!;
     const numericPrice = service.discount_price || service.origin_price;
 
-    setSelectItems((prevItems) => {
-      const existingItem = prevItems.find(
+    useBookingStore.setState((state) => {
+      const existingItem = state.selectedItems.find(
         (item) =>
           item.item_id === item_id &&
           item.title === title &&
@@ -66,8 +53,9 @@ const Ticket: React.FC = () => {
           item.type === selectedType
       );
 
+      let newItems;
       if (existingItem) {
-        return prevItems.map((item) =>
+        newItems = state.selectedItems.map((item) =>
           item.item_id === item_id &&
           item.title === title &&
           item.price === numericPrice &&
@@ -76,8 +64,8 @@ const Ticket: React.FC = () => {
             : item
         );
       } else {
-        return [
-          ...prevItems,
+        newItems = [
+          ...state.selectedItems,
           {
             item_id,
             title,
@@ -87,6 +75,9 @@ const Ticket: React.FC = () => {
           },
         ];
       }
+
+      const totalPrice = newItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+      return { selectedItems: newItems, totalPrice };
     });
   };
 
@@ -96,53 +87,64 @@ const Ticket: React.FC = () => {
     action: 'increase' | 'decrease' | 'remove' | 'set',
     value?: number
   ) => {
-    setSelectItems((items) => {
+    useBookingStore.setState((state) => {
+      let newItems;
       switch (action) {
         case 'increase':
-          return items.map((item) =>
+          newItems = state.selectedItems.map((item) =>
             item.title === title && item.type === type
               ? { ...item, quantity: item.quantity + 1 }
               : item
           );
+          break;
         case 'decrease':
-          return items.flatMap((item) => {
+          newItems = state.selectedItems.flatMap((item) => {
             if (item.title === title && item.type === type) {
               return item.quantity > 1 ? [{ ...item, quantity: item.quantity - 1 }] : [];
             }
             return [item];
           });
+          break;
         case 'remove':
-          return items.filter((item) => item.title !== title || item.type !== type);
+          newItems = state.selectedItems.filter(
+            (item) => item.title !== title || item.type !== type
+          );
+          break;
         case 'set':
           if (value && value >= 1) {
-            return items.map((item) =>
+            newItems = state.selectedItems.map((item) =>
               item.title === title && item.type === type ? { ...item, quantity: value } : item
             );
           } else {
-            return items.filter((item) => item.title !== title || item.type !== type);
+            newItems = state.selectedItems.filter(
+              (item) => item.title !== title || item.type !== type
+            );
           }
+          break;
         default:
-          return items;
+          newItems = state.selectedItems;
       }
+
+      const totalPrice = newItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+      return { selectedItems: newItems, totalPrice };
     });
   };
 
-  const totalPrice = selectItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const totalPrice = selectedItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
   const handleOrder = async () => {
-    if (selectItems.length === 0) {
+    if (selectedItems.length === 0) {
       alert('Vui lòng chọn ít nhất một dịch vụ hoặc combo!');
       return;
     }
 
-    // setBooking(selectItems, totalPrice, userInfo, time);
-    const payload = getBookingPayload(selectItems, userInfo);
+    setBooking(selectedItems, totalPrice, userInfo, currentTime); // Sử dụng currentTime từ thân component
+    const payload = getBookingPayload(selectedItems, userInfo);
 
     try {
       const response = await sendOrder.mutateAsync(payload);
       setOrderResponse(response);
-      console.log('odersuccess:', response);
-
+      console.log('ordersuccess:', response);
       navigate('/pay-info');
     } catch (error) {
       alert('Đặt vé thất bại, vui lòng thử lại!');
@@ -154,16 +156,18 @@ const Ticket: React.FC = () => {
   }
 
   const renderServiceCard = (service: TServiceItem) => {
+    const displayPrice = service.discount_price ?? service.origin_price ?? 0;
+
     if (service.is_Combo) {
       return (
         <ComboCard
           key={service.service_id}
           imageUrl={service.image}
-          title={service.service_name ?? service.name ?? ''}
+          title={service.service_name}
           description={service.service_description ?? ''}
           oldPrice={service.origin_price ?? 0}
-          newPrice={service.discount_price ?? 0}
-          discountText={service.discount_price}
+          newPrice={displayPrice}
+          discountpercen={service.discount_value_vnd}
           onAdd={() => handleAddItem(service)}
         />
       );
@@ -173,9 +177,10 @@ const Ticket: React.FC = () => {
       <ProductCard
         key={service.service_id}
         imageUrl={service.image}
-        title={service.service_name ?? service.name}
-        description={service.service_description}
-        price={service.origin_price ?? 0}
+        title={service.service_name}
+        oldPrice={service.origin_price ?? 0}
+        newPrice={displayPrice}
+        discountpercen={service.discount_value_vnd}
         onAdd={() => handleAddItem(service)}
       />
     );
@@ -199,7 +204,6 @@ const Ticket: React.FC = () => {
             />
           </div>
 
-          {/* dịch vụ */}
           <div>
             <TextBigTitle $fontSize="30px" title="Dịch vụ có sẵn" />
             <div className="grid grid-cols-2 gap-4">
@@ -211,7 +215,6 @@ const Ticket: React.FC = () => {
             </div>
           </div>
 
-          {/* Combo */}
           <div>
             <TextBigTitle $fontSize="30px" title="Gói combo" />
             <div className="grid grid-cols-2 gap-4">
@@ -225,15 +228,14 @@ const Ticket: React.FC = () => {
         </div>
       </div>
 
-      {/*  đặt vé */}
       <div className="fixed top-[7.9rem] right-0 w-[38rem] p-4 border-l border-gray-300 z-[999] bg-white h-[49rem] flex flex-col">
         <div className="flex items-start justify-between mb-4 shrink-0">
-          <UserForm onChange={setUserInfo} />
+          <UserForm onChange={(info) => useBookingStore.setState({ userInfo: info })} />
           <CurrentTime />
         </div>
 
         <ul className="flex-1 min-h-0 mb-3 space-y-2 overflow-y-auto">
-          {selectItems.map((item) => (
+          {selectedItems.map((item) => (
             <SelectedItem
               key={`${item.item_id}-${item.type}`}
               title={item.title}

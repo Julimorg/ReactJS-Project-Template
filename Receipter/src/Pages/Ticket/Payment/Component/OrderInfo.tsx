@@ -36,7 +36,7 @@ const OrderInfo: React.FC<Props> = ({
             <strong>Khách hàng:</strong> {customer_name}
           </p>
           <p>
-            <strong>Sđt:</strong> {customer_phone_number}
+            <strong>SDT:</strong> {customer_phone_number}
           </p>
           <p>
             <strong>Email:</strong> {customer_email}
