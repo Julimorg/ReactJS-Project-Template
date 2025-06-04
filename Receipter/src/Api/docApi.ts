@@ -89,7 +89,7 @@ export const docApi = {
 
     /*--------------------------------------Get Detail Ticket----------------------------------------------------------- */
     GetDetailTicket:async(cart_id?: string):Promise<TicketDetailResponse> => {
-      const url = `detail-ticket/ticket?${cart_id}`;
+      const url = `detail-ticket/ticket?cart_id=${cart_id}`;
       const res = await axiosClient.get(url);
       return res.data;
     }
