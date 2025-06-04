@@ -10,7 +10,7 @@ interface ComboCardProps {
   description?: string;
   oldPrice: number;
   newPrice: number;
-  discountText?: number;
+  discountpercen?: number;
   onAdd?: () => void;
 }
 
@@ -21,17 +21,18 @@ const ComboCard: React.FC<ComboCardProps> = ({
   description,
   oldPrice,
   newPrice,
-  discountText,
+  discountpercen,
   onAdd,
 }) => {
   return (
     <div className="border rounded-lg p-3 flex flex-col justify-between relative shadow-sm bg-white  w-[36rem] h-[20rem]">
       <div className="flex items-start justify-between mb-2">
-        <p className="text-2xl text-gray-800 ">{title}</p>
-        {discountText && (
-          <div className="px-2 py-1 text-[1rem] font-semibold text-white bg-green-500 rounded">
-            {discountText}
-          </div>
+        <p className="text-2xl font-semibold text-gray-800">{title}</p>
+
+        {discountpercen && discountpercen > 0 && (
+          <span className="px-3 py-1 text-sm font-semibold text-red-600 bg-red-100 rounded-full">
+            Giảm {discountpercen}%
+          </span>
         )}
       </div>
 
@@ -53,13 +54,27 @@ const ComboCard: React.FC<ComboCardProps> = ({
 
       <div className="flex items-start justify-between gap-4 mt-auto">
         <div className="flex items-start flex-1">
-          {description && <p className="text-[1.5rem] text-gray-600 leading-snug">{description}</p>}
+          {description && (
+            <p className="text-[1.5rem] text-gray-600 leading-snug line-clamp-2">{description}</p>
+          )}
         </div>
 
         <div className="flex flex-col items-end justify-between h-full">
           <div className="mb-2 text-right">
-            <p className="text-xl font-bold text-gray-400 line-through">{oldPrice}</p>
-            <p className="text-xl font-bold text-green-600">{newPrice}</p>
+            {newPrice && newPrice < oldPrice ? (
+              <>
+                <p className="text-xl font-bold text-gray-400 line-through">
+                  {oldPrice.toLocaleString('vi-VN')}₫
+                </p>
+                <p className="text-xl font-bold text-green-600">
+                  {newPrice.toLocaleString('vi-VN')}₫
+                </p>
+              </>
+            ) : (
+              <p className="text-xl font-bold text-green-600">
+                {oldPrice.toLocaleString('vi-VN')}₫
+              </p>
+            )}
           </div>
 
           {onAdd && (

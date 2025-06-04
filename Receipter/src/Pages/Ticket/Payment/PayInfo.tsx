@@ -6,9 +6,10 @@ import PaymentKeyboard from '../Component/PaymentKeyboard';
 import QRCode from './Component/QRCode';
 import { useMomoOrder } from '../Hook/useMomopay';
 import ButtonLoading from '@/Components/ButtonLoading/ButtonLoading';
-
 import PaymentMethodSelector from './Component/PaymentMethodSelector';
 import OrderInfo from './Component/OrderInfo';
+import ButtonText from '@/Components/ButtonText-H';
+import { useBookingStore } from '@/Store/BookingStore';
 
 const PayInfo: React.FC = () => {
   const { orderResponse, clearOrderResponse } = useOrderResponseStore();
@@ -21,6 +22,7 @@ const PayInfo: React.FC = () => {
     onSuccess: (data) => {
       if (selectedMethod === 'cash') {
         setQrCode(data.msg);
+        clearOrderResponse();
       } else {
         alert('Thanh toán không thành công');
         clearOrderResponse();
@@ -33,6 +35,7 @@ const PayInfo: React.FC = () => {
     onSuccess: (data) => {
       if (data.isSuccess && data.value) {
         setQrCode(data.value);
+        clearOrderResponse();
       } else {
         alert('Thanh toán không thành công');
         clearOrderResponse();
@@ -73,43 +76,72 @@ const PayInfo: React.FC = () => {
     }
   };
 
+  const handleBack = () => {
+    navigate('/ticket');
+  };
+
+  const handleCancel = () => {
+    clearOrderResponse();
+    useBookingStore.getState().clearBooking();
+    navigate('/ticket');
+  };
+
   return (
-    <div className="flex flex-col gap-6 mt-6 ml-[33rem] lg:flex-row max-w-6xl">
-      <div className="w-full p-6 bg-white rounded shadow-md lg:w-2/3">
-        <OrderInfo {...orderResponse} />
-
-        {!(qrCode && selectedMethod === 'cash') && (
-          <PaymentMethodSelector selectedMethod={selectedMethod} onSelect={setSelectedMethod} />
-        )}
-
-        {!(qrCode && selectedMethod === 'cash') && (
-          <button
-            onClick={handlePayment}
-            disabled={isLoading}
-            className={`w-full py-3 mt-6 text-xl font-bold text-white rounded transition ${
-              isLoading ? 'bg-gray-400 cursor-not-allowed' : 'bg-green-600 hover:bg-green-700'
-            }`}
-          >
-            {isLoading ? <ButtonLoading /> : 'Tiến hành thanh toán'}
-          </button>
-        )}
-
-        {qrCode && (
-          <QRCode
-            src={qrCode}
-            mode={selectedMethod === 'momo' ? 'modal' : 'inline'}
-            onClose={() => {
-              setQrCode(null);
-              clearOrderResponse();
-              navigate('/ticket');
-            }}
+    <div className="flex flex-col max-w-6xl gap-6 px-4 mx-auto mt-6 lg:flex-row ml-[32rem]">
+      <div className="w-full lg:w-2/3">
+        <div className="flex gap-4 mb-6">
+          <ButtonText
+            label="Quay lại"
+            onClick={handleBack}
+            className="flex-1 py-3 text-lg font-semibold text-white transition duration-200 bg-gray-500 border-none rounded-lg shadow-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50"
           />
-        )}
+
+          <ButtonText
+            label="Hủy"
+            onClick={handleCancel}
+            className="flex-1 py-3 text-lg font-semibold text-white transition duration-200 bg-red-500 border-none rounded-lg shadow-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-50"
+          />
+        </div>
+
+        <div className="p-6 bg-white border border-gray-200 rounded-lg shadow-md">
+          <OrderInfo {...orderResponse} />
+
+          {!(qrCode && selectedMethod === 'cash') && (
+            <PaymentMethodSelector selectedMethod={selectedMethod} onSelect={setSelectedMethod} />
+          )}
+
+          {!(qrCode && selectedMethod === 'cash') && (
+            <button
+              onClick={handlePayment}
+              disabled={isLoading}
+              className={`w-full py-3 mt-6 text-lg font-semibold text-white rounded-lg shadow-md transition duration-200 ${
+                isLoading
+                  ? 'bg-gray-400 cursor-not-allowed'
+                  : 'bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50'
+              }`}
+            >
+              {isLoading ? <ButtonLoading /> : 'Tiến hành thanh toán'}
+            </button>
+          )}
+
+          {qrCode && (
+            <QRCode
+              src={qrCode}
+              mode={selectedMethod === 'momo' ? 'modal' : 'inline'}
+              onClose={() => {
+                setQrCode(null);
+                navigate('/ticket');
+              }}
+            />
+          )}
+        </div>
       </div>
 
       {selectedMethod === 'cash' && orderResponse?.total_price && !qrCode && (
         <div className="w-full lg:w-1/3">
-          <PaymentKeyboard total={orderResponse.total_price} />
+          <div className="p-6 bg-white border border-gray-200 rounded-lg shadow-md">
+            <PaymentKeyboard total={orderResponse.total_price} />
+          </div>
         </div>
       )}
     </div>
