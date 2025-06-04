@@ -6,6 +6,7 @@ import { OrderSuccessResponse } from '@/Interface/OderSuccess';
 import { LanguageResponse } from '@/Interface/TLanguage';
 import { MomoResponse, oderMomo } from '@/Interface/TMomo';
 import { OffShift, OnShift } from '@/Interface/TShift';
+import { SearchResponse } from '@/Interface/TSearchTicket';
 
 
 export const docApi = {
@@ -72,8 +73,17 @@ export const docApi = {
     return res.data
   },
 
-  
-  
+    /*--------------------------------------Search Ticket----------------------------------------------------------- */
 
+    SearchTicket:async(customer_email?: string, customer_phone_number?: string ):Promise<SearchResponse> => {
+       const params = new URLSearchParams();
+
+       if (customer_phone_number) params.append('phone', customer_phone_number);
+       if (customer_email) params.append('email', customer_email);
+
+      const url = `search/ticket?${params.toString()}`;
+      const res = await axiosClient.get(url);
+      return res.data;
+  }
 
 }
