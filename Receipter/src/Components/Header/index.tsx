@@ -97,7 +97,7 @@ const Navbar: React.FC = () => {
       label: (
         <Link
           to="/report"
-          onClick = {() => resetShift()}
+          // onClick = {() => resetShift()}
           className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
             selectedKey === 'report' ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
           }`}

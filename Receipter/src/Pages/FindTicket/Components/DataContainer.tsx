@@ -1,119 +1,96 @@
-import React from 'react';
-import { Button, Space, Table } from 'antd';
+import React, { useMemo } from 'react';
+import { Button, Empty, Space, Table } from 'antd';
 import { EditOutlined } from '@ant-design/icons';
 import type { TableProps } from 'antd';
 import { useNavigate } from 'react-router-dom';
+import { ResSearchTicker } from '@/Interface/TSearchTicket';
+import { formatToVietnamTime } from '@/Utils';
 
 interface DataType {
   key: string;
-  contractID: string;
-  phoneNum: string;
-  userName: string;
-  dateTime: string;
-  totalPrice: number;
-  checkout: string;
+  method: string;
+  cart_id: string;
+  total_price: number;
+  customer_phone_number: string;
+  customer_email: string;
+  customer_name: string;
+  create_at: string;
 }
 
-const DataContainer: React.FC = () => {
+interface DataContainerProps {
+  data?: ResSearchTicker[];
+  isLoading: boolean;
+}
+
+export const DataContainer: React.FC<DataContainerProps> = ({ data, isLoading }) => {
+  console.log('DataContainer received data:', data);
   const navigate = useNavigate();
 
-  //? Do React Router URL ko nhận biết được # nên phải bỏ nó đi
   const handleViewDetail = (contractID: string) => {
     const cleanContractID = contractID.replace('#', '');
-    navigate(`/find-ticket/detail-ticket/${cleanContractID}`, { replace: true }); 
-  }; 
+    navigate(`/find-ticket/detail-ticket/${cleanContractID}`, { replace: true });
+  };
 
-  const data: DataType[] = [
-    {
-      key: '1',
-      contractID: '#30312331',
-      phoneNum: '0935459488',
-      userName: 'Phong Tran',
-      dateTime: '13/05/2022, 15:33:43',
-      totalPrice: 34.41,
-      checkout: 'MOMO',
-    },
-    {
-      key: '2',
-      contractID: '#303123312',
-      phoneNum: '0935459488',
-      userName: 'Phong Tran',
-      dateTime: '13/05/2022, 15:33:43',
-      totalPrice: 34.41,
-      checkout: 'MOMO',
-    },
-    {
-      key: '3',
-      contractID: '#30312333',
-      phoneNum: '0935459488',
-      userName: 'Phong Tran',
-      dateTime: '13/05/2022, 15:33:43',
-      totalPrice: 34.41,
-      checkout: 'MOMO',
-    },
-    {
-      key: '4',
-      contractID: '#303123314',
-      phoneNum: '0935459488',
-      userName: 'Phong Tran',
-      dateTime: '13/05/2022, 15:33:43',
-      totalPrice: 34.41,
-      checkout: 'MOMO',
-    },
-    {
-      key: '5',
-      contractID: '#303123315',
-      phoneNum: '0935459488',
-      userName: 'Phong Tran',
-      dateTime: '13/05/2022, 15:33:43',
-      totalPrice: 34.41,
-      checkout: 'MOMO',
-    },
-    {
-      key: '6',
-      contractID: '#303123316',
-      phoneNum: '0935459488',
-      userName: 'Phong Tran',
-      dateTime: '13/05/2022, 15:33:43',
-      totalPrice: 34.41,
-      checkout: 'MOMO',
-    },
-  ];
+  const tableData: DataType[] = useMemo(
+    () =>
+      data
+        ? data.map((transaction, index) => ({
+            key: transaction.cart_id || String(index),
+            method: transaction.method || 'N/A',
+            cart_id: transaction.cart_id || `TICKET${index}`,
+            total_price: transaction.total_price ?? 0,
+            customer_phone_number: transaction.customer_phone_number || 'N/A',
+            customer_email: transaction.customer_email || 'N/A',
+            customer_name: transaction.customer_name || 'N/A',
+            create_at: formatToVietnamTime(transaction.create_at),
+          }))
+        : [],
+    [data]
+  );
 
   const columns: TableProps<DataType>['columns'] = [
     {
       title: 'Mã Giao Dịch',
-      dataIndex: 'contractID',
-      key: 'contractID', 
+      dataIndex: 'cart_id',
+      key: 'cart_id',
       render: (text: string) => <a>{text}</a>,
     },
     {
       title: 'Số Điện Thoại',
-      dataIndex: 'phoneNum',
-      key: 'phoneNum',
+      dataIndex: 'customer_phone_number',
+      key: 'customer_phone_number',
+      render: (text: string) => <a>{text || 'N/A'}</a>,
+    },
+    {
+      title: 'Email',
+      dataIndex: 'customer_email',
+      key: 'customer_email',
+      render: (text: string) => <a>{text || 'N/A'}</a>,
     },
     {
       title: 'Khách Hàng',
-      dataIndex: 'userName',
-      key: 'userName',
+      dataIndex: 'customer_name',
+      key: 'customer_name',
+      render: (text: string) => <a>{text || 'N/A'}</a>,
     },
     {
       title: 'Thời gian',
-      dataIndex: 'dateTime',
-      key: 'dateTime',
-      render: (text: string) => text,
+      dataIndex: 'create_at',
+      key: 'create_at',
+      render: (text: string) => <a>{text || 'N/A'}</a>,
     },
     {
       title: 'Tổng tiền',
-      dataIndex: 'totalPrice',
-      key: 'totalPrice',
+      dataIndex: 'total_price',
+      key: 'total_price',
       render: (value: number) =>
-        value.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' }), // Định dạng tiền tệ
+        value ? value.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' }) : '0 đ',
     },
     {
       title: 'Thanh Toán',
-      dataIndex: 'checkout',
-      key: 'checkout',
+      dataIndex: 'method',
+      key: 'method',
+      render: (text: string) => text || 'N/A',
     },
     {
       title: 'Hình Thức',
@@ -123,14 +100,21 @@ const DataContainer: React.FC = () => {
           <Button
             type="link"
             icon={<EditOutlined />}
-            onClick={() => handleViewDetail(record.contractID)}
+            onClick={() => handleViewDetail(record.cart_id)}
           />
         </Space>
       ),
     },
   ];
 
-  return <Table<DataType> columns={columns} dataSource={data} />;
+  return (
+    <Table<DataType>
+      columns={columns}
+      dataSource={tableData}
+      loading={isLoading}
+      locale={{
+        emptyText: <Empty description="Không có dữ liệu" />,
+      }}
+    />
+  );
 };
-
-export default DataContainer;
