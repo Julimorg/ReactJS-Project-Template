@@ -27,8 +27,9 @@ export const DataContainer: React.FC<DataContainerProps> = ({ data, isLoading })
   const navigate = useNavigate();
 
   const handleViewDetail = (contractID: string) => {
-    const cleanContractID = contractID.replace('#', '');
-    navigate(`/find-ticket/detail-ticket/${cleanContractID}`, { replace: true });
+    // const cleanContractID = contractID.replace('#', '');
+    // console.log(contractID);
+    navigate(`/find-ticket/detail-ticket/${contractID}`, { replace: true });
   };
 
   const tableData: DataType[] = useMemo(
