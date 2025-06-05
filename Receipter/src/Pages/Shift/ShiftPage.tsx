@@ -5,6 +5,7 @@ import type React from 'react';
 import DataAfterShift from './Component/DataAfterShift';
 import ButtonTextOnly from '@/Components/ButtonTextOnly/ButtonTextOnly';
 
+import ModalBox from '@/Components/ModalBox/ModalBox';
 import { useState } from 'react';
 import { useShiftStore } from '@/Hook/LocalUseContext/CrashierShift/ShiftProvider';
 import { useAuthStore } from '@/Store/auth';
@@ -31,6 +32,7 @@ const ShiftPage: React.FC = () => {
   } = useShiftStore();
 
   const userName = useAuthStore((state) => state.userName);
+  const [showEndShiftModal, setShowEndShiftModal] = useState(false);
   const [isLoadingOffShift, setIsLoadingOffShift] = useState(false);
   const { mutate: onShift, isPending: isOnShiftPending } = useOnShift();
   const { mutate: offShift, isPending: isOffShiftPending } = useOffShift();
@@ -39,15 +41,13 @@ const ShiftPage: React.FC = () => {
   interface ErrorResponse {
     detail?: string;
   }
-
   //? Function Handle On Shift
   function handleShiftOnWork() {
     if (!checkOnShift) {
       return toast.warn('Ca làm đang diễn ra. Vui lòng kết thúc ca trước.');
     }
     if (checkOffShift) {
-      setCheckOffShift(false);
-      setTimeOffShift('');
+      return setShowEndShiftModal(true);
     }
 
     onShift(undefined, {
@@ -87,7 +87,7 @@ const ShiftPage: React.FC = () => {
       onSuccess: (data: OffShift) => {
         setTimeOffShift(data.end_time || '');
         setTransactions(data.transaction || null);
-        setCheckOnShift(true); // Cho phép bắt đầu ca mới ngay
+        setCheckOnShift(true);
         setCheckOffShift(true);
         setIsLoadingOffShift(false);
         toast.success('Kết thúc ca làm thành công!');
@@ -149,6 +149,7 @@ const ShiftPage: React.FC = () => {
               $height="3em"
               $width="20em"
               onClick={handleShiftOnWork}
+              // disabled={isOnShiftPending}
             />
           ) : (
             <ButtonTextOnly
@@ -160,9 +161,28 @@ const ShiftPage: React.FC = () => {
               $height="3em"
               $width="20em"
               onClick={handleShiftOffWork}
+              // disabled={isOffShiftPending}
             />
           )}
         </div>
+        {showEndShiftModal && (
+          <ModalBox
+            title="Phiên làm việc của bạn đã kết thúc!"
+            width="max-w-2xl"
+            height="h-[10rem]"
+            className="border border-gray-200 bg-gray-50"
+            onOk={() => {
+              setShowEndShiftModal(false);
+            }}
+            onCancel={() => {
+              setShowEndShiftModal(false);
+            }}
+          >
+            <div>
+              <h3>Vui lòng đăng xuất tài khoản để tiếp tục</h3>
+            </div>
+          </ModalBox>
+        )}
       </div>
     </>
   );

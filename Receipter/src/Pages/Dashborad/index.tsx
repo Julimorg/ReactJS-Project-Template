@@ -63,7 +63,7 @@ const Dashboard = () => {
             title="Bán vé"
             description="Bán cho khách hàng một cách nhanh chóng"
             buttonText="Đi đến bán vé"
-            onClick={handleTicketNavigation}
+            onClick={() => navigate('/ticket')}
           />
           <Card
             icon={<Icons.Calendar style={{ color: '#29a36a' }} />}
