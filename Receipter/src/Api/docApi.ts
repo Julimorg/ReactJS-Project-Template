@@ -7,6 +7,7 @@ import { LanguageResponse } from '@/Interface/TLanguage';
 import { MomoResponse, oderMomo } from '@/Interface/TMomo';
 import { OffShift, OnShift } from '@/Interface/TShift';
 import { SearchResponse } from '@/Interface/TSearchTicket';
+import { ChangePass, ChangePassResponse } from '@/Interface/TChangePass';
 
 
 export const docApi = {
@@ -15,6 +16,14 @@ export const docApi = {
         const res = await axiosClient.post(url, body)
         return res.data
     },
+  /*--------------------------------------Change Password---------------------------------------------------------------- */
+ ChangePass: async (body: ChangePass): Promise<ChangePassResponse> => {
+  const url = `/account/change-password`;
+  const res = await axiosClient.post(url, body);
+  return res.data;
+},
+
+
   /*--------------------------------------PostOder---------------------------------------------------------------- */
     getLanguage:async ():Promise<LanguageResponse>=>{
       const url = `/language `

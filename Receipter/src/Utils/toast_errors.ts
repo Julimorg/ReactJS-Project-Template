@@ -1,7 +1,3 @@
-
-
-
-
 import { toast } from 'react-toastify';
 
 export type errorsMessage = {
@@ -9,19 +5,32 @@ export type errorsMessage = {
   messages: string[];
 };
 
-
-
 export const showToastErrors = (errors: any) => {
-  for (let key in errors) {
-    if (errors.hasOwnProperty(key)) {
+  if (!errors) return;
 
-      console.log(key, errors[key]);
+  
+  if (Array.isArray(errors)) {
+    errors.forEach((err) => {
+      if (err.description) {
+        toast.error(`${err.description}`);
+      } else if (err.code) {
+        toast.error(err.code);
+      }
+    });
+    return;
+  }
 
-      key === 'errors' &&
-        errors[key].map((err: errorsMessage) =>
-          err.messages.map((msg: string) => toast.error(`${err.key} - ${msg}`))
-        ),
-        key === 'message' && toast.error(errors[key]);
-    }
+  
+  if (errors.message) {
+    toast.error(errors.message);
+  }
+
+  // Dạng { errors: [{ key, messages }] }
+  if (Array.isArray(errors.errors)) {
+    errors.errors.forEach((err: errorsMessage) => {
+      err.messages.forEach((msg: string) => {
+        toast.error(`${err.key} - ${msg}`);
+      });
+    });
   }
 };

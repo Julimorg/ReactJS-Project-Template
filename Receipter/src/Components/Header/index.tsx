@@ -1,14 +1,11 @@
 import { Icons } from '@/Components/Icons';
-
 import { useAuthStore } from '@/Store/auth';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import ModalBox from '../ModalBox/ModalBox';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useShiftStore } from '@/Hook/LocalUseContext/CrashierShift/ShiftProvider';
+import ChangePasswordModal from './Component/ChangePasswordModal';
 
-/**
- * Navbar component renders the application's header with branding, navigation menu, and logout functionality.
- */
 const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const userName = useAuthStore((state) => state.userName);
@@ -17,7 +14,10 @@ const Navbar: React.FC = () => {
 
   const [showOnShiftModal, setShowOnShiftModal] = useState(false);
   const [showOffShiftModal, setShowOffShiftModal] = useState(false);
+  const [showUserMenu, setShowUserMenu] = useState(false);
+  const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
 
+  const userMenuRef = useRef<HTMLDivElement>(null);
   const selectedKey = location.pathname.split('/')[1] || 'dashboard';
 
   const handleLogout = () => {
@@ -29,82 +29,22 @@ const Navbar: React.FC = () => {
     navigate('/logout');
   };
 
-  const handleTicketNavigation = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-    if (checkOnShift) {
-      e.preventDefault();
-      setShowOnShiftModal(true);
-    }
-  };
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+        setShowUserMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
-  // off false on false  off true on false
   const menuItems = [
-    {
-      key: 'dashboard',
-      label: (
-        <Link
-          to="/dashboard"
-          className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
-            selectedKey === 'dashboard' ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
-          }`}
-        >
-          Hướng dẫn
-        </Link>
-      ),
-    },
-    {
-      key: 'ticket',
-      label: (
-        <Link
-          to="/ticket"
-          onClick={handleTicketNavigation}
-          className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
-            selectedKey === 'ticket' ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
-          }`}
-        >
-          Vé
-        </Link>
-      ),
-    },
-    {
-      key: 'find-ticket',
-      label: (
-        <Link
-          to="/find-ticket"
-          className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
-            selectedKey === 'find-ticket' ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
-          }`}
-        >
-          Tìm Kiếm
-        </Link>
-      ),
-    },
-    {
-      key: 'shift',
-      label: (
-        <Link
-          to="/shift"
-          className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
-            selectedKey === 'shift' ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
-          }`}
-        >
-          Ca làm việc
-        </Link>
-      ),
-    },
-    {
-      key: 'report',
-      label: (
-        <Link
-          to="/report"
-          // onClick = {() => resetShift()}
-          className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
-            selectedKey === 'report' ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
-          }`}
-        >
-          Báo cáo
-        </Link>
-      ),
-    },
+    { key: 'dashboard', label: 'Hướng dẫn', to: '/dashboard' },
+    { key: 'ticket', label: 'Vé', to: '/ticket' },
+    { key: 'find-ticket', label: 'Tìm Kiếm', to: '/find-ticket' },
+    { key: 'shift', label: 'Ca làm việc', to: '/shift' },
+    { key: 'report', label: 'Báo cáo', to: '/report' },
   ];
 
   return (
@@ -118,26 +58,57 @@ const Navbar: React.FC = () => {
 
       <div className="flex-1 mx-2">
         <nav className="flex justify-center gap-4 text-xl text-white">
-          {menuItems.map(({ key, label }) => (
-            <div key={key}>{label}</div>
+          {menuItems.map(({ key, label, to }) => (
+            <Link
+              key={key}
+              to={to}
+              className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
+                selectedKey === key ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
+              }`}
+            >
+              {label}
+            </Link>
           ))}
         </nav>
       </div>
 
       <div className="flex items-center gap-14">
-        <button
-          onClick={() => alert('Chức năng này chưa được triển khai.')}
-          className="flex items-center gap-1 text-white transition-transform hover:scale-110"
-        >
-          <Icons.User style={{ fontSize: 60 }} />
-          <p className="text-xl">{userName}</p>
-        </button>
+        <div className="relative" ref={userMenuRef}>
+          <button
+            onClick={() => setShowUserMenu((prev) => !prev)}
+            className="flex items-center gap-1 text-white transition-transform hover:scale-110"
+          >
+            <Icons.User style={{ fontSize: 60 }} />
+            <p className="text-xl">{userName}</p>
+          </button>
+
+          {showUserMenu && (
+            <div className="absolute right-0 z-50 w-64 mt-3 bg-white border border-gray-200 shadow-2xl rounded-2xl animate-fade-in">
+              <div className="px-6 py-4 text-base text-gray-600 border-b">
+                Tài khoản: <span className="font-semibold text-gray-900">{userName}</span>
+              </div>
+              <ul className="py-3">
+                <li>
+                  <button
+                    onClick={() => {
+                      setShowUserMenu(false);
+                      setShowChangePasswordModal(true);
+                    }}
+                    className="flex items-center w-full gap-3 px-6 py-3 text-lg text-left text-gray-800 transition duration-150 rounded-md hover:bg-gray-100"
+                  >
+                    <span>Đổi mật khẩu</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          )}
+        </div>
+
         <button onClick={handleLogout} className="text-white transition-transform hover:scale-110">
           <Icons.Logout style={{ fontSize: 60 }} />
         </button>
       </div>
 
-      {/* Modal Box check OnShift */}
       {showOnShiftModal && (
         <ModalBox
           title="Vui lòng bắt đầu ca làm"
@@ -148,9 +119,7 @@ const Navbar: React.FC = () => {
             setShowOnShiftModal(false);
             navigate('/shift');
           }}
-          onCancel={() => {
-            setShowOnShiftModal(false);
-          }}
+          onCancel={() => setShowOnShiftModal(false)}
         >
           <div>
             <h3>Vui lòng chuyển sang trang "Ca Làm Việc" để bắt đầu ca làm</h3>
@@ -158,7 +127,6 @@ const Navbar: React.FC = () => {
         </ModalBox>
       )}
 
-      {/* Modal Box check OffShift */}
       {showOffShiftModal && (
         <ModalBox
           title="Vui lòng kết thúc ca để đăng xuất"
@@ -169,15 +137,18 @@ const Navbar: React.FC = () => {
             setShowOffShiftModal(false);
             navigate('/shift');
           }}
-          onCancel={() => {
-            setShowOffShiftModal(false);
-          }}
+          onCancel={() => setShowOffShiftModal(false)}
         >
           <div>
             <h3>Vui lòng kết thúc ca để đăng xuất tài khoản</h3>
           </div>
         </ModalBox>
       )}
+
+      <ChangePasswordModal
+        visible={showChangePasswordModal}
+        onClose={() => setShowChangePasswordModal(false)}
+      />
     </header>
   );
 };
