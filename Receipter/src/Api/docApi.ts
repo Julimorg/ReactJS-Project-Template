@@ -7,6 +7,7 @@ import { LanguageResponse } from '@/Interface/TLanguage';
 import { MomoResponse, oderMomo } from '@/Interface/TMomo';
 import { OffShift, OnShift } from '@/Interface/TShift';
 import { SearchResponse } from '@/Interface/TSearchTicket';
+import { TicketDetailResponse } from '@/Interface/TTicketDetail';
 import { ChangePass, ChangePassResponse } from '@/Interface/TChangePass';
 
 
@@ -93,6 +94,13 @@ export const docApi = {
       const url = `search/ticket?${params.toString()}`;
       const res = await axiosClient.get(url);
       return res.data;
-  }
+  },
+
+    /*--------------------------------------Get Detail Ticket----------------------------------------------------------- */
+    GetDetailTicket:async(cart_id?: string):Promise<TicketDetailResponse> => {
+      const url = `detail-ticket/ticket?cart_id=${cart_id}`;
+      const res = await axiosClient.get(url);
+      return res.data;
+    }
 
 }

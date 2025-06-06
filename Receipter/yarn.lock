@@ -3198,10 +3198,10 @@ react-router@7.6.0:
     cookie "^1.0.1"
     set-cookie-parser "^2.6.0"
 
-react-simple-keyboard@^3.8.76:
-  version "3.8.76"
-  resolved "https://registry.yarnpkg.com/react-simple-keyboard/-/react-simple-keyboard-3.8.76.tgz#8a7fd2ae893cc4662a327d0d4bd9322e8681e6d2"
-  integrity sha512-okmzBvQz4csVRYgqTJwkDaV56/h1I9HWd6RYQhYSmru715NNH1fGW6/pPjxgvY5S0Fu8O91sk6ZkSnBGhM1SWw==
+react-simple-keyboard@^3.8.80:
+  version "3.8.80"
+  resolved "https://registry.yarnpkg.com/react-simple-keyboard/-/react-simple-keyboard-3.8.80.tgz#0acdb1a1188597c0b5631a7e0b988132c568a1f3"
+  integrity sha512-AodNyNnva47xDkJ4oAwvt/LsImrEoivyD+cZU/ZENgSIW38h8QY5gee1BzOGpaC3z8uYjr100HZMJB4AqdUi4w==
 
 react-toastify@^11.0.5:
   version "11.0.5"
