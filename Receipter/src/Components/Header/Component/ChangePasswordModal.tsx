@@ -1,7 +1,8 @@
-import { Modal, Form, Input, message } from 'antd';
+import { Modal, Form, Input } from 'antd';
 import { useState } from 'react';
 import { ChangePass } from '@/Interface/TChangePass';
 import { useChangePass } from '../Hook/useChangePassword';
+import { toast } from 'react-toastify';
 import { showToastErrors } from '@/Utils/toast_errors';
 
 interface ChangePasswordModalProps {
@@ -18,11 +19,11 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({ visible, onCl
     setLoading(true);
     try {
       await mutateAsync(values);
-      message.success('Đổi mật khẩu thành công!');
+      toast.success('Đổi mật khẩu thành công!');
       form.resetFields();
       onClose();
     } catch (err: any) {
-      showToastErrors(err?.response?.data);
+      showToastErrors(err);
     } finally {
       setLoading(false);
     }

@@ -5,32 +5,47 @@ export type errorsMessage = {
   messages: string[];
 };
 
-export const showToastErrors = (errors: any) => {
-  if (!errors) return;
+const shownMessages = new Set<string>(); 
 
-  
-  if (Array.isArray(errors)) {
-    errors.forEach((err) => {
-      if (err.description) {
-        toast.error(`${err.description}`);
-      } else if (err.code) {
-        toast.error(err.code);
-      }
+export const showToastErrors = (error: any) => {
+ 
+  if (typeof error?.message === 'string' && error.message.includes('status code')) {
+    return;
+  }
+
+  const data = error?.response?.data ?? error;
+  if (!data) return;
+
+  const showUniqueToast = (msg: string) => {
+    if (!shownMessages.has(msg)) {
+      toast.error(msg);
+      shownMessages.add(msg);
+      setTimeout(() => shownMessages.delete(msg), 5000); 
+    }
+  };
+
+  // Case 1: [{ code, description }]
+  if (Array.isArray(data)) {
+    data.forEach((err: any) => {
+      if (err.description) showUniqueToast(err.description);
+      else if (err.code) showUniqueToast(err.code);
     });
     return;
   }
 
-  
-  if (errors.message) {
-    toast.error(errors.message);
+  // Case 2: { message: "..." }
+  if (typeof data.message === 'string') {
+    showUniqueToast(data.message);
+    return;
   }
 
-  // Dạng { errors: [{ key, messages }] }
-  if (Array.isArray(errors.errors)) {
-    errors.errors.forEach((err: errorsMessage) => {
+  // Case 3: { errors: [{ key, messages: [...] }] }
+  if (Array.isArray(data.errors)) {
+    data.errors.forEach((err: errorsMessage) => {
       err.messages.forEach((msg: string) => {
-        toast.error(`${err.key} - ${msg}`);
+        showUniqueToast(`${err.key}: ${msg}`);
       });
     });
+    return;
   }
 };
