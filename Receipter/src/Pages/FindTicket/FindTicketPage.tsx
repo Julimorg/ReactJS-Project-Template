@@ -60,7 +60,7 @@ const FindTicket: React.FC = () => {
     <>
       {/* <Navbar /> */}
       <div className="find-ticket-container  ml-[2rem] mt-[1rem] ">
-         {(isLoading || isLoading) && <Loading />}
+        {(isLoading || isLoading) && <Loading />}
         <TextBigTitle $fontSize="30px" title="Tìm kiếm vé" />
 
         {/* Search Modal */}

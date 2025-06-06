@@ -91,23 +91,37 @@ const PayInfo: React.FC = () => {
   return (
     <div className="flex flex-col max-w-6xl gap-6 px-4 mx-auto mt-6 lg:flex-row ml-[32rem]">
       <div className="w-full lg:w-2/3">
-        {!qrCode && (
-          <div className="flex gap-4 mb-6">
-            <ButtonText
-              label="Quay lại"
-              onClick={handleBack}
-              className="flex-1 py-3 text-lg font-semibold text-white transition duration-200 bg-gray-500 border-none rounded-lg shadow-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50"
-            />
+        <div className="flex gap-4 mb-6 no-print">
+          {!qrCode ? (
+            <>
+              <ButtonText
+                label="Quay lại"
+                onClick={handleBack}
+                className="flex-1 py-3 text-lg font-semibold text-white transition duration-200 bg-gray-500 border-none rounded-lg shadow-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50"
+              />
+              <ButtonText
+                label="Hủy"
+                onClick={handleCancel}
+                className="flex-1 py-3 text-lg font-semibold text-white transition duration-200 bg-red-500 border-none rounded-lg shadow-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-50"
+              />
+            </>
+          ) : (
+            <>
+              <ButtonText
+                label="Quay về trang vé"
+                onClick={() => navigate('/ticket')}
+                className="flex-1 py-3 text-lg font-semibold text-white transition duration-200 bg-blue-600 border-none rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-50"
+              />
+              <ButtonText
+                label="In vé"
+                onClick={() => window.print()}
+                className="flex-1 py-3 text-lg font-semibold text-white transition duration-200 bg-green-600 border-none rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-opacity-50"
+              />
+            </>
+          )}
+        </div>
 
-            <ButtonText
-              label="Hủy"
-              onClick={handleCancel}
-              className="flex-1 py-3 text-lg font-semibold text-white transition duration-200 bg-red-500 border-none rounded-lg shadow-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-50"
-            />
-          </div>
-        )}
-
-        <div className="p-6 bg-white border border-gray-200 rounded-lg shadow-md">
+        <div id="printable" className="p-6 bg-white border border-gray-200 rounded-lg shadow-md">
           <OrderInfo {...orderResponse} />
 
           {!(qrCode && selectedMethod === 'cash') && (
@@ -153,6 +167,3 @@ const PayInfo: React.FC = () => {
 };
 
 export default PayInfo;
-function clearBooking() {
-  throw new Error('Function not implemented.');
-}
