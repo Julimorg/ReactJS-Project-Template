@@ -16,6 +16,7 @@ import { getBookingPayload } from '@/Pages/Ticket/Payment/GetPayload';
 import { useOrderResponseStore } from '@/Store/OderResponseStore';
 import { formatCurrency } from '@/Utils';
 import { useAuthStore } from '@/Store/auth';
+import { useShiftStore } from '@/Hook/LocalUseContext/CrashierShift/ShiftProvider';
 
 const CurrentTime: React.FC = () => {
   const time = useCurrentTime();
@@ -26,6 +27,7 @@ const Ticket: React.FC = () => {
   const navigate = useNavigate();
   const sendOrder = useSendOrder();
   const languageID = useAuthStore((state) => state.id);
+  const { checkOnShift } = useShiftStore();
   const { selectedItems, userInfo, setBooking } = useBookingStore();
   const setOrderResponse = useOrderResponseStore((state) => state.setOrderResponse);
 
@@ -253,10 +255,20 @@ const Ticket: React.FC = () => {
             <p className="text-lg font-semibold">{formatCurrency(totalPrice)}</p>
           </div>
 
+          {checkOnShift && (
+            <p className="mb-2 text-sm font-medium text-center text-red-600">
+              Bạn Cần Bắt Đầu Ca Làm Để Đặt Vé
+            </p>
+          )}
           <ButtonText
             label="Đặt Vé"
             onClick={handleOrder}
-            className="w-full py-2 text-xl font-bold text-white bg-green-600 border-none rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
+            disabled={checkOnShift}
+            className={`w-full py-2 text-xl font-bold text-white rounded-lg shadow-md border-none focus:outline-none focus:ring-2 focus:ring-opacity-50 ${
+              checkOnShift
+                ? 'bg-gray-400 cursor-not-allowed'
+                : 'bg-green-600 hover:bg-green-700 focus:ring-green-500'
+            }`}
           />
         </div>
       </div>

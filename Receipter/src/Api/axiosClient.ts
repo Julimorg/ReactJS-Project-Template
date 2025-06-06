@@ -1,29 +1,15 @@
+import axios, { AxiosResponse } from 'axios';
 import { useAuthStore } from '@/Store/auth';
-import axios from 'axios';
-import type { AxiosResponse } from 'axios';
+import { toast } from 'react-toastify'; 
+
+
 
 const axiosClient = axios.create({
   baseURL: 'https://zen-api.stlsolution.com/api/v1',
-  // baseURL: 'http://192.168.1.13:5005/api/v1',yarn
-  
-
-
   headers: {
     'Content-Type': 'application/json',
   },
 });
-
-// bắt response từ api
-axiosClient.interceptors.response.use(
-  (response: AxiosResponse) => {
-    // console.log('Response:', response.data);
-    return response;
-  },
-  // (error) => {
-  //   console.error('API Error:', error);
-  //   return Promise.reject(error);
-  // }
-);
 
 axiosClient.interceptors.request.use(
   (config) => {
@@ -33,9 +19,27 @@ axiosClient.interceptors.request.use(
     }
     return config;
   },
+  (error) => Promise.reject(error)
+);
+
+
+axiosClient.interceptors.response.use(
+  (response) => response,
   (error) => {
+    const res = error.response;
+
+    const isHandled =
+      Array.isArray(res?.data) || res?.data?.message || res?.data?.errors;
+
+    if (!isHandled) {
+      // fallback nếu lỗi không rõ
+      // toast.error('Đã có lỗi xảy ra. Vui lòng thử lại.'); 
+    }
+
+    
     return Promise.reject(error);
   }
 );
 
 export default axiosClient;
+
