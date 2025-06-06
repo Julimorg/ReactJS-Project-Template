@@ -6,3 +6,31 @@
 .ant-menu-item-selected {
   border-radius: 8px !important;
 }
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #printable,
+  #printable * {
+    visibility: visible !important;
+  }
+
+  #printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 20px;
+  }
+
+  header, nav, .no-print {
+    display: none !important;
+  }
+
+  @page {
+    size: A5 portrait;
+    margin: 10mm;
+  }
+}

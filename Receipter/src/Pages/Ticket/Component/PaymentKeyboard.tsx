@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import Keyboard from 'react-simple-keyboard';
 import 'react-simple-keyboard/build/css/index.css';
 
@@ -10,30 +10,37 @@ const PaymentKeyboard: React.FC<PaymentKeyboardProps> = ({ total }) => {
   const [input, setInput] = useState<string>('');
   const [given, setGiven] = useState<number>(0);
   const [change, setChange] = useState<number>(0);
+  const keyboardRef = useRef<any>(null);
 
   const quickAmounts: number[] = [10000, 20000, 50000, 100000, 200000, 500000];
 
   const handleQuickAmount = (amount: number) => {
-    const newInput = amount.toString();
-    setInput(newInput);
+    const strAmount = amount.toString();
+    setInput(strAmount);
+    keyboardRef.current?.setInput(strAmount);
     setGiven(amount);
     setChange(amount - total);
   };
 
-  const onChange = (input: string) => {
-    setInput(input);
-  };
-
   const onKeyPress = (button: string) => {
     if (button === '{bksp}') {
-      setInput((prev) => prev.slice(0, -1));
+      setInput((prev) => {
+        const updated = prev.slice(0, -1);
+        keyboardRef.current?.setInput(updated);
+        return updated;
+      });
     } else if (button === '{enter}') {
       const amount = parseInt(input || '0', 10);
       setGiven(amount);
       setChange(amount - total);
       setInput('');
+      keyboardRef.current?.setInput('');
     } else {
-      setInput((prev) => prev + button);
+      setInput((prev) => {
+        const updated = prev + button;
+        keyboardRef.current?.setInput(updated);
+        return updated;
+      });
     }
   };
 
@@ -79,8 +86,8 @@ const PaymentKeyboard: React.FC<PaymentKeyboardProps> = ({ total }) => {
       </div>
 
       <Keyboard
+        keyboardRef={(r) => (keyboardRef.current = r)}
         layout={layout}
-        onChange={onChange}
         onKeyPress={onKeyPress}
         theme={'hg-theme-default myTheme'}
         buttonTheme={[

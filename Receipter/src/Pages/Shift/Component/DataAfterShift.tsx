@@ -9,6 +9,7 @@ interface DataType {
   contractID: string;
   phoneNum: string;
   userName: string;
+  userEmail: string;
   dateTime: string;
   totalPrice: number;
   checkout: string;
@@ -19,7 +20,6 @@ interface DataAfterShiftProps {
 }
 
 const DataAfterShift: React.FC<DataAfterShiftProps> = ({ transactions }) => {
-  
   //? Dùng useMEMO để optimize render transaction data thay vì dùng map
   const data: DataType[] = React.useMemo(
     () =>
@@ -29,6 +29,7 @@ const DataAfterShift: React.FC<DataAfterShiftProps> = ({ transactions }) => {
             contractID: transaction.id ? `#${transaction.id}` : `#${index}`,
             phoneNum: transaction.customer_phone_number || 'N/A',
             userName: transaction.customer_name || 'N/A',
+            userEmail: transaction.customer_email || 'N/A',
             dateTime: formatToVietnamTime(transaction.create_at),
             totalPrice: transaction.total_price ?? 0,
             checkout: transaction.method || 'N/A',
@@ -56,8 +57,8 @@ const DataAfterShift: React.FC<DataAfterShiftProps> = ({ transactions }) => {
     },
     {
       title: 'Email',
-      dataIndex: 'useEmail',
-      key: 'useEmail',
+      dataIndex: 'userEmail',
+      key: 'userEmail',
     },
     {
       title: 'Thời gian',
