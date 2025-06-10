@@ -44,6 +44,7 @@ const Navbar: React.FC = () => {
     { key: 'ticket', label: 'Vé', to: '/ticket' },
     { key: 'find-ticket', label: 'Tìm Kiếm', to: '/find-ticket' },
     { key: 'shift', label: 'Ca làm việc', to: '/shift' },
+    { key: 'test', label: 'text signal r', to: '/testsignalR' },
     // { key: 'report', label: 'Báo cáo', to: '/report' },
   ];
 

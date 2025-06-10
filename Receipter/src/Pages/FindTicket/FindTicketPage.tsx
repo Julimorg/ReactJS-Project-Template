@@ -67,7 +67,7 @@ const FindTicket: React.FC = () => {
         <div className="search-container flex gap-[5em] border-b-[1px] border-solid border-[#333333]/20 pb-[1rem] mr-[2rem]">
           <TextField
             title={
-              error ? 'Vui lòng không bỏ trống thông tin' : 'Nhập tên khách hàng hoặc số điện thoại'
+              error ? 'Vui lòng không bỏ trống thông tin' : 'Nhập email khách hàng hoặc số điện thoại'
             }
             width="50rem"
             height="4rem"

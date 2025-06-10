@@ -10,6 +10,7 @@ import Navbar from '@/Components/Header';
 import DetailTicketPage from '@/Pages/DetailTicket/DetailTicketPage';
 import PayInfo from '@/Pages/Ticket/Payment/PayInfo';
 import Invoice from '@/Pages/Ticket/Invoice/Invoice';
+import { TestSignalR } from '@/Pages/testSignalR/testSignalR';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -36,6 +37,7 @@ const DefaultRouter = () => {
         </Route>
         <Route path="/shift" element={<Shift />} />
         <Route path="/report" element={<Report />} />
+        <Route path="/testsignalR" element={<TestSignalR />} />
       </Route>
     </Routes>
   );
