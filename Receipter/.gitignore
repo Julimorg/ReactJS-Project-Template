@@ -23,3 +23,22 @@ dist-ssr
 *.sln
 *.sw?
 .env
+# Windows system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Windows executable or debug
+*.exe
+*.dll
+*.bat
+*.cmd
+
+# Git conflicts backup
+*.orig
+
+# Mac system file (nếu ai đó dùng mac)
+.AppleDouble
+.LSOverride
+
+
