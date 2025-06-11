@@ -3,9 +3,9 @@ import TextBigTitle from '@/Components/TextBigTitle/TextBigTitle';
 import type React from 'react';
 import TextField from '@/Components/TextField/TextFieldText';
 
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import Keyboard from 'react-simple-keyboard';
+// import Keyboard from 'react-simple-keyboard';
 import { useSearchTicket } from './Hook/useSearchTicket';
 import { ReqSearchTicket } from '@/Interface/TSearchTicket';
 import { DataContainer } from './Components/DataContainer';
@@ -15,12 +15,12 @@ import Loading from '@/Components/Loading';
 const FindTicket: React.FC = () => {
   //? --- parameter declared ---
   const location = useLocation();
-
+  const navigate = useNavigate();
   //? --- React Hook declared ---
   const [isSearched, setIsSearched] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const [error, setIsError] = useState(false);
-  const [showKeyboard, setShowKeyboard] = useState<boolean>(false);
+  // const [showKeyboard, setShowKeyboard] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState(false);
   const { mutate, data } = useSearchTicket();
 
@@ -47,14 +47,15 @@ const FindTicket: React.FC = () => {
           console.error('Search Error:', error);
         },
       });
+      navigate("/find-ticket");
     }
   };
-  const handleFocus = () => {
-    setShowKeyboard(true);
-  };
-  const handleKeyboardChange = (input: string) => {
-    setSearchValue(input);
-  };
+  // const handleFocus = () => {
+  //   setShowKeyboard(true);
+  // };
+  // const handleKeyboardChange = (input: string) => {
+  //   setSearchValue(input);
+  // };
 
   return (
     <>
@@ -75,9 +76,9 @@ const FindTicket: React.FC = () => {
             border={error ? '1px solid red' : '1px solid #d9d9d9'}
             placeholderColor={error ? '#CD5C5C' : '#d9d9d9'}
             value={searchValue}
-            onFocus={handleFocus}
+            // onFocus={handleFocus}
             onChange={(e) => setSearchValue(e.target.value)}
-            onBlur={() => setShowKeyboard(false)}
+            // onBlur={() => setShowKeyboard(false)}
           />
           <ButtonTextOnly
             title="Tìm kiếm"
