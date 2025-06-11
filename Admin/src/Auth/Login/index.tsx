@@ -45,7 +45,7 @@ const Login: React.FC = () => {
         onSuccess: () => {
           setLoading(false);
           toast.success(t('login.loginSuccess') || 'Login successful');
-          navigate('/hello');
+          navigate('/dashboard');
         },
         onError: (error: any) => {
           setLoading(false);

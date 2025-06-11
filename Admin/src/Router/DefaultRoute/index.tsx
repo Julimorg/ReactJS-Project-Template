@@ -1,7 +1,7 @@
 import { Routes, Route, Outlet } from 'react-router-dom';
 import Sidebar from '../../Components/SideBar/SideBar';
 import Login from '@/Auth/Login';
-import AboutPage from '@/Page/Home';
+import DashBoardPage from '@/Page/DashBoard/DashBoardPage';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -18,7 +18,7 @@ const DefaultRouter = () => {
       <Route path="/" element={<Login />} />
       {/* <Route path="/logout" element={<Logout />} /> */}
       <Route element={<LayoutWithNavbar />}>
-        <Route path="/hello" element={<AboutPage />} />
+        <Route path="/dashboard" element={<DashBoardPage />} />
       </Route>
     </Routes>
   );
