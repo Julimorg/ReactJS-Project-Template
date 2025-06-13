@@ -10,6 +10,7 @@ import PaymentMethodSelector from './Component/PaymentMethodSelector';
 import OrderInfo from './Component/OrderInfo';
 import ButtonText from '@/Components/ButtonText-H';
 import { useBookingStore } from '@/Store/BookingStore';
+import { useSignalRPaymentListener } from './Hook/useSignalRMomo';
 
 const PayInfo: React.FC = () => {
   const { orderResponse, clearOrderResponse } = useOrderResponseStore();
@@ -17,6 +18,7 @@ const PayInfo: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [selectedMethod, setSelectedMethod] = useState<'cash' | 'momo'>('cash');
   const [qrCode, setQrCode] = useState<string | null>(null);
+  useSignalRPaymentListener(orderResponse?.cart_id);
 
   const clearBooking = useBookingStore((state) => state.clearBooking);
 
