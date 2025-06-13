@@ -1,5 +1,5 @@
 import {
-  DashboardOutlined,
+
   TagOutlined,
   SettingOutlined,
   UserOutlined,
@@ -7,6 +7,11 @@ import {
   CalendarOutlined,
   BarChartOutlined,
   DesktopOutlined,
+  ScanOutlined,
+  PrinterOutlined,
+  CreditCardOutlined,
+  ControlOutlined,
+  TabletOutlined 
 } from '@ant-design/icons';
 
 import { useState } from 'react';
@@ -26,7 +31,7 @@ const Sidebar = () => {
     }`;
 
   return (
-    <aside className="w-64 h-screen p-4 bg-white shadow-md">
+    <aside className="w-64 h-screen p-4 bg-white shadow-md z-[1000]">
     <div className="div">
       <button onClick={() => navigate('/dashboard')}>
         <span className="flex items-center gap-2">
@@ -78,7 +83,7 @@ const Sidebar = () => {
           className="flex items-center justify-between w-full px-4 py-2 font-medium text-gray-700 rounded-lg hover:bg-gray-100"
         >
           <span className="flex items-center gap-2">
-            <SettingOutlined />
+            <ControlOutlined />
             Quản lý hệ thống
           </span>
           <span>{openMenu === 'system' ? '▲' : '▼'}</span>
@@ -92,19 +97,19 @@ const Sidebar = () => {
           </span>
                   <div className="py-2 pl-8 space-y-2">
                   <NavLink to="/devicePos" className={menuItemClass}>
-                    <DesktopOutlined />
+                    <CreditCardOutlined  />
                    Máy Pos
                   </NavLink>
                   <NavLink to="/devicePrinter" className={menuItemClass}>
-                    <DesktopOutlined />
+                    <PrinterOutlined  />
                    Máy in
                   </NavLink>
                   <NavLink to="/deviceScan" className={menuItemClass}>
-                    <DesktopOutlined />
+                    <ScanOutlined  />
                    Máy quét
                   </NavLink>
                   <NavLink to="/deviceKiosk" className={menuItemClass}>
-                    <DesktopOutlined />
+                    <TabletOutlined  />
                    Máy Kiosk
                   </NavLink>
                   </div>
@@ -125,7 +130,7 @@ const Sidebar = () => {
       </div>
 
       <div className="mt-4">
-        <NavLink to="/analytics" className={menuItemClass}>
+        <NavLink to="/reportingAndAnalysis" className={menuItemClass}>
           <BarChartOutlined />
           Báo cáo & Phân tích
         </NavLink>

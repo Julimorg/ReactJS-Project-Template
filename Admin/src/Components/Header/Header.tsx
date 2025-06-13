@@ -22,7 +22,7 @@ const Logo: React.FC = () => {
           onClick={() => setShowMenu(!showMenu)}
           className="flex items-center cursor-pointer gap-2 px-4 py-2 rounded hover:bg-gray-100"
         >
-          <Avatar icon={<UserOutlined />} style={{ backgroundColor: '#4CAF50' }} />
+          <Avatar icon={<UserOutlined />} style={{ backgroundColor: '#1240A8' }} />
           <span className="font-semibold text-gray-700">Admin</span>
         </div>
 
