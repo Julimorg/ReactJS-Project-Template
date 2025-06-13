@@ -10,10 +10,11 @@ import {
 } from '@ant-design/icons';
 
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 
 const Sidebar = () => {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const navigate = useNavigate(); 
 
   const toggleMenu = (menu: string) => {
     setOpenMenu(openMenu === menu ? null : menu);
@@ -26,10 +27,16 @@ const Sidebar = () => {
 
   return (
     <aside className="w-64 h-screen p-4 bg-white shadow-md">
-      <h1 className="flex items-center gap-2 mb-6 text-lg font-bold text-blue-900">
-        <DesktopOutlined className="text-2xl" />
-        Trang Quản Lý
-      </h1>
+    <div className="div">
+      <button onClick={() => navigate('/dashboard')}>
+        <span className="flex items-center gap-2">
+          <h1 className="flex items-center gap-2 mb-6 text-lg font-bold text-blue-900">
+            <DesktopOutlined className="text-2xl" />
+            Trang Quản Lý
+          </h1>
+        </span>
+      </button>
+    </div>
 
       <div>
         <button
@@ -37,7 +44,7 @@ const Sidebar = () => {
           className="flex items-center justify-between w-full px-4 py-2 font-medium text-gray-700 rounded-lg hover:bg-gray-100"
         >
           <span className="flex items-center gap-2">
-            <TagOutlined /> {/* thay TicketOutlined thành TagOutlined */}
+            <TagOutlined />
             Quản lý vé
           </span>
           <span>{openMenu === 'ticket' ? '▲' : '▼'}</span>
@@ -46,12 +53,20 @@ const Sidebar = () => {
         {openMenu === 'ticket' && (
           <div className="py-2 pl-8 space-y-2">
             <NavLink to="/tickets" className={menuItemClass}>
-              <TagOutlined /> {/* cũng thay đổi ở đây */}
+              <TagOutlined />
               Loại vé và Dịch vụ
             </NavLink>
-            <NavLink to="/discounts" className={menuItemClass}>
+            <NavLink to="/ticketNotApplicable" className={menuItemClass}>
               <TagOutlined />
-              Mã giảm giá
+              Vé chưa áp dụng
+            </NavLink>
+            <NavLink to="/manageCouponCodes" className={menuItemClass}>
+              <TagOutlined />
+              Quản lý mã giảm giá
+            </NavLink>
+            <NavLink to="/discountedTickets" className={menuItemClass}>
+              <TagOutlined />
+              Vé đã giảm giá
             </NavLink>
           </div>
         )}
@@ -71,10 +86,28 @@ const Sidebar = () => {
 
         {openMenu === 'system' && (
           <div className="py-2 pl-8 space-y-2">
-            <NavLink to="/devices" className={menuItemClass}>
-              <DesktopOutlined />
-              Quản lí thiết bị
-            </NavLink>
+          <span className="flex items-center gap-2">
+            <DesktopOutlined />
+            Quản lý thiết bị
+          </span>
+                  <div className="py-2 pl-8 space-y-2">
+                  <NavLink to="/devicePos" className={menuItemClass}>
+                    <DesktopOutlined />
+                   Máy Pos
+                  </NavLink>
+                  <NavLink to="/devicePrinter" className={menuItemClass}>
+                    <DesktopOutlined />
+                   Máy in
+                  </NavLink>
+                  <NavLink to="/deviceScan" className={menuItemClass}>
+                    <DesktopOutlined />
+                   Máy quét
+                  </NavLink>
+                  <NavLink to="/deviceKiosk" className={menuItemClass}>
+                    <DesktopOutlined />
+                   Máy Kiosk
+                  </NavLink>
+                  </div>
             <NavLink to="/users" className={menuItemClass}>
               <UserOutlined />
               Quản lí người dùng
@@ -95,6 +128,12 @@ const Sidebar = () => {
         <NavLink to="/analytics" className={menuItemClass}>
           <BarChartOutlined />
           Báo cáo & Phân tích
+        </NavLink>
+      </div>
+      <div className="mt-4">
+        <NavLink to="/settings" className={menuItemClass}>
+          <SettingOutlined />
+          Cài đặt hệ thống
         </NavLink>
       </div>
     </aside>
