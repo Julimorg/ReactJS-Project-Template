@@ -14,6 +14,16 @@ export const useSignalRPaymentListener = (cartId?: string | null) => {
       .withAutomaticReconnect()
       .build();
 
+      connection.start()
+      .then(() => {
+        console.log("Kết nối SignalR thành công");
+        // Join vào group theo cartId
+        connection.invoke("JoinGroup", cartId)
+          .then(() => console.log(`Joined group ${cartId}`))
+          .catch(err => console.error("Lỗi khi join group:", err));
+      })
+      .catch((err) => console.error("Lỗi kết nối SignalR:", err));
+
     connection.start()
       .then(() => console.log("Kết nối SignalR thành công"))
       .catch((err) => console.error("Lỗi kết nối SignalR:", err));
