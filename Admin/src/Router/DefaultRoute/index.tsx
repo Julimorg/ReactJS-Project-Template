@@ -1,24 +1,35 @@
 import { Routes, Route, Outlet } from 'react-router-dom';
-import Sidebar from '../../Components/SideBar/SideBar';
+import Sidebar from '@/Components/SideBar/SideBar';
 import Login from '@/Auth/Login';
-import DashBoardPage from '@/Page/DashBoard/DashBoardPage';
+import AboutPage from '@/Page/Home';
+import Dashboard from '@/Page/Dashboard/Dashboard';
+import Ticket from '@/Page/Ticket/Ticket';
+import TicketNotApplicable from '@/Page/TicketNotApplicable/TicketNotApplicable';
+import ManageCouponCodes from '@/Page/ManageCouponCodes/ManageCouponCodes';
+import DiscountedTickets from '@/Page/DiscountedTickets/DiscountedTickets';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
     <>
-      <Sidebar />
-      <main className="p-4 mb-[1rem] mt-[6rem]">
-        <Outlet />
-      </main>
+  <div className="flex min-h-screen">
+    <Sidebar />
+    <main className="flex-1 p-4 bg-gray-100">
+      <Outlet />
+    </main>
+  </div>
     </>
   );
 
   return (
     <Routes>
       <Route path="/" element={<Login />} />
-      {/* <Route path="/logout" element={<Logout />} /> */}
       <Route element={<LayoutWithNavbar />}>
-        <Route path="/dashboard" element={<DashBoardPage />} />
+        <Route path="/hello" element={<AboutPage />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/tickets" element={<Ticket />} />
+        <Route path="/ticketNotApplicable" element={<TicketNotApplicable />} />
+        <Route path="/manageCouponCodes" element={<ManageCouponCodes />} />
+        <Route path="/discountedTickets" element={<DiscountedTickets />} />
       </Route>
     </Routes>
   );
