@@ -2,13 +2,14 @@ import type { Login, LoginResponseTokenData } from '@/Interface/auth';
 import axiosClient from './axiosClient';
 import type { TServiceItem } from '@/Interface/TServiceItems';
 import {  OrderPayload, OrderResponse } from '@/Interface/SendOder';
-import { OrderSuccessResponse } from '@/Interface/OderSuccess';
+
 import { LanguageResponse } from '@/Interface/TLanguage';
 import { MomoResponse, oderMomo } from '@/Interface/TMomo';
 import { OffShift, OnShift } from '@/Interface/TShift';
 import { SearchResponse } from '@/Interface/TSearchTicket';
 import { TicketDetailResponse } from '@/Interface/TTicketDetail';
 import { ChangePass, ChangePassResponse } from '@/Interface/TChangePass';
+import { OrderSuccessResponse } from '@/Interface/TCash';
 
 
 export const docApi = {
