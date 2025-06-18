@@ -1,5 +1,5 @@
 import React from 'react';
-import TicketTable from './Components/TicketTable';
+import TableTicket from './Components/TableTicket';
 import Header from '@/Components/Header/Header';
 const Ticket = () => {
   return (
@@ -10,7 +10,7 @@ const Ticket = () => {
            Loại vé và dịch vụ
         </h1>
         </div>      
-      <TicketTable />
+      <TableTicket />
     </div>
   );
 };

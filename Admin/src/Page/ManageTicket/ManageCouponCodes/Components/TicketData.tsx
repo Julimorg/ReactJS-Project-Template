@@ -13,10 +13,10 @@ export interface TicketData {
 }
 
 export const TicketData: TicketData[] = [
-  { id: 1, type: 'Vé người lớn', name: 'Vé thăm quan', price: '100,000 VND', description: 'Mô tả',image:'dao hao tạc',combo: 'Yes',discount:'Yes', status: 'active', afterDiscount: '90,000 VND' },
-  { id: 2, type: 'Vé người lớn', name: 'Vé thăm quan', price: '90,000 VND', description: 'Mô tả',image:'dao hao tạc',combo: 'No',discount:'No', status: 'active', afterDiscount: '90,000 VND' },
-  { id: 3, type: 'Vé người lớn', name: 'Vé thăm quan', price: '80,000 VND', description: 'Mô tả',image:'dao hao tạc',combo: 'Yes',discount:'No', status: 'active', afterDiscount: '80,000 VND' },
-  { id: 4, type: 'Vé người lớn', name: 'Vé thăm quan', price: '70,000 VND', description: 'Mô tả',image:'dao hao tạc',combo: 'No',discount:'Yes', status: 'active', afterDiscount: '60,000 VND' },
-  { id: 5, type: 'Vé người lớn', name: 'Vé thăm quan', price: '60,000 VND', description: 'Mô tả',image:'dao hao tạc',combo: 'Yes',discount:'No', status: 'active', afterDiscount: '60,000 VND'},
+  { id: 1, type: 'Vé người lớn', name: 'Vé thăm quan', price: '100,000 VND', description: 'Mô tả',image:'dao hai tạc',combo: 'Yes',discount:'Yes', status: 'active', afterDiscount: '90,000 VND' },
+  { id: 2, type: 'Vé người lớn', name: 'Vé thăm quan', price: '90,000 VND', description: 'Mô tả',image:'dao hai tạc',combo: 'No',discount:'No', status: 'active', afterDiscount: '90,000 VND' },
+  { id: 3, type: 'Vé người lớn', name: 'Vé thăm quan', price: '80,000 VND', description: 'Mô tả',image:'dao hai tạc',combo: 'Yes',discount:'No', status: 'active', afterDiscount: '80,000 VND' },
+  { id: 4, type: 'Vé người lớn', name: 'Vé thăm quan', price: '70,000 VND', description: 'Mô tả',image:'dao hai tạc',combo: 'No',discount:'Yes', status: 'active', afterDiscount: '60,000 VND' },
+  { id: 5, type: 'Vé người lớn', name: 'Vé thăm quan', price: '60,000 VND', description: 'Mô tả',image:'dao hai tạc',combo: 'Yes',discount:'No', status: 'active', afterDiscount: '60,000 VND'},
 
 ];

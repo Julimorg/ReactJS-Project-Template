@@ -4,7 +4,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Data } from './Data';
 import {  FaTrash } from 'react-icons/fa';
-import { SettingFilled } from '@ant-design/icons';
+import { EditFilled } from '@ant-design/icons';
 
 const Table = () => {
   const navigate = useNavigate();
@@ -63,7 +63,7 @@ const Table = () => {
                       className="hover:text-blue-600"
                       onClick={() => navigate('/settings-users')}
                     >
-                      <SettingFilled />
+                      <EditFilled />
                     </button>
                     <button
                       className="hover:text-red-600"
