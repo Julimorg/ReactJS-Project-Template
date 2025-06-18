@@ -12,9 +12,24 @@ function QuickAccess() {
         >
           Tạo vé
         </button>
-        <button className="bg-white shadow p-4 rounded text-sm font-medium">Mã giảm giá</button>
-        <button className="bg-white shadow p-4 rounded text-sm font-medium">Báo cáo</button>
-        <button className="bg-white shadow p-4 rounded text-sm font-medium">Ca làm việc</button>
+        <button
+          className="bg-white shadow p-4 rounded text-sm font-medium"
+          onClick={() => navigate('/discountedTickets')}
+        >
+          Mã giảm giá
+        </button>
+        <button
+          className="bg-white shadow p-4 rounded text-sm font-medium"
+          onClick={() => navigate('/reportingAndAnalysis')}
+        >
+          Báo cáo
+        </button>
+        <button
+          className="bg-white shadow p-4 rounded text-sm font-medium"
+          onClick={() => navigate('/shifts')}
+        >
+          Ca làm việc
+        </button>
       </div>
       <div className="bg-white shadow p-4 rounded">
         <h2 className="text-sm font-semibold mb-2">
