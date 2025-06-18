@@ -15,7 +15,6 @@ const Logo: React.FC = () => {
   };
 
   return (
-    // Đưa toàn bộ phần này lên top và cách 1 khoảng bằng top-4
     <div className="absolute top-4 right-0 w-full flex justify-end pr-6 z-50">
       <div className="relative inline-block text-left">
         <div

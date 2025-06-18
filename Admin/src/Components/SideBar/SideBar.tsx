@@ -65,13 +65,13 @@ const Sidebar = () => {
               <TagOutlined />
               Vé chưa áp dụng
             </NavLink>
-            <NavLink to="/manageCouponCodes" className={menuItemClass}>
-              <TagOutlined />
-              Quản lý mã giảm giá
-            </NavLink>
             <NavLink to="/discountedTickets" className={menuItemClass}>
               <TagOutlined />
               Vé đã giảm giá
+            </NavLink>
+            <NavLink to="/manageCouponCodes" className={menuItemClass}>
+              <TagOutlined />
+              Quản lí vé
             </NavLink>
           </div>
         )}

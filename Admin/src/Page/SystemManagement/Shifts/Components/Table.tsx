@@ -11,7 +11,7 @@ const Table = () => {
         <p className="font-semibold">Quản lí ca làm việc</p>
         <button
           className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-          onClick={() => navigate('/add-users')}
+          onClick={() => navigate('/add-shift')}
         >
           + Thêm ca làm việc
         </button>

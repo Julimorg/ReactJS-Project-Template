@@ -1,5 +1,5 @@
 import React from 'react';
-import TicketTable from './Components/TicketTable';
+import TableManageCouponCodes from './Components/TableManageCouponCodes';
 import Header from '@/Components/Header/Header';
 
 const ManageCouponCodes = () => {
@@ -8,10 +8,10 @@ const ManageCouponCodes = () => {
         <Header />
         <div className="flex justify-center items-center w-full h-16">
         <h1 className="text-2xl font-bold text-gray-800 text-center">
-           Quản lí mã giảm giá
+           Quản lí vé
         </h1>
         </div>
-      <TicketTable />
+      <TableManageCouponCodes />
     </div>
   );
 };

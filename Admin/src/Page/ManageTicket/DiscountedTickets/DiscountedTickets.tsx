@@ -1,5 +1,5 @@
 import React from 'react';
-import TicketTable from './Components/TicketTable';
+import TicketTable from './Components/TableTicket';
 import Header from '@/Components/Header/Header';
 
 const DiscountedTickets = () => {
