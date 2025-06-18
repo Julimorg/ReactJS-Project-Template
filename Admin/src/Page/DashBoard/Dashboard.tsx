@@ -1,7 +1,8 @@
-import QuickAccess from './Components/QuickAccess';
-import StatCard from './Components/StatCard';
-import Chart from './Components/Chart';
+
 import Header from "@/Components/Header/Header";
+import StatCard from "@/Page/DashBoard/Components/StatCard";
+import Chart from "@/Page/DashBoard/Components/Chart";
+import QuickAccess from "@/Page/DashBoard/Components/QuickAccess";
 
 
 
