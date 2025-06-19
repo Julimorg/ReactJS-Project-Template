@@ -1,6 +1,6 @@
 import React from 'react';
-import { FaEdit, FaTrash } from 'react-icons/fa';
-import { PlusCircleFilled } from '@ant-design/icons';
+import { FaEdit, FaTrash, FaPlusCircle } from 'react-icons/fa'; // dùng FaPlusCircle cho nút thêm
+
 interface Ticket {
   id: string;
   type: string;
@@ -21,6 +21,7 @@ interface TicketTableProps {
   showActions?: boolean;
   addButtonText?: string;
   onAdd?: () => void;
+  onAddRow?: (ticket: Ticket) => void;
   onEdit?: (ticket: Ticket) => void;
   onDelete?: (ticket: Ticket) => void;
 }
@@ -32,11 +33,10 @@ const TicketTable: React.FC<TicketTableProps> = ({
   showActions = false,
   addButtonText,
   onAdd,
+  onAddRow,
   onEdit,
   onDelete,
 }) => {
-//   const navigate = useNavigate();
-
   return (
     <div className="border rounded-md p-4 bg-white">
       <div className="flex justify-between items-center mb-4">
@@ -50,12 +50,12 @@ const TicketTable: React.FC<TicketTableProps> = ({
           </button>
         )}
       </div>
-        <input
+
+      <input
         type="text"
         placeholder="Tìm kiếm loại vé..."
         className="w-full mb-4 p-2 border rounded"
       />
-
 
       <div className="overflow-x-auto">
         <table className="w-full table-auto border-collapse text-sm">
@@ -106,9 +106,9 @@ const TicketTable: React.FC<TicketTableProps> = ({
                 {showActions && (
                   <td className="border px-4 py-2">
                     <div className="flex gap-3 text-lg text-gray-600">
-                      {onAdd && (
-                        <button onClick={onAdd} className="hover:text-green-600">
-                          <PlusCircleFilled />
+                      {onAddRow && (
+                        <button onClick={() => onAddRow(ticket)} className="hover:text-green-600">
+                          <FaPlusCircle />
                         </button>
                       )}
                       {onEdit && (

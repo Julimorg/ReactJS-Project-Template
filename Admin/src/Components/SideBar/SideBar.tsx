@@ -132,7 +132,7 @@ const Sidebar = () => {
       <div className="mt-4">
         <NavLink to="/reportingAndAnalysis" className={menuItemClass}>
           <BarChartOutlined />
-          Báo cáo & Phân tích
+          Báo cáo & Thống kê
         </NavLink>
       </div>
       <div className="mt-4">

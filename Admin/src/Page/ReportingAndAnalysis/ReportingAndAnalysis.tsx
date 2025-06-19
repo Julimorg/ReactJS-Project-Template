@@ -7,7 +7,7 @@ const Analytics = () => {
         <Header />
         <div className="flex justify-center items-center w-full h-16">
         <h1 className="text-2xl font-bold text-gray-800 text-center">
-            Báo cáo và phân tích
+            Báo cáo và thống kê
         </h1>
         </div>
     </div>
