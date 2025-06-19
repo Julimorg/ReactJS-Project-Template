@@ -11,7 +11,7 @@ const TableTicket = () => {
       title="Danh sách loại vé và dịch vụ"
       ticketData={TicketData}
       showActions
-      onEdit={(ticket) => {
+      onAddRow={(ticket) => {
         console.log('Thêm mã giảm giá', ticket);
         navigate(`/add-voucher/${ticket.id}`);
       }}
