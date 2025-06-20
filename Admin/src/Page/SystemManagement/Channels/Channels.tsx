@@ -7,7 +7,7 @@ const Channel = () => {
         <Header />
         <div className="flex justify-center items-center w-full h-16">
         <h1 className="text-2xl font-bold text-gray-800 text-center">
-            Quản lí kênh bán
+            Quản lý kênh bán
         </h1>
         </div>
     </div>
