@@ -8,7 +8,7 @@ const TableTicket = () => {
 
   return (
     <TicketTable
-      title="Danh sách loại vé và dịch vụ"
+      title="Danh sách vé chưa áp dụng"
       ticketData={TicketData}
       showActions
       onAddRow={(ticket) => {

@@ -8,7 +8,7 @@ const Users = () => {
         <Header />
         <div className="flex justify-center items-center w-full h-16">
         <h1 className="text-2xl font-bold text-gray-800 text-center">
-            Quản lí người dùng
+            Quản lý người dùng
         </h1>
         </div>
 

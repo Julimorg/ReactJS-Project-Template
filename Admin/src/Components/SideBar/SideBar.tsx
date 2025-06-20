@@ -71,7 +71,7 @@ const Sidebar = () => {
             </NavLink>
             <NavLink to="/manageCouponCodes" className={menuItemClass}>
               <TagOutlined />
-              Quản lí vé
+              Quản lý vé
             </NavLink>
           </div>
         )}
@@ -115,15 +115,15 @@ const Sidebar = () => {
                   </div>
             <NavLink to="/users" className={menuItemClass}>
               <UserOutlined />
-              Quản lí người dùng
+              Quản lý người dùng
             </NavLink>
             <NavLink to="/channels" className={menuItemClass}>
               <ShopOutlined />
-              Quản lí kênh bán
+              Quản lý kênh bán
             </NavLink>
             <NavLink to="/shifts" className={menuItemClass}>
               <CalendarOutlined />
-              Quản lí ca làm việc
+              Quản lý ca làm việc
             </NavLink>
           </div>
         )}

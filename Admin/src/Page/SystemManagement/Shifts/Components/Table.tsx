@@ -8,7 +8,7 @@ const Table = () => {
   return (
     <div className="border rounded-md p-4 bg-white">
             <div className="flex justify-between items-center mb-4">
-        <p className="font-semibold">Quản lí ca làm việc</p>
+        <p className="font-semibold">Quản lý ca làm việc</p>
         <button
           className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
           onClick={() => navigate('/add-shift')}

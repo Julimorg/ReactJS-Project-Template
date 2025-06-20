@@ -1,5 +1,6 @@
 import React from 'react';
 import Header from '@/Components/Header/Header';
+import ReportPage from './Components/ReportPage';
 
 const Analytics = () => {
   return (
@@ -10,6 +11,7 @@ const Analytics = () => {
             Báo cáo và thống kê
         </h1>
         </div>
+        <ReportPage />
     </div>
   );
 };
