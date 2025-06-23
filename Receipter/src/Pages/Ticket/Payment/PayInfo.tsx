@@ -17,15 +17,18 @@ const PayInfo: React.FC = () => {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const [selectedMethod, setSelectedMethod] = useState<'cash' | 'momo'>('cash');
-  const [qrCode, setQrCode] = useState<string | null>(null);
-  useSignalRPaymentListener(orderResponse?.cart_id);
 
+  const [qrBill, setQrBill] = useState<string | null>(null);
+  const [qrTicket, setQrTicket] = useState<string | null>(null);
+
+  useSignalRPaymentListener(orderResponse?.cart_id);
   const clearBooking = useBookingStore((state) => state.clearBooking);
 
   const { mutate: cashPayment } = useOrderSuccess({
     onSuccess: (data) => {
       if (selectedMethod === 'cash') {
-        setQrCode(data.msg);
+        setQrBill(data.data.qrBill);
+        setQrTicket(data.data.qrTicket);
         clearBooking();
       } else {
         alert('Thanh toán không thành công');
@@ -38,7 +41,7 @@ const PayInfo: React.FC = () => {
   const { mutate: momoPayment } = useMomoOrder({
     onSuccess: (data) => {
       if (data.isSuccess && data.value) {
-        setQrCode(data.value);
+        setQrBill(data.value);
         clearBooking();
       } else {
         alert('Thanh toán không thành công');
@@ -90,11 +93,17 @@ const PayInfo: React.FC = () => {
     navigate('/ticket');
   };
 
+  const handleGoHome = () => {
+    setQrBill(null);
+    setQrTicket(null);
+    navigate('/ticket');
+  };
+
   return (
     <div className="flex flex-col max-w-6xl gap-6 px-4 mx-auto mt-6 lg:flex-row ml-[32rem]">
       <div className="w-full lg:w-2/3">
         <div className="flex gap-4 mb-6 no-print">
-          {!qrCode ? (
+          {!qrBill && !qrTicket ? (
             <>
               <ButtonText
                 label="Quay lại"
@@ -111,7 +120,7 @@ const PayInfo: React.FC = () => {
             <>
               <ButtonText
                 label="Quay về trang vé"
-                onClick={() => navigate('/ticket')}
+                onClick={handleGoHome}
                 className="flex-1 py-3 text-lg font-semibold text-white transition duration-200 bg-blue-600 border-none rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-50"
               />
               <ButtonText
@@ -126,30 +135,42 @@ const PayInfo: React.FC = () => {
         <div id="printable" className="p-6 bg-white border border-gray-200 rounded-lg shadow-md">
           <OrderInfo {...orderResponse} />
 
-          {!(qrCode && selectedMethod === 'cash') && (
-            <PaymentMethodSelector selectedMethod={selectedMethod} onSelect={setSelectedMethod} />
+          {!(qrBill && selectedMethod === 'cash') && (
+            <>
+              <PaymentMethodSelector selectedMethod={selectedMethod} onSelect={setSelectedMethod} />
+              <button
+                onClick={handlePayment}
+                disabled={isLoading}
+                className={`w-full py-3 mt-6 text-lg font-semibold text-white rounded-lg shadow-md transition duration-200 ${
+                  isLoading
+                    ? 'bg-gray-400 cursor-not-allowed'
+                    : 'bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50'
+                }`}
+              >
+                {isLoading ? <ButtonLoading /> : 'Tiến hành thanh toán'}
+              </button>
+            </>
           )}
 
-          {!(qrCode && selectedMethod === 'cash') && (
-            <button
-              onClick={handlePayment}
-              disabled={isLoading}
-              className={`w-full py-3 mt-6 text-lg font-semibold text-white rounded-lg shadow-md transition duration-200 ${
-                isLoading
-                  ? 'bg-gray-400 cursor-not-allowed'
-                  : 'bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50'
-              }`}
-            >
-              {isLoading ? <ButtonLoading /> : 'Tiến hành thanh toán'}
-            </button>
+          {qrBill && qrTicket && selectedMethod === 'cash' && (
+            <div className="flex flex-col items-center gap-8 mt-8">
+              <div className="flex flex-col items-center w-64 p-4 bg-gray-100 border rounded-lg">
+                <h3 className="mb-3 text-lg font-semibold text-center">QR Hóa Đơn</h3>
+                <QRCode src={qrBill} mode="inline" />
+              </div>
+              <div className="flex flex-col items-center w-64 p-4 bg-gray-100 border rounded-lg">
+                <h3 className="mb-3 text-lg font-semibold text-center">QR Vé</h3>
+                <QRCode src={qrTicket} mode="inline" />
+              </div>
+            </div>
           )}
 
-          {qrCode && (
+          {qrBill && selectedMethod === 'momo' && (
             <QRCode
-              src={qrCode}
-              mode={selectedMethod === 'momo' ? 'modal' : 'inline'}
+              src={qrBill}
+              mode="modal"
               onClose={() => {
-                setQrCode(null);
+                setQrBill(null);
                 navigate('/ticket');
               }}
             />
@@ -157,7 +178,7 @@ const PayInfo: React.FC = () => {
         </div>
       </div>
 
-      {selectedMethod === 'cash' && orderResponse?.total_price && !qrCode && (
+      {selectedMethod === 'cash' && orderResponse?.total_price && !qrBill && !qrTicket && (
         <div className="w-full lg:w-1/3">
           <div className="p-6 bg-white border border-gray-200 rounded-lg shadow-md">
             <PaymentKeyboard total={orderResponse.total_price} />

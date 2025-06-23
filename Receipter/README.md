@@ -72,12 +72,23 @@ npm i @tanstack/react-query
 npm install tailwindcss @tailwindcss/vite
 npm install --save-dev @types/styled-components
 
+npm install electron electron-builder --save-dev
+npm install concurrently wait-on --save-dev
+
 # Xóa thư mục node_modules và file package-lock.json
 Remove-Item -Recurse -Force node_modules
 Remove-Item -Force package-lock.json
 
 # Cài đặt lại bằng yarn
 yarn install
+
+# Yarn Install Package
+```js
+yarn add -D electron-builder
+yarn add --dev electron-is-dev
+yarn add -D @types/electron
+yarn add electron-reload --dev
+
 
 
 ```

@@ -1,5 +1,5 @@
 import {
-  DashboardOutlined,
+
   TagOutlined,
   SettingOutlined,
   UserOutlined,
@@ -7,13 +7,19 @@ import {
   CalendarOutlined,
   BarChartOutlined,
   DesktopOutlined,
+  ScanOutlined,
+  PrinterOutlined,
+  CreditCardOutlined,
+  ControlOutlined,
+  TabletOutlined 
 } from '@ant-design/icons';
 
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 
 const Sidebar = () => {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const navigate = useNavigate(); 
 
   const toggleMenu = (menu: string) => {
     setOpenMenu(openMenu === menu ? null : menu);
@@ -25,11 +31,17 @@ const Sidebar = () => {
     }`;
 
   return (
-    <aside className="w-64 h-screen p-4 bg-white shadow-md">
-      <h1 className="flex items-center gap-2 mb-6 text-lg font-bold text-blue-900">
-        <DesktopOutlined className="text-2xl" />
-        Trang Quản Lý
-      </h1>
+    <aside className="w-64 h-screen p-4 bg-white shadow-md z-[1000]">
+    <div className="div">
+      <button onClick={() => navigate('/dashboard')}>
+        <span className="flex items-center gap-2">
+          <h1 className="flex items-center gap-2 mb-6 text-lg font-bold text-blue-900">
+            <DesktopOutlined className="text-2xl" />
+            Trang Quản Lý
+          </h1>
+        </span>
+      </button>
+    </div>
 
       <div>
         <button
@@ -37,7 +49,7 @@ const Sidebar = () => {
           className="flex items-center justify-between w-full px-4 py-2 font-medium text-gray-700 rounded-lg hover:bg-gray-100"
         >
           <span className="flex items-center gap-2">
-            <TagOutlined /> {/* thay TicketOutlined thành TagOutlined */}
+            <TagOutlined />
             Quản lý vé
           </span>
           <span>{openMenu === 'ticket' ? '▲' : '▼'}</span>
@@ -46,12 +58,20 @@ const Sidebar = () => {
         {openMenu === 'ticket' && (
           <div className="py-2 pl-8 space-y-2">
             <NavLink to="/tickets" className={menuItemClass}>
-              <TagOutlined /> {/* cũng thay đổi ở đây */}
+              <TagOutlined />
               Loại vé và Dịch vụ
             </NavLink>
-            <NavLink to="/discounts" className={menuItemClass}>
+            <NavLink to="/ticketNotApplicable" className={menuItemClass}>
               <TagOutlined />
-              Mã giảm giá
+              Vé chưa áp dụng
+            </NavLink>
+            <NavLink to="/discountedTickets" className={menuItemClass}>
+              <TagOutlined />
+              Vé đã giảm giá
+            </NavLink>
+            <NavLink to="/manageCouponCodes" className={menuItemClass}>
+              <TagOutlined />
+              Quản lý vé
             </NavLink>
           </div>
         )}
@@ -63,7 +83,7 @@ const Sidebar = () => {
           className="flex items-center justify-between w-full px-4 py-2 font-medium text-gray-700 rounded-lg hover:bg-gray-100"
         >
           <span className="flex items-center gap-2">
-            <SettingOutlined />
+            <ControlOutlined />
             Quản lý hệ thống
           </span>
           <span>{openMenu === 'system' ? '▲' : '▼'}</span>
@@ -71,30 +91,54 @@ const Sidebar = () => {
 
         {openMenu === 'system' && (
           <div className="py-2 pl-8 space-y-2">
-            <NavLink to="/devices" className={menuItemClass}>
-              <DesktopOutlined />
-              Quản lí thiết bị
-            </NavLink>
+          <span className="flex items-center gap-2">
+            <DesktopOutlined />
+            Quản lý thiết bị
+          </span>
+                  <div className="py-2 pl-8 space-y-2">
+                  <NavLink to="/devicePos" className={menuItemClass}>
+                    <CreditCardOutlined  />
+                   Máy Pos
+                  </NavLink>
+                  <NavLink to="/devicePrinter" className={menuItemClass}>
+                    <PrinterOutlined  />
+                   Máy in
+                  </NavLink>
+                  <NavLink to="/deviceScan" className={menuItemClass}>
+                    <ScanOutlined  />
+                   Máy quét
+                  </NavLink>
+                  <NavLink to="/deviceKiosk" className={menuItemClass}>
+                    <TabletOutlined  />
+                   Máy Kiosk
+                  </NavLink>
+                  </div>
             <NavLink to="/users" className={menuItemClass}>
               <UserOutlined />
-              Quản lí người dùng
+              Quản lý người dùng
             </NavLink>
             <NavLink to="/channels" className={menuItemClass}>
               <ShopOutlined />
-              Quản lí kênh bán
+              Quản lý kênh bán
             </NavLink>
             <NavLink to="/shifts" className={menuItemClass}>
               <CalendarOutlined />
-              Quản lí ca làm việc
+              Quản lý ca làm việc
             </NavLink>
           </div>
         )}
       </div>
 
       <div className="mt-4">
-        <NavLink to="/analytics" className={menuItemClass}>
+        <NavLink to="/reportingAndAnalysis" className={menuItemClass}>
           <BarChartOutlined />
-          Báo cáo & Phân tích
+          Báo cáo & Thống kê
+        </NavLink>
+      </div>
+      <div className="mt-4">
+        <NavLink to="/settings" className={menuItemClass}>
+          <SettingOutlined />
+          Cài đặt hệ thống
         </NavLink>
       </div>
     </aside>
