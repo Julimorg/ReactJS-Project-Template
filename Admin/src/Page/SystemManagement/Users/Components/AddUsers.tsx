@@ -1,52 +1,64 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useCreateUser } from '../Hook/useCreateUser';
+import type { DevRegisterRequest } from '@/Interface/TDevRegister';
+import { toast } from 'react-toastify';
+import Loading from '@/Components/Loading';
+import type { AxiosError } from 'axios';
 
 const AddUsers = () => {
   const navigate = useNavigate();
-  const [form, setForm] = useState({
+  const [errors, setErrors] = useState<Partial<DevRegisterRequest>>({});
+  const initialFormState: DevRegisterRequest = {
     username: '',
     email: '',
-    fullName: '',
+    fullname: '',
     password: '',
     role: '',
-    description: '',
-  });
+  };
+  const [form, setForm] = useState<DevRegisterRequest>(initialFormState);
 
-  const [errors, setErrors] = useState<Partial<typeof form>>({});
+  const { mutate, isPending } = useCreateUser({
+    onSuccess: () => {
+      toast.success('Tạo người dùng thành công!');
+      setForm(initialFormState);
+    },
+    onError: (err: AxiosError<{message?: string }>) => {
+      const errorMessage = err.response?.data || 'Đã có lỗi xảy ra khi tạo người dùng!';
+      toast.error(`${errorMessage}`);
+      setForm(initialFormState);
+      console.log(err);
+    },
+  });
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
+    setForm((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: '' }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const newErrors: Partial<typeof form> = {};
+    const newErrors: Partial<DevRegisterRequest> = {};
 
     if (!form.username) newErrors.username = 'Vui lòng nhập tên người dùng';
     if (!form.email) newErrors.email = 'Vui lòng nhập email';
-    if (!form.fullName) newErrors.fullName = 'Vui lòng nhập họ và tên';
+    if (!form.fullname) newErrors.fullname = 'Vui lòng nhập họ và tên';
     if (!form.password) newErrors.password = 'Vui lòng nhập mật khẩu';
     if (!form.role) newErrors.role = 'Vui lòng chọn vai trò';
 
     setErrors(newErrors);
-
     if (Object.keys(newErrors).length === 0) {
-      console.log('Dữ liệu gửi:', form);
-      // Gửi dữ liệu đến API
+      mutate(form);
     }
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="w-[700px] bg-white p-6 rounded-lg shadow-lg mx-auto"
-    >
-      <h2 className="text-center text-xl font-semibold mb-6">
-        Thêm người dùng mới
-      </h2>
+    <form onSubmit={handleSubmit} className="w-[700px] bg-white p-6 rounded-lg shadow-lg mx-auto">
+      {isPending && <Loading />}
+      <h2 className="text-center text-xl font-semibold mb-6">Thêm người dùng mới</h2>
 
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div>
@@ -63,6 +75,7 @@ const AddUsers = () => {
               errors.username ? 'border-red-500' : 'border-gray-300'
             }`}
           />
+          {errors.username && <p className="text-red-500 text-xs mt-1">{errors.username}</p>}
         </div>
 
         <div>
@@ -79,6 +92,7 @@ const AddUsers = () => {
               errors.email ? 'border-red-500' : 'border-gray-300'
             }`}
           />
+          {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
         </div>
       </div>
 
@@ -89,14 +103,15 @@ const AddUsers = () => {
           </label>
           <input
             type="text"
-            name="fullName"
-            value={form.fullName}
+            name="fullname"
+            value={form.fullname}
             onChange={handleChange}
             placeholder="Nhập họ và tên"
             className={`w-full px-3 py-2 border rounded-md ${
-              errors.fullName ? 'border-red-500' : 'border-gray-300'
+              errors.fullname ? 'border-red-500' : 'border-gray-300'
             }`}
           />
+          {errors.fullname && <p className="text-red-500 text-xs mt-1">{errors.fullname}</p>}
         </div>
 
         <div>
@@ -113,6 +128,7 @@ const AddUsers = () => {
               errors.password ? 'border-red-500' : 'border-gray-300'
             }`}
           />
+          {errors.password && <p className="text-red-500 text-xs mt-1">{errors.password}</p>}
         </div>
       </div>
 
@@ -130,12 +146,13 @@ const AddUsers = () => {
             }`}
           >
             <option value="">Chọn loại vai trò</option>
-            <option value="Receptionist">Receptionist</option>
-            <option value="Accountant">Accountant</option>
+            <option value="ADMIN">ADMIN</option>
+            <option value="RECEIPTER">RECEIPTER</option>
           </select>
+          {errors.role && <p className="text-red-500 text-xs mt-1">{errors.role}</p>}
         </div>
 
-        <div>
+        {/* <div>
           <label className="block text-sm font-medium mb-1">Mô tả</label>
           <input
             type="text"
@@ -145,7 +162,7 @@ const AddUsers = () => {
             placeholder="Nhập mô tả"
             className="w-full px-3 py-2 border border-gray-300 rounded-md"
           />
-        </div>
+        </div> */}
       </div>
 
       <div className="flex justify-end gap-4">

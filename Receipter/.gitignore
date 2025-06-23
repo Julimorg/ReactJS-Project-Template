@@ -42,3 +42,6 @@ Desktop.ini
 .LSOverride
 
 
+
+*storybook.log
+storybook-static
