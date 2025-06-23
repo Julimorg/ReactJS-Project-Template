@@ -1,5 +1,6 @@
 import type { Login, LoginResponseTokenData } from '@/Interface/auth';
 import axiosClient from './axiosClient';
+import type TServiceTicketResponse from '@/Interface/TServiceTicket';
 ;
 
 
@@ -9,7 +10,12 @@ export const docApi = {
         const res = await axiosClient.post(url, body)
         return res.data
     },
-  
+  /*--------------------------------------Fetch ticket service--------------------------------------------------------------- */
+  FetchTicketService: async():Promise<TServiceTicketResponse> => {
+    const url = `/service-ticket`;
+    const res = await axiosClient.get<TServiceTicketResponse>(url);
+    return res.data;
+  }
 
 
 }

@@ -15,14 +15,13 @@ const Logo: React.FC = () => {
   };
 
   return (
-    // Đưa toàn bộ phần này lên top và cách 1 khoảng bằng top-4
     <div className="absolute top-4 right-0 w-full flex justify-end pr-6 z-50">
       <div className="relative inline-block text-left">
         <div
           onClick={() => setShowMenu(!showMenu)}
           className="flex items-center cursor-pointer gap-2 px-4 py-2 rounded hover:bg-gray-100"
         >
-          <Avatar icon={<UserOutlined />} style={{ backgroundColor: '#4CAF50' }} />
+          <Avatar icon={<UserOutlined />} style={{ backgroundColor: '#1240A8' }} />
           <span className="font-semibold text-gray-700">Admin</span>
         </div>
 
