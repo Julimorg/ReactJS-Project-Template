@@ -6,7 +6,9 @@
     "outDir": "../dist-electron", 
     "strict": true,
     "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "jsx": "react-jsx", 
+    "types": ["node"]
   },
   "include": ["./main.ts", "preload.ts"]
 }
