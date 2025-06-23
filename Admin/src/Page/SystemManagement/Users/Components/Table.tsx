@@ -123,7 +123,7 @@ const UserTable = () => {
         columns={columns}
         dataSource={filteredData}
         rowKey="id"
-        pagination={{ pageSize: 10 }}
+        pagination={{ pageSize: 5 }}
         scroll={{ x: 'max-content' }}
         locale={{ emptyText: 'Không có dữ liệu' }}
         loading={isLoading}
