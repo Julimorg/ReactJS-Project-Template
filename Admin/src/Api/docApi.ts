@@ -60,12 +60,13 @@ export const docApi = {
     const res = await axiosClient.get(`/user/${id}`);
     return res.data;
   },
-
+  /*--------------------------------------Change Password--------------------------------------------------------------- */
     ChangePassword: async (payload: ChangePasswordPayload) => {
     const url = '/account/change-password';
     const res = await axiosClient.post(url, payload);
     return res.data;
   },
+  /*--------------------------------------Reset Password--------------------------------------------------------------- */
     UpdateUser: async (id: string, payload: any) => {
     const res = await axiosClient.post(`/account/reset-password/${id}`, payload);
     return res.data;

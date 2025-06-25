@@ -103,13 +103,13 @@ const UserTable = () => {
             {role !== 'Receptionist' && (
               <Button
                 type="link"
-                icon={<KeyOutlined />}
-                title="Reset mật khẩu"
                 disabled={role === 'ADMIN'}
-onClick={() =>
-  setResetModal({ visible: true, userId: record.id || '', confirm: false })
-}
-              />
+                onClick={() =>
+                  setResetModal({ visible: true, userId: record.id || '', confirm: false })
+                }
+              >
+                Reset mật khẩu
+              </Button>
             )}
           </Space>
         );

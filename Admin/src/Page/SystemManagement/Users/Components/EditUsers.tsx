@@ -25,7 +25,7 @@ const EditUsers = () => {
         setIsActive(data.is_Active ?? true);
       } catch (error) {
         console.error('Lỗi khi lấy user theo id:', error);
-        alert('Không tải được dữ liệu người dùng');
+        // alert('Không tải được dữ liệu người dùng');
       } finally {
         setLoading(false);
       }
