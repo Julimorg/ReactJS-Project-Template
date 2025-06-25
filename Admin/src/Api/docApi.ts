@@ -7,6 +7,7 @@ import type { TServiceItem, TServiceListResponse } from '@/Interface/TServiceIte
 import type { LanguageResponse } from '@/Interface/TLanguage';
 import type { ChangePasswordPayload } from '@/Interface/ChangePassword';
 import type { EditUserRequest } from '@/Interface/TEditUser';
+import type { StatisticResponse } from '@/Interface/TRevenue';
 
 
 ;
@@ -74,8 +75,15 @@ export const docApi = {
 
   /*--------------------------------------Edit User Profile Module--------------------------------------------------------------- */
   UpdateAdmin: async(body: EditUserRequest, id: string): Promise<void> => {
-    const url = `/user/profile/${id}`;
+    const url = `/user/profile/b${id}`;
     const res = await axiosClient.patch(url, body);
+    return res.data;
+  },
+
+  /*-------------------------------------- Revenue Statistic Module --------------------------------------------------------------- */
+  StatisticRevenue: async(start_date: string , end_date: string): Promise<StatisticResponse> => {
+    const url = `statistic/revenue?from=${start_date}&to=${end_date}`;
+    const res = await axiosClient.get(url);
     return res.data;
   }
 }
