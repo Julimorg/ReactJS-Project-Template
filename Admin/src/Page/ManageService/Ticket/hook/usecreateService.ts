@@ -5,7 +5,7 @@ import { docApi } from '@/Api/docApi';
 export const useCreateService = () => {
   return useMutation({
     mutationFn: (data: FormData) => docApi.createService(data),
-    onSuccess: (data) => {
+    onSuccess: () => {
       toast.success('Tạo dịch vụ thành công');
      
     },

@@ -17,7 +17,7 @@ const ServiceManager: React.FC = () => {
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
 
-  const { data, isLoading, refetch } = useService(
+  const { data, isLoading } = useService(
     languageId ?? '',
     typeOfCustomer,
     isAvailable ? 'true' : 'false',
