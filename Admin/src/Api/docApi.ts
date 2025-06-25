@@ -3,7 +3,7 @@ import axiosClient from './axiosClient';
 
 import type { DevRegisterRequest, DevRegisterResposne } from '../Interface/TDevRegister';
 import type { GetUserResponse } from '@/Interface/TGetUser';
-import type { DeleteserviceRs, DetailService, ServiceCreate, TServiceItem, TServiceListResponse } from '@/Interface/TServiceItems';
+import type { DeleteserviceRs, DetailService, ServiceCreate, TServiceListResponse } from '@/Interface/TServiceItems';
 import type { LanguageResponse } from '@/Interface/TLanguage';
 import type { DiscountService, DiscountServiceRs } from '@/Interface/TDiscountService';
 

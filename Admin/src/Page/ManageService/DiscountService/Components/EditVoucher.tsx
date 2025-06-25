@@ -1,5 +1,5 @@
 import React from 'react';
-import { Form, InputNumber, Select, DatePicker, Card, Typography, Row, Col } from 'antd';
+import { Form, InputNumber, Select, DatePicker, Card, Typography } from 'antd';
 
 const { RangePicker } = DatePicker;
 const { Title } = Typography;
