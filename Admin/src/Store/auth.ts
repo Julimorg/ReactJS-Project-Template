@@ -7,7 +7,8 @@ interface AuthState {
   refreshToken: string | null;
   userName: string | null;
   id: string | null;
-  setTokens: (accessToken: string | null, refreshToken: string | null, userName: string | null) => void;
+  user_id: string | null;
+  setTokens: (accessToken: string | null, refreshToken: string | null, userName: string | null, user_id: string | null) => void;
   clearTokens: () => void;
   setLanguageId: (id: string|null) => void;
 }
@@ -19,10 +20,11 @@ export const useAuthStore = create<AuthState>()(
       refreshToken: null,
       userName: null,
       id: null,
-      setTokens: (accessToken, refreshToken, userName) =>
-        set({ accessToken, refreshToken, userName }),
+      user_id: null,
+      setTokens: (accessToken, refreshToken, userName, user_id) =>
+        set({ accessToken, refreshToken, userName, user_id}),
       clearTokens: () =>
-        set({ accessToken: null, refreshToken: null, userName: null, id: null }),
+        set({ accessToken: null, refreshToken: null, userName: null, id: null, user_id: null }),
       setLanguageId: (id) => set({ id }),
     }),
     {

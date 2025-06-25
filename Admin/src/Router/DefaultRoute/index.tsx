@@ -27,6 +27,7 @@ import AddUsers from '@/Page/SystemManagement/Users/Components/AddUsers';
 import EditUsers from '@/Page/SystemManagement/Users/Components/EditUsers';
 import AddShift from '@/Page/SystemManagement/Shifts/Components/AddShift';
 import ManageService from '@/Page/ManageTicket/ManageService/ManageService';
+import EditProfile from '@/Page/EditProfile/EditProfile';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -60,6 +61,7 @@ const DefaultRouter = () => {
         <Route path="/channels" element={<Channel />} />
         <Route path="/add-ticket" element={<AddTicketForm />} />
         <Route path="/edit-ticket" element={<EditTicket />} />
+        <Route path="/edit-profile" element={<EditProfile />} />
 
         <Route path="/add-voucher" element={<AddVoucher />} />
         <Route path="/edit-voucher" element={<EditVoucher />} />
