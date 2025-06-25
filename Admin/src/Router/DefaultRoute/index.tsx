@@ -28,6 +28,8 @@ import CreateService from '@/Page/ManageService/Ticket/Components/CreateService'
 import ServiceDiscount from '@/Page/ManageService/DiscountService/ServiceDiscount';
 import EditDisountService from '@/Page/ManageService/DiscountService/Components/EditVoucher';
 import EditProfile from '@/Page/EditProfile/EditProfile';
+import Transaction from '@/Page/ManageService/Transaction/Transaction';
+import TransactionDetail from '@/Page/ManageService/Transaction/Components/TransactionDetail';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -65,8 +67,10 @@ const DefaultRouter = () => {
         {/* <Route path="/add-ticket" element={<AddTicketForm />} /> */}
         <Route path="/edit-ticket" element={<EditTicket />} />
         <Route path="/edit-profile" element={<EditProfile />} />
+        <Route path="/manageTransaction" element={<Transaction />} />
 
         <Route path="/edit-discountservice" element={<EditDisountService />} />
+        <Route path="/transaction-detail/:cart_id" element={<TransactionDetail />} />
 
         <Route path="/settings-pos" element={<SettingsPos />} />
         <Route path="/settings-kiosk" element={<SettingsKiosk />} />

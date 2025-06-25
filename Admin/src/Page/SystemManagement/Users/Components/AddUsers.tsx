@@ -146,7 +146,7 @@ const AddUsers = () => {
             }`}
           >
             <option value="">Chọn loại vai trò</option>
-            <option value="ADMIN">ADMIN</option>
+            {/* <option value="ADMIN">ADMIN</option> */}
             <option value="RECEIPTER">RECEIPTER</option>
           </select>
           {errors.role && <p className="text-red-500 text-xs mt-1">{errors.role}</p>}

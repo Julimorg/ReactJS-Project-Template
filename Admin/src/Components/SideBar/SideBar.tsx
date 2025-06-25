@@ -72,6 +72,10 @@ const Sidebar = () => {
               <TagOutlined />
               Quản lý dịch vụ
             </NavLink>
+            <NavLink to="/manageTransaction" className={menuItemClass}>
+              <TagOutlined />
+              Quản lý giao dịch
+            </NavLink>
           </div>
         )}
       </div>

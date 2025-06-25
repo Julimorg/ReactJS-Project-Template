@@ -9,6 +9,8 @@ import type { DiscountService, DiscountServiceRs } from '@/Interface/TDiscountSe
 import type { ChangePasswordPayload } from '@/Interface/ChangePassword';
 import type { EditUserRequest } from '@/Interface/TEditUser';
 import type { StatisticResponse } from '@/Interface/TRevenue';
+import type { SearchResponse } from '@/Interface/TSearchTicket';
+import type { TransactionDetailResponse } from '@/Interface/TTransactionDetail';
 
 
 ;
@@ -117,7 +119,25 @@ updateService : async(service_id:string,data: FormData): Promise<DeleteserviceRs
     const res = await axiosClient.patch(url, body);
     return res.data;
   },
+/*--------------------------------------Search Ticket Module----------------------------------------------------------- */
 
+    SearchTicket:async(customer_email?: string, customer_phone_number?: string ):Promise<SearchResponse> => {
+       const params = new URLSearchParams();
+
+       if (customer_phone_number) params.append('phone', customer_phone_number);
+       if (customer_email) params.append('email', customer_email);
+
+      const url = `search/ticket?${params.toString()}`;
+      const res = await axiosClient.get(url);
+      return res.data;
+  },
+   /*--------------------------------------Get Detail Ticket Module----------------------------------------------------------- */
+    GetDetailTicket:async(cart_id?: string):Promise<TransactionDetailResponse> => {
+      const url = `detail-ticket/ticket?cart_id=${cart_id}`;
+      const res = await axiosClient.get(url);
+      return res.data;
+    },
+    
   /*-------------------------------------- Revenue Statistic Module --------------------------------------------------------------- */
   StatisticRevenue: async(start_date: string , end_date: string): Promise<StatisticResponse> => {
     const url = `statistic/revenue?from=${start_date}&to=${end_date}`;
