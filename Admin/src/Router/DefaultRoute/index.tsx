@@ -2,10 +2,8 @@ import { Routes, Route, Outlet } from 'react-router-dom';
 import Sidebar from '@/Components/SideBar/SideBar';
 import Login from '@/Auth/Login';
 import Dashboard from '@/Page/DashBoard/Dashboard';
-import Ticket from '@/Page/ManageTicket/Ticket/Ticket';
-import TicketNotApplicable from '@/Page/ManageTicket/TicketNotApplicable/TicketNotApplicable';
+import Ticket from '@/Page/ManageService/Ticket/Ticket';
 
-import DiscountedTickets from '@/Page/ManageTicket/DiscountedTickets/DiscountedTickets';
 import DevicePos from '@/Page/SystemManagement/Device/DevicePos/DevicePos';
 import DevicePrinter from '@/Page/SystemManagement/Device/DevicePrinter/DevicePrinter';
 import DeviceScan from '@/Page/SystemManagement/Device/DeviceScan/DeviceScan';
@@ -15,10 +13,9 @@ import Shifts from '@/Page/SystemManagement/Shifts/Shifts';
 import SystemSettings from '@/Page/SystemSettings/SystemSettings';
 import ReportingAndAnalysis from '@/Page/ReportingAndAnalysis/ReportingAndAnalysis';
 import Channel from '@/Page/SystemManagement/Channels/Channels';
-import AddTicketForm from '@/Page/ManageTicket/Ticket/Components/AddTicketForm';
-import EditTicket from '@/Page/ManageTicket/Ticket/Components/EditTicket';
-import AddVoucher from '@/Page/ManageTicket/TicketNotApplicable/Components/AddVoucher';
-import EditVoucher from '@/Page/ManageTicket/TicketNotApplicable/Components/EditVoucher';
+
+import EditTicket from '@/Page/ManageService/Ticket/Components/EditTicket';
+
 import SettingsPos from '@/Page/SystemManagement/Device/DevicePos/Components/SettingsPos';
 import SettingsKiosk from '@/Page/SystemManagement/Device/DeviceKiosk/Components/SettingsKiosk';
 import SettingsScan from '@/Page/SystemManagement/Device/DeviceScan/Components/SettingsScan';
@@ -26,7 +23,10 @@ import SettingsPrinter from '@/Page/SystemManagement/Device/DevicePrinter/Compon
 import AddUsers from '@/Page/SystemManagement/Users/Components/AddUsers';
 import EditUsers from '@/Page/SystemManagement/Users/Components/EditUsers';
 import AddShift from '@/Page/SystemManagement/Shifts/Components/AddShift';
-import ManageService from '@/Page/ManageTicket/ManageService/ManageService';
+import ManageService from '@/Page/ManageService/ManageService/ManageService';
+import CreateService from '@/Page/ManageService/Ticket/Components/CreateService';
+import ServiceDiscount from '@/Page/ManageService/DiscountService/ServiceDiscount';
+import EditDisountService from '@/Page/ManageService/DiscountService/Components/EditVoucher';
 import EditProfile from '@/Page/EditProfile/EditProfile';
 
 const DefaultRouter = () => {
@@ -47,9 +47,10 @@ const DefaultRouter = () => {
       <Route element={<LayoutWithNavbar />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/tickets" element={<Ticket />} />
-        <Route path="/ticketNotApplicable" element={<TicketNotApplicable />} />
+
+        <Route path="/servicediscount" element={<ServiceDiscount />} />
         <Route path="/manageCouponCodes" element={<ManageService />} />
-        <Route path="/discountedTickets" element={<DiscountedTickets />} />
+
         <Route path="/devicePos" element={<DevicePos />} />
         <Route path="/devicePrinter" element={<DevicePrinter />} />
         <Route path="/deviceScan" element={<DeviceScan />} />
@@ -59,12 +60,14 @@ const DefaultRouter = () => {
         <Route path="/reportingAndAnalysis" element={<ReportingAndAnalysis />} />
         <Route path="/settings" element={<SystemSettings />} />
         <Route path="/channels" element={<Channel />} />
-        <Route path="/add-ticket" element={<AddTicketForm />} />
+        <Route path="/create-ticket" element={<CreateService />} />
+        <Route path="/edit-ticket/:id" element={<EditTicket />} />
+        {/* <Route path="/add-ticket" element={<AddTicketForm />} /> */}
         <Route path="/edit-ticket" element={<EditTicket />} />
         <Route path="/edit-profile" element={<EditProfile />} />
 
-        <Route path="/add-voucher" element={<AddVoucher />} />
-        <Route path="/edit-voucher" element={<EditVoucher />} />
+        <Route path="/edit-discountservice" element={<EditDisountService />} />
+
         <Route path="/settings-pos" element={<SettingsPos />} />
         <Route path="/settings-kiosk" element={<SettingsKiosk />} />
         <Route path="/settings-scan" element={<SettingsScan />} />

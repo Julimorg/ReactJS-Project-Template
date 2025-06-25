@@ -9,17 +9,21 @@ const ServiceManager: React.FC = () => {
   const languageId = useAuthStore((state) => state.id);
   const [typeOfCustomer, setTypeOfCustomer] = useState<'ADULT' | 'CHILDREN'>('ADULT');
   const [isAvailable, setIsAvailable] = useState(true);
+  const [page, setPage] = useState('1');
+  const [limit] = useState('10');
 
   const { data, isLoading } = useService(
     languageId ?? '',
     typeOfCustomer,
-    isAvailable ? 'true' : 'false'
+    isAvailable ? 'true' : 'false',
+    page,
+    limit
   );
 
   const services: TServiceItem[] = Array.isArray(data) ? data : [];
 
-  const customColumns = useMemo(() => {
-    return [
+  const customColumns = useMemo(
+    () => [
       {
         title: 'Mã dịch vụ',
         dataIndex: 'service_id',
@@ -85,8 +89,9 @@ const ServiceManager: React.FC = () => {
             ''
           ),
       },
-    ];
-  }, []);
+    ],
+    []
+  );
 
   return (
     <div>
@@ -104,7 +109,16 @@ const ServiceManager: React.FC = () => {
       {isLoading ? (
         <Spin tip="Đang tải dữ liệu..." />
       ) : (
-        <ServiceTable data={services} customColumns={customColumns} showAddButton={false} />
+        <ServiceTable
+          data={services}
+          customColumns={customColumns}
+          showAddButton={false}
+          pagination={{
+            current: Number(page),
+            pageSize: Number(limit),
+            onChange: (newPage) => setPage(newPage.toString()),
+          }}
+        />
       )}
     </div>
   );

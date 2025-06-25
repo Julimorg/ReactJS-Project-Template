@@ -6,6 +6,7 @@ type DeleteServiceModalProps = {
   onCancel: () => void;
   onConfirm: () => void;
   serviceName?: string;
+  confirmLoading?: boolean;
 };
 
 const DeleteServiceModal: React.FC<DeleteServiceModalProps> = ({
@@ -13,6 +14,7 @@ const DeleteServiceModal: React.FC<DeleteServiceModalProps> = ({
   onCancel,
   onConfirm,
   serviceName,
+  confirmLoading = false,
 }) => {
   return (
     <Modal
@@ -23,9 +25,10 @@ const DeleteServiceModal: React.FC<DeleteServiceModalProps> = ({
       okText="Xóa"
       cancelText="Hủy"
       okButtonProps={{ danger: true }}
+      confirmLoading={confirmLoading}
     >
       <p>
-        Bạn có chắc chắn muốn xóa dịch vụ <strong>{serviceName}</strong> không?
+        Bạn có chắc chắn muốn khóa dịch vụ <strong>{serviceName}</strong> không?
       </p>
     </Modal>
   );

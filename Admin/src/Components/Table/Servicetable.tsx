@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Table, Tag, Button, Input } from 'antd';
-import type { ColumnsType } from 'antd/es/table';
-import { EditOutlined, DeleteOutlined, PlusOutlined } from '@ant-design/icons';
+import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
+import { EditOutlined, LockOutlined, UnlockOutlined, PlusOutlined } from '@ant-design/icons';
 import type { TServiceItem } from '@/Interface/TServiceItems';
 
 interface ServiceTableProps {
@@ -12,16 +12,20 @@ interface ServiceTableProps {
   onEdit?: (id: string) => void;
   onDelete?: (id: string) => void;
   showImage?: boolean;
+  availabilityMap?: Record<string, boolean>;
+  pagination?: TablePaginationConfig;
 }
 
 const ServiceTable: React.FC<ServiceTableProps> = ({
   data,
   customColumns,
-  showAddButton = false,
   onAdd,
   onEdit,
   onDelete,
   showImage = true,
+  availabilityMap = {},
+  showAddButton,
+  pagination,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -101,37 +105,43 @@ const ServiceTable: React.FC<ServiceTableProps> = ({
     {
       title: 'Thao tác',
       key: 'actions',
-      render: (_, record) => (
-        <div style={{ display: 'flex', gap: 8 }}>
-          {onEdit && (
-            <Button
-              icon={<EditOutlined />}
-              type="text"
-              onClick={() => onEdit?.(record.service_id!)}
-            />
-          )}
-          {onAdd && <Button icon={<PlusOutlined />} type="text" onClick={onAdd} />}
-          {onDelete && (
-            <Button
-              icon={<DeleteOutlined />}
-              type="text"
-              danger
-              onClick={() => onDelete(record.service_id!)}
-            />
-          )}
-        </div>
-      ),
+      render: (_, record) => {
+        const available = availabilityMap[record.service_id || ''] ?? true;
+
+        return (
+          <div style={{ display: 'flex', gap: 8 }}>
+            {onEdit && (
+              <Button
+                icon={<EditOutlined />}
+                type="text"
+                onClick={() => onEdit(record.service_id!)}
+              />
+            )}
+
+            {onDelete && (
+              <Button
+                icon={available ? <LockOutlined /> : <UnlockOutlined />}
+                type="text"
+                danger
+                onClick={() => onDelete(record.service_id!)}
+              />
+            )}
+          </div>
+        );
+      },
     },
   ];
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
-        {showAddButton && onAdd && (
-          <Button type="primary" icon={<PlusOutlined />} onClick={onAdd}>
-            Thêm dịch vụ
-          </Button>
-        )}
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: 16,
+        }}
+      >
         <Input.Search
           placeholder="Tìm kiếm tên dịch vụ..."
           allowClear
@@ -139,13 +149,19 @@ const ServiceTable: React.FC<ServiceTableProps> = ({
           size="large"
           style={{ width: 600 }}
         />
+
+        {showAddButton && onAdd && (
+          <Button type="primary" icon={<PlusOutlined />} size="large" onClick={onAdd}>
+            Tạo dịch vụ
+          </Button>
+        )}
       </div>
 
       <Table
         dataSource={filteredData}
         columns={customColumns ?? defaultColumns}
         rowKey="service_id"
-        pagination={{ pageSize: 10 }}
+        pagination={pagination ?? { pageSize: 10 }}
       />
     </div>
   );
