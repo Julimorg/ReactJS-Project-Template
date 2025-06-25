@@ -5,6 +5,8 @@ import type { DevRegisterRequest, DevRegisterResposne } from '../Interface/TDevR
 import type { GetUserResponse } from '@/Interface/TGetUser';
 import type { TServiceItem, TServiceListResponse } from '@/Interface/TServiceItems';
 import type { LanguageResponse } from '@/Interface/TLanguage';
+import type { ChangePasswordPayload } from '@/Interface/ChangePassword';
+
 
 ;
 
@@ -53,9 +55,19 @@ export const docApi = {
 },
   /*--------------------------------------Delete Service --------------------------------------------------------------- */
 
+  /*--------------------------------------Get User By ID--------------------------------------------------------------- */
+  GetUserById: async (id: string) => {
+    const res = await axiosClient.get(`/user/${id}`);
+    return res.data;
+  },
 
-
-
-
-  
+    ChangePassword: async (payload: ChangePasswordPayload) => {
+    const url = '/account/change-password';
+    const res = await axiosClient.post(url, payload);
+    return res.data;
+  },
+    UpdateUser: async (id: string, payload: any) => {
+    const res = await axiosClient.post(`/account/reset-password/${id}`, payload);
+    return res.data;
+  },
 }

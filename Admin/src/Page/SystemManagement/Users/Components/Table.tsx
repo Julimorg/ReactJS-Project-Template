@@ -1,31 +1,44 @@
-
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Table, Button, Input, Tag, Space, Typography } from 'antd';
-import { EditFilled } from '@ant-design/icons';
-import type { GetUserData } from '@/Interface/TGetUser';
+import { EditFilled, KeyOutlined } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
-import { useState } from 'react';
-import { useGetUser } from '../Hook/useGetUser';
 
+import { useGetUser } from '../Hook/useGetUser';
+import { docApi } from '@/Api/docApi';
+import type { GetUserData } from '@/Interface/TGetUser';
 
 const { Text } = Typography;
 
 const UserTable = () => {
   const navigate = useNavigate();
   const [searchText, setSearchText] = useState('');
+  const [resetModal, setResetModal] = useState({ visible: false, userId: '', confirm: false });
+  const [resetLoading, setResetLoading] = useState(false);
 
   const { data: userResponse, isLoading, error } = useGetUser();
 
   // Dữ liệu user (mặc định rỗng nếu chưa fetch)
   const users: GetUserData[] = userResponse?.data || [];
 
-  
-  const filteredData = users.filter(
-    (user) =>
-      user.userName?.toLowerCase().includes(searchText.toLowerCase()) ||
-      user.email?.toLowerCase().includes(searchText.toLowerCase())
+  const filteredUsers = users.filter((user) =>
+    [user.userName, user.email].join(' ').toLowerCase().includes(searchText.toLowerCase())
   );
 
+  const handleResetPassword = async () => {
+    if (!resetModal.confirm || !resetModal.userId) return;
+    try {
+      setResetLoading(true);
+      await docApi.UpdateUser(resetModal.userId, { password: '123456' });
+      alert('Reset mật khẩu thành công! Mật khẩu mới là: 123456');
+      setResetModal({ visible: false, userId: '', confirm: false });
+    } catch (err) {
+      console.error('Reset password failed:', err);
+      alert('Reset mật khẩu thất bại!');
+    } finally {
+      setResetLoading(false);
+    }
+  };
 
   const columns: ColumnsType<GetUserData> = [
     {
@@ -40,7 +53,7 @@ const UserTable = () => {
       dataIndex: 'userName',
       key: 'userName',
       sorter: (a, b) => (a.userName || '').localeCompare(b.userName || ''),
-      render: (userName) => userName || 'N/A',
+      render: (name) => name || 'N/A',
     },
     {
       title: 'Email',
@@ -53,10 +66,10 @@ const UserTable = () => {
       title: 'Vai trò',
       dataIndex: 'roles',
       key: 'roles',
-      render: (role: string[] | undefined) => (role?.length ? role.join(', ') : 'N/A'),
+      render: (roles) => (roles?.length ? roles.join(', ') : 'N/A'),
       filters: [
         { text: 'ADMIN', value: 'ADMIN' },
-        { text: 'RECEIPTER', value: 'RECEIPTER' },
+        { text: 'Receptionist', value: 'Receptionist' },
       ],
       onFilter: (value, record) => record.roles?.includes(value as string) || false,
     },
@@ -64,10 +77,8 @@ const UserTable = () => {
       title: 'Trạng thái',
       dataIndex: 'is_Active',
       key: 'is_Active',
-      render: (isActive: boolean | null | undefined) => (
-        <Tag color={isActive ? 'green' : 'red'}>
-          {isActive ? 'Hoạt động' : 'Ngừng hoạt động'}
-        </Tag>
+      render: (active) => (
+        <Tag color={active ? 'green' : 'red'}>{active ? 'Hoạt động' : 'Ngừng hoạt động'}</Tag>
       ),
       filters: [
         { text: 'Hoạt động', value: true },
@@ -78,17 +89,29 @@ const UserTable = () => {
     {
       title: 'Thao tác',
       key: 'action',
-      width: 150,
-      render: (_, record) => (
-        <Space size="middle">
-          <Button
-            type="link"
-            icon={<EditFilled />}
-            onClick={() => navigate(`/settings-users/${record.id}`)}
-            title="Chỉnh sửa"
-          />
-        </Space>
-      ),
+      width: 200,
+      render: (_, record) => {
+        const role = record.roles?.[0];
+        return (
+          <Space size="middle">
+            <Button
+              type="link"
+              icon={<EditFilled />}
+              title="Chỉnh sửa"
+              onClick={() => navigate('/settings-users', { state: { userId: record.id } })}
+            />
+            {role !== 'Receptionist' && (
+              <Button
+                type="link"
+                icon={<KeyOutlined />}
+                title="Reset mật khẩu"
+                disabled={role === 'ADMIN'}
+                onClick={() => setResetModal({ visible: true, userId: record.id, confirm: false })}
+              />
+            )}
+          </Space>
+        );
+      },
     },
   ];
 
@@ -97,9 +120,13 @@ const UserTable = () => {
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-semibold">Quản lý người dùng</h2>
         <Button
-          type="primary"
           onClick={() => navigate('/add-users')}
           icon={<span>+</span>}
+          style={{
+            backgroundColor: 'rgb(0, 79, 210)',
+            borderColor: 'rgb(0, 79, 210)',
+            color: '#fff',
+          }}
         >
           Thêm người dùng
         </Button>
@@ -121,13 +148,59 @@ const UserTable = () => {
 
       <Table
         columns={columns}
-        dataSource={filteredData}
+        dataSource={filteredUsers}
         rowKey="id"
         pagination={{ pageSize: 5 }}
         scroll={{ x: 'max-content' }}
         locale={{ emptyText: 'Không có dữ liệu' }}
         loading={isLoading}
       />
+
+      {resetModal.visible && (
+        <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 w-[400px] shadow-md">
+            <h3 className="text-lg font-semibold mb-3">Xác nhận reset mật khẩu</h3>
+            <p className="text-sm text-gray-700 mb-4">
+              Bạn có chắc chắn muốn reset mật khẩu người dùng này không?
+              <br />
+              Hành động này không thể hoàn tác.
+            </p>
+
+            <div className="flex items-center mb-4">
+              <input
+                type="checkbox"
+                id="confirmReset"
+                checked={resetModal.confirm}
+                onChange={() => setResetModal((prev) => ({ ...prev, confirm: !prev.confirm }))}
+                className="mr-2"
+              />
+              <label htmlFor="confirmReset" className="text-sm">
+                Tôi đồng ý reset password
+              </label>
+            </div>
+
+            <div className="flex justify-end gap-3">
+              <button
+                className="px-4 py-2 bg-gray-100 text-gray-800 rounded-md hover:bg-gray-200"
+                onClick={() => setResetModal({ visible: false, userId: '', confirm: false })}
+              >
+                Hủy bỏ
+              </button>
+              <button
+                disabled={!resetModal.confirm}
+                className={`px-4 py-2 rounded-md text-white ${
+                  resetModal.confirm
+                    ? 'bg-red-600 hover:bg-red-700'
+                    : 'bg-red-300 cursor-not-allowed'
+                }`}
+                onClick={handleResetPassword}
+              >
+                {resetLoading ? 'Đang reset...' : 'Reset'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
