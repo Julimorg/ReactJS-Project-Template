@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import DeviceTable from '@/Components/Table/DeviceTable';
 import { Data } from './Data';

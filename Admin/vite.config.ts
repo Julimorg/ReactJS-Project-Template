@@ -8,5 +8,9 @@ export default defineConfig({
     alias: {
       '@': path.resolve(__dirname, 'src') // alias @ trỏ về thư mục src
     }
-  }
+  },
+  server: {
+    host: '0.0.0.0',
+    port: 5174, 
+  },
 })

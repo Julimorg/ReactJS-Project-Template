@@ -1,8 +1,6 @@
-import React from 'react';
-
 const PopularServiceTable = () => {
   return (
-    <table className="w-full border text-left">
+    <table className="w-full text-left border">
       <thead className="bg-gray-100">
         <tr>
           <th className="p-2">Dịch vụ</th>

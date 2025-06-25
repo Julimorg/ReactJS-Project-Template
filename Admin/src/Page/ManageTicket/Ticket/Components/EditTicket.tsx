@@ -1,208 +1,189 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const AddTicketForm = () => {
-  const navigate = useNavigate(); 
+const EditService: React.FC = () => {
+  const navigate = useNavigate();
 
-  const [form, setForm] = useState({
+  const [formVi, setFormVi] = useState({
     name: '',
+    type: '',
     price: '',
     description: '',
-    status: '',
-    type: '',
-    isCombo: false,
     image: null as File | null,
   });
 
+  const [formEn, setFormEn] = useState({
+    name: '',
+    type: '',
+    description: '',
+  });
+
   const [errors, setErrors] = useState<{
-    name?: string;
-    status?: string;
-    type?: string;
+    vi?: string;
+    en?: string;
     image?: string;
   }>({});
 
-  const handleTextChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  const handleChangeVi = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormVi((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, checked } = e.target;
-    setForm((prev) => ({
-      ...prev,
-      [name]: checked,
-    }));
-  };
-
-  const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+  const handleChangeEn = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target;
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormEn((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
-    setForm((prev) => ({ ...prev, image: file }));
+    setFormVi((prev) => ({ ...prev, image: file }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
     const newErrors: typeof errors = {};
-    if (!form.name) newErrors.name = 'Vui lòng không bỏ trống thông tin';
-    if (!form.status) newErrors.status = 'Vui lòng chọn trạng thái';
-    if (!form.type) newErrors.type = 'Vui lòng chọn loại vé';
-    if (!form.image) newErrors.image = 'Vui lòng thêm ảnh';
-    setErrors(newErrors);
-    if (Object.keys(newErrors).length === 0) {
-      console.log('Gửi dữ liệu:', form);
-      // call API here
+    if (!formVi.name || !formVi.type || !formVi.description || !formVi.price) {
+      newErrors.vi = 'Vui lòng nhập đầy đủ thông tin tiếng Việt';
     }
+    if (!formEn.name || !formEn.type || !formEn.description) {
+      newErrors.en = 'Vui lòng nhập đầy đủ thông tin tiếng Anh';
+    }
+    if (!formVi.image) {
+      newErrors.image = 'Vui lòng chọn hình ảnh';
+    }
+
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length > 0) return;
+
+    // TODO: API call for formVi (language_id: 'vi') & formEn (language_id: 'en')
+    console.log('Dữ liệu VI:', formVi);
+    console.log('Dữ liệu EN:', formEn);
+
+    alert('Gửi thành công (giả lập)');
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="full-w-3xl mx-auto bg-white p-6 rounded-md shadow-md"
-    >
-      <h2 className="text-2xl font-semibold text-center mb-6">Chỉnh sửa vé</h2>
+    <form onSubmit={handleSubmit} className="max-w-4xl p-6 mx-auto bg-white rounded shadow">
+      <h2 className="mb-6 text-2xl font-semibold text-center">Chỉnh Sửa Dịch Vụ</h2>
 
-      <div className="grid grid-cols-3 gap-4 mb-4">
-        <div className="col-span-2">
-          <label className="block font-medium text-gray-700">
-            Tên vé <span className="text-red-500">*</span>
-          </label>
-          <input
-            name="name"
-            value={form.name}
-            onChange={handleTextChange}
-            placeholder="Nhập tên vé"
-            className={`w-full px-4 py-2 border ${
-              errors.name ? 'border-red-500 text-red-500' : 'border-gray-300'
-            } rounded-md mt-1`}
-          />
-          {errors.name && (
-            <p className="text-red-500 mt-1 text-sm">{errors.name}</p>
-          )}
+      <div className="grid grid-cols-2 gap-8">
+        {/* Tiếng Việt */}
+        <div>
+          <h3 className="mb-2 text-lg font-semibold">Tiếng Việt</h3>
+          <div className="mb-4">
+            <label className="block font-medium">Tên dịch vụ *</label>
+            <input
+              name="name"
+              value={formVi.name}
+              onChange={handleChangeVi}
+              className="w-full px-4 py-2 mt-1 border border-gray-300 rounded"
+              placeholder="Nhập tên dịch vụ"
+            />
+          </div>
+          <div className="mb-4">
+            <label className="block font-medium">Loại dịch vụ *</label>
+            <input
+              name="type"
+              value={formVi.type}
+              onChange={handleChangeVi}
+              className="w-full px-4 py-2 mt-1 border border-gray-300 rounded"
+              placeholder="Nhập loại dịch vụ"
+            />
+          </div>
+          <div className="mb-4">
+            <label className="block font-medium">Giá (VND) *</label>
+            <input
+              name="price"
+              type="number"
+              value={formVi.price}
+              onChange={handleChangeVi}
+              className="w-full px-4 py-2 mt-1 border border-gray-300 rounded"
+              placeholder="Nhập giá"
+            />
+          </div>
+          <div className="mb-4">
+            <label className="block font-medium">Mô tả *</label>
+            <textarea
+              name="description"
+              value={formVi.description}
+              onChange={handleChangeVi}
+              className="w-full px-4 py-2 mt-1 border border-gray-300 rounded"
+              placeholder="Nhập mô tả"
+            />
+          </div>
+          <div className="mb-4">
+            <label className="block font-medium">Ảnh *</label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+              className="w-full mt-1"
+            />
+          </div>
+          {errors.vi && <p className="text-red-500">{errors.vi}</p>}
+          {errors.image && <p className="text-red-500">{errors.image}</p>}
         </div>
 
+        {/* English */}
         <div>
-          <label className="block font-medium text-gray-700">Combo</label>
-          <input
-            type="checkbox"
-            name="isCombo"
-            checked={form.isCombo}
-            onChange={handleCheckboxChange}
-            className="mt-3 h-5 w-5"
-          />
+          <h3 className="mb-2 text-lg font-semibold">Tiếng Anh</h3>
+          <div className="mb-4">
+            <label className="block font-medium">Service Name *</label>
+            <input
+              name="name"
+              value={formEn.name}
+              onChange={handleChangeEn}
+              className="w-full px-4 py-2 mt-1 border border-gray-300 rounded"
+              placeholder="Enter service name"
+            />
+          </div>
+          <div className="mb-4">
+            <label className="block font-medium">Service Type *</label>
+            <input
+              name="type"
+              value={formEn.type}
+              onChange={handleChangeEn}
+              className="w-full px-4 py-2 mt-1 border border-gray-300 rounded"
+              placeholder="Enter service type"
+            />
+          </div>
+          <div className="mb-4">
+            <label className="block font-medium">Description *</label>
+            <textarea
+              name="description"
+              value={formEn.description}
+              onChange={handleChangeEn}
+              className="w-full px-4 py-2 mt-1 border border-gray-300 rounded"
+              placeholder="Enter description"
+            />
+          </div>
+          {errors.en && <p className="text-red-500">{errors.en}</p>}
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 mb-4">
-        <div>
-          <label className="block font-medium text-gray-700">
-            Giá vé (VND) <span className="text-red-500">*</span>
-          </label>
-          <input
-            type="number"
-            name="price"
-            value={form.price}
-            onChange={handleTextChange}
-            placeholder="Nhập giá vé"
-            className="w-full px-4 py-2 border border-gray-300 rounded-md mt-1"
-          />
-        </div>
-
-        <div>
-          <label className="block font-medium text-gray-700">Mô tả</label>
-          <textarea
-            name="description"
-            value={form.description}
-            onChange={handleTextChange}
-            placeholder="Nhập mô tả"
-            className="w-full px-4 py-2 border border-gray-300 rounded-md mt-1"
-          />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-4 mb-4">
-        <div>
-          <label className="block font-medium text-gray-700">
-            Trạng thái <span className="text-red-500">*</span>
-          </label>
-          <select
-            name="status"
-            value={form.status}
-            onChange={handleSelectChange}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md mt-1"
-          >
-            <option value="">Chọn trạng thái</option>
-            <option value="active">Hoạt động</option>
-            <option value="inactive">Ngưng hoạt động</option>
-          </select>
-          {errors.status && (
-            <p className="text-red-500 mt-1 text-sm">{errors.status}</p>
-          )}
-        </div>
-
-        <div>
-          <label className="block font-medium text-gray-700">
-            Loại vé <span className="text-red-500">*</span>
-          </label>
-          <select
-            name="type"
-            value={form.type}
-            onChange={handleSelectChange}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md mt-1"
-          >
-            <option value="">Chọn loại vé</option>
-            <option value="adult">Vé người lớn</option>
-            <option value="child">Vé trẻ em</option>
-          </select>
-          {errors.type && (
-            <p className="text-red-500 mt-1 text-sm">{errors.type}</p>
-          )}
-        </div>
-      </div>
-
-      <div className="mb-6">
-        <label className="block font-medium text-gray-700">
-          Thêm ảnh <span className="text-red-500">*</span>
-        </label>
-        <input
-          type="file"
-          accept="image/*"
-          onChange={handleImageChange}
-          className="w-full px-4 py-2 border border-gray-300 rounded-md mt-1"
-        />
-        {errors.image && (
-          <p className="text-red-500 mt-1 text-sm">{errors.image}</p>
-        )}
-      </div>
-
-      <div className="flex justify-end gap-4">
+      <div className="flex justify-end gap-4 mt-6">
         <button
           type="button"
-          onClick={() => navigate('/tickets')}
-          className="px-6 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200"
+          onClick={() => navigate(-1)}
+          className="px-6 py-2 text-gray-700 bg-gray-100 rounded hover:bg-gray-200"
         >
           Hủy bỏ
         </button>
         <button
           type="submit"
-          className="px-6 py-2 bg-[#1240A8] text-white rounded-md hover:bg-blue-800"
+          className="px-6 py-2 text-white bg-blue-600 rounded hover:bg-blue-700"
         >
-          Lưu thay đổi
+          Lưu dịch vụ
         </button>
       </div>
     </form>
   );
 };
 
-export default AddTicketForm;
+export default EditService;

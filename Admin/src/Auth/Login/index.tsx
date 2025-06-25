@@ -44,12 +44,12 @@ const Login: React.FC = () => {
       {
         onSuccess: () => {
           setLoading(false);
-          toast.success(t('login.loginSuccess') || 'Login successful');
+          toast.success(t('login.loginSuccess') || 'Đăng nhập thành công');
           navigate('/dashboard');
         },
         onError: (error: any) => {
           setLoading(false);
-          toast.error(t('login.loginFailed') || 'Login failed');
+          toast.error(t('login.loginFailed') || 'Đăng nhập thất bại');
           console.error(error);
         },
       }
@@ -60,16 +60,14 @@ const Login: React.FC = () => {
     <>
       {loading && <Loading />}
 
-      <div className="relative flex items-center justify-center min-h-screen bg-loginbg">
-        {/* Logo và tên */}
-        <div className="absolute flex items-center space-x-4 top-10">
-          <div className="flex items-center justify-center w-12 h-12 bg-black rounded-lg">
-            <span className="text-3xl font-bold text-pink-100">Z</span>
+      <div className="relative flex items-center justify-center w-full min-h-screen bg-gradient-to-br from-gray-100 to-gray-300">
+        <div className="absolute flex items-center space-x-3 -translate-x-1/2 top-6 left-1/2">
+          <div className="flex items-center justify-center w-12 h-12 rounded-lg shadow-md bg-gradient-to-r from-blue-600 to-indigo-600">
+            <span className="text-3xl font-bold text-white">Z</span>
           </div>
-          <h1 className="text-3xl font-extrabold tracking-wide text-white">ZENTRY</h1>
+          <h1 className="text-2xl font-extrabold tracking-wide text-gray-800">ZENTRY</h1>
         </div>
 
-        {/* Dropdown chọn ngôn ngữ */}
         <Icons.Select
           defaultValue={i18n.language}
           onChange={(lng) => {
@@ -79,7 +77,7 @@ const Login: React.FC = () => {
               setLanguageId(matchedLang.id);
             }
           }}
-          className="absolute w-40 top-6 right-6"
+          className="absolute w-40 bg-white rounded-md shadow-sm top-6 right-6"
         >
           <Option value="vi">
             <span className="mr-2 flag-icon flag-icon-vn"></span>
@@ -91,9 +89,8 @@ const Login: React.FC = () => {
           </Option>
         </Icons.Select>
 
-        {/* Khung đăng nhập */}
-        <div className="w-full max-w-md p-8 bg-white shadow-md rounded-xl">
-          <h2 className="text-2xl font-bold text-center text-gray-800">{t('login.title')}</h2>
+        <div className="w-full max-w-md p-8 transition-all duration-300 transform bg-white shadow-lg rounded-xl">
+          <h2 className="text-2xl font-semibold text-center text-gray-800">{t('login.title')}</h2>
           <p className="mb-6 text-sm text-center text-gray-500">{t('login.description')}</p>
 
           <Icons.Form layout="vertical" onFinish={onFinish}>
@@ -102,7 +99,10 @@ const Login: React.FC = () => {
               name="username"
               rules={[{ required: true, message: t('login.usernamePlaceholder') }]}
             >
-              <Icons.Input placeholder={t('login.usernamePlaceholder')} />
+              <Icons.Input
+                placeholder={t('login.usernamePlaceholder')}
+                className="transition-all duration-200 border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+              />
             </Icons.Form.Item>
 
             <Icons.Form.Item
@@ -110,7 +110,10 @@ const Login: React.FC = () => {
               name="password"
               rules={[{ required: true, message: t('login.passwordPlaceholder') }]}
             >
-              <Icons.Input.Password placeholder={t('login.passwordPlaceholder')} />
+              <Icons.Input.Password
+                placeholder={t('login.passwordPlaceholder')}
+                className="transition-all duration-200 border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+              />
             </Icons.Form.Item>
 
             <Icons.Form.Item>
@@ -118,18 +121,18 @@ const Login: React.FC = () => {
                 type="primary"
                 htmlType="submit"
                 loading={loading}
-                className="w-full bg-green-600 hover:bg-green-700"
+                className="w-full font-semibold text-white transition-all duration-200 rounded-md bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700"
               >
                 {t('login.loginButton')}
               </Icons.Button>
             </Icons.Form.Item>
           </Icons.Form>
 
-          <p className="text-sm text-center text-gray-500">{t('login.needHelp')}</p>
+          <p className="mt-4 text-sm text-center text-gray-500">{t('login.needHelp')}</p>
 
-          <Icons.Divider style={{ margin: 10, borderTop: '1px solid #e0e0e0' }} />
+          <Icons.Divider className="my-4 border-gray-200" />
 
-          <p className="mt-2 text-xs text-center text-gray-400">{t('login.copyright')}</p>
+          <p className="text-xs text-center text-gray-400">{t('login.copyright')}</p>
         </div>
       </div>
     </>

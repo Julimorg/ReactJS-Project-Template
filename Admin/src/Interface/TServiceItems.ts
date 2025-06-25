@@ -1,7 +1,7 @@
 export type TServiceItem = {
   origin_price: number;
   service_id?: string;
-  discount_type: 'PRICE' | 'PERCENTAGE' | null;
+  discount_type:'PERCENTAGE' | null;
   discount_value_another: number | null;
   discount_value_vnd: number | null;
   service_name?: string;
@@ -24,3 +24,17 @@ export type TServiceListResponse = {
   stCode: number;
   msg: string;
 };
+
+
+
+export type ServiceUpdate = {
+  language_id?:string;
+  name:string
+  price:string
+  type:string
+  description:string
+  image:string
+  translate_name?:string
+  translate_type?:string
+  translate_description?:string
+}
