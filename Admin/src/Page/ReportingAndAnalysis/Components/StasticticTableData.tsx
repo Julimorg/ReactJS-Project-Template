@@ -5,7 +5,7 @@ import type { StatisticResponse } from '@/Interface/TRevenue';
 
 interface DataType {
   key: string;
-  serviceName: string;
+  service_name: string;
   ticketsSold: number;
   revenue: string;
   cash: string;
@@ -18,15 +18,16 @@ interface StatisticTableDataProps {
 }
 
 const StatisticTableData: React.FC<StatisticTableDataProps> = ({ dataSource, isLoading }) => {
+ 
   const transformData = (apiData: StatisticResponse): DataType[] => {
-    return Object.entries(apiData).map(([serviceName, data], index) => ({
+    return Object.entries(apiData).map(([service_name, data], index) => ({
       key: `${index}`,
-      serviceName,
+      service_name,
       ticketsSold: data.quantity,
       revenue: `${data.price.toLocaleString('vi-VN')} VND`,
       cash: `${data.cash.toLocaleString('vi-VN')} VND`,
       momo: `${data.momo.toLocaleString('vi-VN')} VND`,
-    }));
+    })); 
   };
 
   const tableData = dataSource && Object.keys(dataSource).length > 0 ? transformData(dataSource) : [];
@@ -34,9 +35,9 @@ const StatisticTableData: React.FC<StatisticTableDataProps> = ({ dataSource, isL
   const columns: ColumnsType<DataType> = [
     {
       title: 'Tên vé',
-      dataIndex: 'serviceName',
-      key: 'serviceName',
-      sorter: (a, b) => a.serviceName.localeCompare(b.serviceName),
+      dataIndex: 'service_name',
+      key: 'service_name',
+      sorter: (a, b) => a.service_name.localeCompare(b.service_name),
     },
     {
       title: 'Vé đã bán',
@@ -77,7 +78,7 @@ const StatisticTableData: React.FC<StatisticTableDataProps> = ({ dataSource, isL
       <Table
         dataSource={tableData}
         columns={columns}
-        pagination={{ pageSize: 10 }}
+        pagination={{ pageSize: 6 }}
         className="overflow-x-auto"
         rowKey="key"
         locale={{ emptyText: 'Không có dữ liệu' }}
