@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Table, Button, Input, Tag, Space, Typography } from 'antd';
-import { EditFilled, KeyOutlined } from '@ant-design/icons';
+import { EditFilled } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
 
 import { useGetUser } from '../Hook/useGetUser';
