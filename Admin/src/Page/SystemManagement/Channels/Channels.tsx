@@ -1,15 +1,12 @@
-import React from 'react';
 import Header from '@/Components/Header/Header';
 
 const Channel = () => {
   return (
     <div className="p-6">
-        <Header />
-        <div className="flex justify-center items-center w-full h-16">
-        <h1 className="text-2xl font-bold text-gray-800 text-center">
-            Quản lý kênh bán
-        </h1>
-        </div>
+      <Header />
+      <div className="flex items-center justify-center w-full h-16">
+        <h1 className="text-2xl font-bold text-center text-gray-800">Quản lý kênh bán</h1>
+      </div>
     </div>
   );
 };

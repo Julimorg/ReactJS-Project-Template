@@ -1,7 +1,7 @@
 export const QueryKeys = {
 SERVICE: 'service',
 LANGUAGE:'language',
-INVOICE:'invoice'
-
+INVOICE:'invoice',
+USER: 'user'
 
 }

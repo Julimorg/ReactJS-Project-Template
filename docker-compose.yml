@@ -1,0 +1,21 @@
+
+version: '3.8'
+
+services:
+  admin:
+    build:
+      context: ./Admin
+      dockerfile: Dockerfile
+    ports:
+      - "3001:5174" 
+    container_name: admin_fe
+    restart: always
+
+  receipter:
+    build:
+      context: ./Receipter
+      dockerfile: Dockerfile
+    ports:
+      - "3002:5173" 
+    container_name: receipter_fe
+    restart: always

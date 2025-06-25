@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 const ChangeInformation = () => {
   const [name, setOldPass] = useState('');
@@ -17,7 +17,7 @@ const ChangeInformation = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md border border-gray-300">
+    <div className="max-w-md p-6 mx-auto bg-white border border-gray-300 rounded-lg shadow-md">
       <div className="space-y-4">
         <div className="flex items-center">
           <label className="w-1/3 text-sm font-semibold text-gray-800">Mật khẩu cũ</label>
@@ -25,7 +25,7 @@ const ChangeInformation = () => {
             type="text"
             value={name}
             onChange={(e) => setOldPass(e.target.value)}
-            className="flex-1 px-4 py-2 rounded-md shadow-sm border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="flex-1 px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
             placeholder="Nhập họ tên"
           />
         </div>
@@ -36,7 +36,7 @@ const ChangeInformation = () => {
             type="text"
             value={newPass}
             onChange={(e) => setNewPass(e.target.value)}
-            className="flex-1 px-4 py-2 rounded-md shadow-sm border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="flex-1 px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
             placeholder="Mật khẩu mới"
           />
         </div>
@@ -46,29 +46,26 @@ const ChangeInformation = () => {
             type="text"
             value={newPassAgain}
             onChange={(e) => setNewPassAgain(e.target.value)}
-            className="flex-1 px-4 py-2 rounded-md shadow-sm border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="flex-1 px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
             placeholder="Xác nhận mật khẩu mới"
           />
         </div>
-
       </div>
 
       <hr className="my-6" />
 
-      <p className="text-center text-gray-400 font-semibold mb-6">
-        Chỉnh sửa thông tin của bạn
-      </p>
+      <p className="mb-6 font-semibold text-center text-gray-400">Chỉnh sửa thông tin của bạn</p>
 
       <div className="flex justify-end gap-3">
         <button
           onClick={handleCancel}
-          className="px-4 py-2 rounded-md border border-gray-400 text-gray-800 bg-white hover:bg-gray-100"
+          className="px-4 py-2 text-gray-800 bg-white border border-gray-400 rounded-md hover:bg-gray-100"
         >
           Hủy bỏ
         </button>
         <button
           onClick={handleSave}
-          className="px-4 py-2 rounded-md text-white bg-blue-600 hover:bg-blue-700"
+          className="px-4 py-2 text-white bg-blue-600 rounded-md hover:bg-blue-700"
         >
           Lưu lại
         </button>

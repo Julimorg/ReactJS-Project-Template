@@ -1,7 +1,7 @@
 {
   "login": {
     "title": "Đăng Nhập",
-    "description": "Vui lòng đăng nhập để bắt đầu ca làm việc của bạn",
+    "description": "Vui lòng đăng nhập để tiếp tục",
     "username": "Tên người dùng",
     "password": "Mật khẩu",
     "loginButton": "Đăng nhập",
