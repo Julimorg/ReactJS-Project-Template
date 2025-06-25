@@ -3,8 +3,9 @@ import axiosClient from './axiosClient';
 
 import type { DevRegisterRequest, DevRegisterResposne } from '../Interface/TDevRegister';
 import type { GetUserResponse } from '@/Interface/TGetUser';
-import type { TServiceItem, TServiceListResponse } from '@/Interface/TServiceItems';
+import type { DeleteserviceRs, DetailService, ServiceCreate, TServiceItem, TServiceListResponse } from '@/Interface/TServiceItems';
 import type { LanguageResponse } from '@/Interface/TLanguage';
+import type { DiscountService, DiscountServiceRs } from '@/Interface/TDiscountService';
 
 ;
 
@@ -46,16 +47,48 @@ export const docApi = {
   },
 
   /*--------------------------------------Get --------------------------------------------------------------- */
-   getService: async (id: string, typeOfCustomer: string, is_Available: string): Promise<TServiceItem> => {
-  const url = `/service/${id}?typeOfCustomer=${typeOfCustomer}&is_Available=${is_Available}`;
+   getService: async (id: string, typeOfCustomer: string, is_Available: string,page:string,limit:string): Promise<TServiceListResponse> => {
+  const url = `/service/${id}?typeOfCustomer=${typeOfCustomer}&is_Available=${is_Available}&page=${page}&limit=${limit}`;
   const res = await axiosClient.get(url);
-  return res.data.data;
+  return res.data;
 },
-  /*--------------------------------------Delete Service --------------------------------------------------------------- */
+  /*--------------------------------------Detail Service --------------------------------------------------------------- */
+getDetailService: async(service_id:string) :Promise<DetailService>=>{
+  const url = `service/detail/${service_id}`;
+  const res = await axiosClient.get(url);
+  return res.data
+},
 
+ /*--------------------------------------Delete Service --------------------------------------------------------------- */
 
+ deleteservice : async(service_id:string):Promise<DeleteserviceRs> =>{
+  const url=`service/delete/${service_id}`
+  const res = await axiosClient.patch(url)
+  return res.data
+ },
+/*--------------------------------------Delete Service --------------------------------------------------------------- */
+updateService : async(service_id:string,data: FormData): Promise<DeleteserviceRs> =>{
+  const url=`service/update-service/${service_id}`
+   const res = await axiosClient.patch(url, data, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return res.data
+},
+  /*--------------------------------------CreateService --------------------------------------------------------------- */
 
+  createService:async(data:FormData) :Promise<ServiceCreate>=>{
+    const url =`service/create-service`
+    const res = await axiosClient.post(url,data,{
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+    return res.data
+  },
 
+    /*--------------------------------------CreateService --------------------------------------------------------------- */
+ editServiceDiscount:async(service_id:string,body:DiscountService):Promise<DiscountServiceRs>=>{
+  const url =`price/edit/${service_id}`
+  const res = await axiosClient.post(url,body)
+  return res.data
+ },
 
-  
 }
