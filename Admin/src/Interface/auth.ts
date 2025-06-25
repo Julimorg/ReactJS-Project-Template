@@ -13,6 +13,7 @@ export interface LoginResponseTokenData {
     createdAt: string;
   };
   userName: string;
+  user_id: string;
 }
 
 

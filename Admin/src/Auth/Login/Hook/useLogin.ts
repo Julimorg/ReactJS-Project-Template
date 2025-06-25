@@ -13,9 +13,10 @@ export const useLogin = () => {
     const accessToken = response.token?.accessToken;
     const refreshToken = response.token?.refreshToken;
     const userName = response.userName;
+    const userId = response.user_id;
 
-    if (accessToken && refreshToken && userName) {
-      setTokens(accessToken, refreshToken,userName);
+    if (accessToken && refreshToken && userName && userId) {
+      setTokens(accessToken, refreshToken,userName, userId);
       console.log('lưu token vào store:', accessToken, refreshToken,userName);
     } 
   },

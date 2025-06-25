@@ -6,6 +6,7 @@ import type { GetUserResponse } from '@/Interface/TGetUser';
 import type { TServiceItem, TServiceListResponse } from '@/Interface/TServiceItems';
 import type { LanguageResponse } from '@/Interface/TLanguage';
 import type { ChangePasswordPayload } from '@/Interface/ChangePassword';
+import type { EditUserRequest } from '@/Interface/TEditUser';
 
 
 ;
@@ -70,4 +71,11 @@ export const docApi = {
     const res = await axiosClient.post(`/account/reset-password/${id}`, payload);
     return res.data;
   },
+
+  /*--------------------------------------Edit User Profile Module--------------------------------------------------------------- */
+  UpdateAdmin: async(body: EditUserRequest, id: string): Promise<void> => {
+    const url = `/user/profile/${id}`;
+    const res = await axiosClient.patch(url, body);
+    return res.data;
+  }
 }

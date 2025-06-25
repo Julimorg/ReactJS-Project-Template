@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { UserOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { useNavigate } from 'react-router-dom';
+import { useAuthStore } from '@/Store/auth';
 
 const Logo: React.FC = () => {
   const [showMenu, setShowMenu] = useState(false);
-  const userName = 'thanhRC';
+    const userName = useAuthStore((state) => state.userName);
+
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -31,6 +33,14 @@ const Logo: React.FC = () => {
               Tài khoản: <span className="font-semibold text-gray-900">{userName}</span>
             </div>
             <ul>
+              <li>
+                <button
+                  onClick={() => navigate("/edit-profile")}
+                  className="w-full text-left px-6 py-3 text-sm hover:bg-gray-100 rounded-b-xl text-red-600"
+                >
+                  Chỉnh sửa thông tin
+                </button>
+              </li>
               <li>
                 <button
                   onClick={handleLogout}
