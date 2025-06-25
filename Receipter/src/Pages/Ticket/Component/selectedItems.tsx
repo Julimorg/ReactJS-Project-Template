@@ -22,8 +22,10 @@ const SelectedItem: React.FC<SelectedItemProps> = ({ title, price, quantity, onA
 
   const validateAndSetQuantity = () => {
     const num = parseInt(inputValue);
-    if (!isNaN(num) && num >= 1 && num <= 999) {
-      onAction('set', num);
+    if (!isNaN(num)) {
+      const clamped = Math.min(Math.max(num, 1), 20);
+      setInputValue(clamped.toString());
+      onAction('set', clamped);
     } else {
       setInputValue(quantity.toString());
     }
@@ -43,7 +45,9 @@ const SelectedItem: React.FC<SelectedItemProps> = ({ title, price, quantity, onA
         {type && <p className="text-sm text-gray-500">{type}</p>}
       </div>
 
-      <span className="mx-4 text-base font-semibold whitespace-nowrap">{price}</span>
+      <span className="mx-4 text-base font-semibold whitespace-nowrap">
+        {formatCurrency(price)}
+      </span>
 
       <div className="flex items-center mr-4 space-x-2">
         <ButtonText
@@ -61,7 +65,7 @@ const SelectedItem: React.FC<SelectedItemProps> = ({ title, price, quantity, onA
         <input
           type="number"
           min={1}
-          max={999}
+          max={20}
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           onBlur={validateAndSetQuantity}
