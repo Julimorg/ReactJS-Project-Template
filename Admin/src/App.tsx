@@ -3,7 +3,6 @@ import localeVN from 'antd/locale/vi_VN';
 import 'antd/dist/reset.css';
 import { BrowserRouter } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.css';
-import Loading from '@/Components/Loading';
 
 import React from 'react';
 import DefaultRouter from '@/Router/DefaultRoute/index';

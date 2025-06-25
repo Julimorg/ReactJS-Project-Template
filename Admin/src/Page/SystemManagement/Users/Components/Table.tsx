@@ -16,7 +16,7 @@ const UserTable = () => {
 
   const { data: userResponse, isLoading, error } = useGetUser();
 
-  //? Dữ liệu user (mặc định rỗng nếu chưa fetch)
+  // Dữ liệu user (mặc định rỗng nếu chưa fetch)
   const users: GetUserData[] = userResponse?.data || [];
 
   
@@ -94,7 +94,7 @@ const UserTable = () => {
 
   return (
     <div className="p-4 bg-white border rounded-md">
-      <div className="flex justify-between items-center mb-4">
+      <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-semibold">Quản lý người dùng</h2>
         <Button
           type="primary"
@@ -114,7 +114,7 @@ const UserTable = () => {
       />
 
       {error && (
-        <Text type="danger" className="mb-4 block">
+        <Text type="danger" className="block mb-4">
           Đã có lỗi xảy ra khi tải danh sách người dùng.
         </Text>
       )}

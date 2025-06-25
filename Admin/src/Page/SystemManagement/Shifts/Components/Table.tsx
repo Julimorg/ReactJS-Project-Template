@@ -1,50 +1,45 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Data } from './Data';
-import {  FaTrash } from 'react-icons/fa';
+import { FaTrash } from 'react-icons/fa';
 const Table = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="border rounded-md p-4 bg-white">
-            <div className="flex justify-between items-center mb-4">
+    <div className="p-4 bg-white border rounded-md">
+      <div className="flex items-center justify-between mb-4">
         <p className="font-semibold">Quản lý ca làm việc</p>
         <button
-          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+          className="px-4 py-2 text-white bg-blue-600 rounded hover:bg-blue-700"
           onClick={() => navigate('/add-shift')}
         >
           + Thêm ca làm việc
         </button>
       </div>
 
-      <input
-        type="text"
-        placeholder="Tìm kiếm..."
-        className="w-full mb-4 p-2 border rounded"
-      />
+      <input type="text" placeholder="Tìm kiếm..." className="w-full p-2 mb-4 border rounded" />
 
       <div className="overflow-x-auto">
-        <table className="w-full table-auto border-collapse">
+        <table className="w-full border-collapse table-auto">
           <thead>
-            <tr className="bg-gray-100 text-left">
-              <th className="border px-4 py-2">Số thứ tự</th>
-            <th className="border px-4 py-2">Tên</th> 
-              <th className="border px-4 py-2">Bắt đầu</th>
-              <th className="border px-4 py-2">Kết thúc</th>
-              <th className="border px-4 py-2">Nhân sự</th>
-              <th className="border px-4 py-2">Trạng thái</th>
-              <th className="border px-4 py-2">Thao tác</th>
+            <tr className="text-left bg-gray-100">
+              <th className="px-4 py-2 border">Số thứ tự</th>
+              <th className="px-4 py-2 border">Tên</th>
+              <th className="px-4 py-2 border">Bắt đầu</th>
+              <th className="px-4 py-2 border">Kết thúc</th>
+              <th className="px-4 py-2 border">Nhân sự</th>
+              <th className="px-4 py-2 border">Trạng thái</th>
+              <th className="px-4 py-2 border">Thao tác</th>
             </tr>
           </thead>
           <tbody>
             {Data.map((Data) => (
               <tr key={Data.id} className="hover:bg-gray-50">
-                <td className="border px-4 py-2">{Data.id}</td>
-                <td className="border px-4 py-2">{Data.name}</td>
-                <td className="border px-4 py-2">{Data.start}</td>
-                <td className="border px-4 py-2">{Data.end}</td>
-                <td className="border px-4 py-2">{Data.staff}</td>
-                <td className="border px-4 py-2">
+                <td className="px-4 py-2 border">{Data.id}</td>
+                <td className="px-4 py-2 border">{Data.name}</td>
+                <td className="px-4 py-2 border">{Data.start}</td>
+                <td className="px-4 py-2 border">{Data.end}</td>
+                <td className="px-4 py-2 border">{Data.staff}</td>
+                <td className="px-4 py-2 border">
                   <span
                     className={`px-3 py-1 text-sm rounded-full font-medium ${
                       Data.status === 'active'
@@ -55,11 +50,11 @@ const Table = () => {
                     {Data.status === 'active' ? 'Hoạt động' : 'Ngừng hoạt động'}
                   </span>
                 </td>
-                <td className="border px-4 py-2">
+                <td className="px-4 py-2 border">
                   <div className="flex gap-3 text-lg text-gray-600">
                     <button
                       className="hover:text-red-600"
-                      onClick={() => navigate('/delete-shift',)}
+                      onClick={() => navigate('/delete-shift')}
                     >
                       <FaTrash />
                     </button>

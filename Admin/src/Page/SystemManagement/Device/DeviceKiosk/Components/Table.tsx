@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import DeviceTable from '@/Components/Table/DeviceTable';
 import { Data } from './Data';
@@ -13,7 +12,6 @@ const TableKiosk = () => {
       title="Danh sách máy Kiosk"
       deviceData={kioskDevices}
       showActions
-
       onEdit={(device) => navigate(`/edit-kiosk/${device.id}`)}
       onDelete={(device) => navigate(`/delete-kiosk/${device.id}`)}
     />

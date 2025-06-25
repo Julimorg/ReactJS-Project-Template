@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Header from '@/Components/Header/Header';
 import TabSwitcher from './Components/TabSwitcher';
 
@@ -9,9 +9,7 @@ const SystemSettings = () => {
     <div className="p-6">
       <Header />
       <div className="w-full">
-        <h1 className="text-2xl font-bold text-gray-800 text-center mb-4">
-          Cài đặt hệ thống
-        </h1>
+        <h1 className="mb-4 text-2xl font-bold text-center text-gray-800">Cài đặt hệ thống</h1>
         <div className="flex justify-center">
           <TabSwitcher activeTab={activeTab} onChange={setActiveTab} />
         </div>
