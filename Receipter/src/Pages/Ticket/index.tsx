@@ -93,12 +93,15 @@ const Ticket: React.FC = () => {
       let newItems;
       switch (action) {
         case 'increase':
-          newItems = state.selectedItems.map((item) =>
-            item.title === title && item.type === type
-              ? { ...item, quantity: item.quantity + 1 }
-              : item
-          );
+          newItems = state.selectedItems.map((item) => {
+            if (item.title === title && item.type === type) {
+              const newQuantity = Math.min(item.quantity + 1, 20);
+              return { ...item, quantity: newQuantity };
+            }
+            return item;
+          });
           break;
+
         case 'decrease':
           newItems = state.selectedItems.flatMap((item) => {
             if (item.title === title && item.type === type) {
@@ -114,8 +117,9 @@ const Ticket: React.FC = () => {
           break;
         case 'set':
           if (value && value >= 1) {
+            const newValue = Math.min(value, 20);
             newItems = state.selectedItems.map((item) =>
-              item.title === title && item.type === type ? { ...item, quantity: value } : item
+              item.title === title && item.type === type ? { ...item, quantity: newValue } : item
             );
           } else {
             newItems = state.selectedItems.filter(
@@ -140,7 +144,7 @@ const Ticket: React.FC = () => {
       return;
     }
 
-    setBooking(selectedItems, totalPrice, userInfo, currentTime); // Sử dụng currentTime từ thân component
+    setBooking(selectedItems, totalPrice, userInfo, currentTime);
     const payload = getBookingPayload(selectedItems, userInfo);
 
     try {
