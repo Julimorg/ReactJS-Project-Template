@@ -38,12 +38,12 @@ const TicketTable: React.FC<TicketTableProps> = ({
   onDelete,
 }) => {
   return (
-    <div className="border rounded-md p-4 bg-white">
-      <div className="flex justify-between items-center mb-4">
+    <div className="p-4 bg-white border rounded-md">
+      <div className="flex items-center justify-between mb-4">
         <p className="font-semibold">{title}</p>
         {addButtonText && onAdd && (
           <button
-            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+            className="px-4 py-2 text-white bg-blue-600 rounded hover:bg-blue-700"
             onClick={onAdd}
           >
             {addButtonText}
@@ -54,57 +54,75 @@ const TicketTable: React.FC<TicketTableProps> = ({
       <input
         type="text"
         placeholder="Tìm kiếm loại vé..."
-        className="w-full mb-4 p-2 border rounded"
+        className="w-full p-2 mb-4 border rounded"
       />
 
       <div className="overflow-x-auto">
-        <table className="w-full table-auto border-collapse text-sm">
+        <table className="w-full text-sm border-collapse table-auto">
           <thead>
-            <tr className="bg-gray-100 text-left">
-              <th className="border px-4 py-2">Mã vé</th>
-              <th className="border px-4 py-2">Loại vé</th>
-              <th className="border px-4 py-2">Tên vé</th>
-              <th className="border px-4 py-2">Giá vé</th>
-              <th className="border px-4 py-2">Mô tả</th>
-              <th className="border px-4 py-2">Hình ảnh</th>
-              <th className="border px-4 py-2">Combo</th>
-              <th className="border px-4 py-2">Giảm giá</th>
-              <th className="border px-4 py-2">Trạng thái</th>
-              {showAfterDiscount && <th className="border px-4 py-2">Sau giảm</th>}
-              {showActions && <th className="border px-4 py-2">Thao tác</th>}
+            <tr className="text-left bg-gray-100">
+              <th className="px-4 py-2 border">Mã vé</th>
+              <th className="px-4 py-2 border">Loại vé</th>
+              <th className="px-4 py-2 border">Tên vé</th>
+              <th className="px-4 py-2 border">Giá vé</th>
+              <th className="px-4 py-2 border">Mô tả</th>
+              <th className="px-4 py-2 border">Hình ảnh</th>
+              <th className="px-4 py-2 border">Combo</th>
+              <th className="px-4 py-2 border">Giảm giá</th>
+              <th className="px-4 py-2 border">Trạng thái</th>
+              {showAfterDiscount && <th className="px-4 py-2 border">Sau giảm</th>}
+              {showActions && <th className="px-4 py-2 border">Thao tác</th>}
             </tr>
           </thead>
           <tbody>
             {ticketData.map((ticket) => (
               <tr key={ticket.id} className="hover:bg-gray-50">
-                <td className="border px-4 py-2">{ticket.id}</td>
-                <td className="border px-4 py-2">{ticket.type}</td>
-                <td className="border px-4 py-2">{ticket.name}</td>
-                <td className="border px-4 py-2">{ticket.price.toLocaleString()}</td>
-                <td className="border px-4 py-2">{ticket.description}</td>
-                <td className="border px-4 py-2">{ticket.image}</td>
-                <td className="border px-4 py-2">
-                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${ticket.combo === 'Yes' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                <td className="px-4 py-2 border">{ticket.id}</td>
+                <td className="px-4 py-2 border">{ticket.type}</td>
+                <td className="px-4 py-2 border">{ticket.name}</td>
+                <td className="px-4 py-2 border">{ticket.price.toLocaleString()}</td>
+                <td className="px-4 py-2 border">{ticket.description}</td>
+                <td className="px-4 py-2 border">{ticket.image}</td>
+                <td className="px-4 py-2 border">
+                  <span
+                    className={`px-2 py-1 rounded-full text-xs font-medium ${
+                      ticket.combo === 'Yes'
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-red-100 text-red-700'
+                    }`}
+                  >
                     {ticket.combo === 'Yes' ? 'Có' : 'Không'}
                   </span>
                 </td>
-                <td className="border px-4 py-2">
-                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${ticket.discount === 'Yes' ? 'bg-orange-100 text-orange-700' : 'bg-gray-100 text-gray-600'}`}>
+                <td className="px-4 py-2 border">
+                  <span
+                    className={`px-2 py-1 rounded-full text-xs font-medium ${
+                      ticket.discount === 'Yes'
+                        ? 'bg-orange-100 text-orange-700'
+                        : 'bg-gray-100 text-gray-600'
+                    }`}
+                  >
                     {ticket.discount === 'Yes' ? '10%' : 'Không'}
                   </span>
                 </td>
-                <td className="border px-4 py-2">
-                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${ticket.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                <td className="px-4 py-2 border">
+                  <span
+                    className={`px-2 py-1 rounded-full text-xs font-medium ${
+                      ticket.status === 'active'
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-red-100 text-red-700'
+                    }`}
+                  >
                     {ticket.status === 'active' ? 'Hoạt động' : 'Ngừng hoạt động'}
                   </span>
                 </td>
                 {showAfterDiscount && (
-                  <td className="border px-4 py-2 font-semibold text-green-700">
+                  <td className="px-4 py-2 font-semibold text-green-700 border">
                     {ticket.afterDiscount?.toLocaleString()}
                   </td>
                 )}
                 {showActions && (
-                  <td className="border px-4 py-2">
+                  <td className="px-4 py-2 border">
                     <div className="flex gap-3 text-lg text-gray-600">
                       {onAddRow && (
                         <button onClick={() => onAddRow(ticket)} className="hover:text-green-600">

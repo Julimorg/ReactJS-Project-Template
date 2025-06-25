@@ -1,8 +1,6 @@
-import React from 'react';
-
 const DailyReportTable = () => {
   return (
-    <table className="w-full border text-left">
+    <table className="w-full text-left border">
       <thead className="bg-gray-100">
         <tr>
           <th className="p-2">Ngày</th>
@@ -21,7 +19,9 @@ const DailyReportTable = () => {
           <td className="p-2">$25.00</td>
           <td className="p-2">$25.00</td>
           <td className="p-2 text-right">
-            <button className="text-white bg-red-500 hover:bg-red-600 px-3 py-1 rounded">Xóa</button>
+            <button className="px-3 py-1 text-white bg-red-500 rounded hover:bg-red-600">
+              Xóa
+            </button>
           </td>
         </tr>
         <tr className="border-t">
@@ -31,7 +31,9 @@ const DailyReportTable = () => {
           <td className="p-2">$25.00</td>
           <td className="p-2">$25.00</td>
           <td className="p-2 text-right">
-            <button className="text-white bg-red-500 hover:bg-red-600 px-3 py-1 rounded">Xóa</button>
+            <button className="px-3 py-1 text-white bg-red-500 rounded hover:bg-red-600">
+              Xóa
+            </button>
           </td>
         </tr>
       </tbody>

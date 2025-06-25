@@ -25,5 +25,7 @@ jobs:
         uses: actions/setup-node@v4
 
       - name: Building System
-        working-directory: ./Receipter
         run: docker compose up -d --build --force-recreate
+
+      - name: Show running containers
+        run: docker ps

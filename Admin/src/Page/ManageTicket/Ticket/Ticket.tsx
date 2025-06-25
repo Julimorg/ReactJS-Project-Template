@@ -1,16 +1,14 @@
-import React from 'react';
-import TableTicket from './Components/TableTicket';
 import Header from '@/Components/Header/Header';
+import ServiceManager from './Components/TableServiceManager';
+
 const Ticket = () => {
   return (
     <div className="p-6">
       <Header />
-        <div className="flex justify-center items-center w-full h-16">
-        <h1 className="text-2xl font-bold text-gray-800 text-center">
-           Loại vé và dịch vụ
-        </h1>
-        </div>      
-      <TableTicket />
+      <div className="flex items-center justify-center w-full h-16">
+        <h1 className="text-2xl font-bold text-center text-gray-800">Loại vé và dịch vụ</h1>
+      </div>
+      <ServiceManager />
     </div>
   );
 };
