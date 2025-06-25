@@ -38,3 +38,44 @@ export type ServiceUpdate = {
   translate_type?:string
   translate_description?:string
 }
+
+
+export type DetailService ={
+  is_Available:string;
+  name:string
+  price:string
+  type:string
+  description:string
+  image:string
+  is_Combo:boolean
+  translateServices?:TranslateEng[]
+}
+
+export type TranslateEng={
+  language_id:string
+  translate_name:string
+  translate_price:string
+  translate_type:string
+  translate_description:string
+}
+
+
+export type DeleteserviceRs={
+  stCode:string
+  msg:string
+}
+
+export type ServiceCreate = {
+  language_id: string;
+  name: string;
+  price: number;
+  type: string;
+  description: string;
+  image: string | File; 
+  customer_type: 'ADULT' | 'CHILD'; 
+
+  translate_name: string;
+  translate_price: number;
+  translate_type: string;
+  translate_description: string;
+};

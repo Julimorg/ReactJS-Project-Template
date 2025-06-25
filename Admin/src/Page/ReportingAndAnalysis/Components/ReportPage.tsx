@@ -11,7 +11,7 @@ const ReportPage: React.FC = () => {
   const [endDate, setEndDate] = useState<string>('');
   const [fetchData, setFetchData] = useState<boolean>(false);
 
-  const { data, isLoading, error } = useGetStatisticOption(startDate, endDate, {
+  const { data, isLoading, error, refetch } = useGetStatisticOption(startDate, endDate, {
     enabled: fetchData && !!startDate && !!endDate,
   });
 
@@ -25,8 +25,8 @@ const ReportPage: React.FC = () => {
       return;
     }
     setFetchData(true);
-    console.log(data);
-    // refetch();
+    // console.log(data);
+    refetch();
   };
 
   return (

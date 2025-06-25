@@ -1,47 +1,70 @@
-import React, { useState } from 'react';
-import { Radio, Checkbox, Spin, message } from 'antd';
+import React, { useState, useMemo } from 'react';
+import { Radio, Checkbox } from 'antd';
 import { useAuthStore } from '@/Store/auth';
 import { useService } from '../hook/usegetService';
 import ServiceTable from '@/Components/Table/Servicetable';
 import type { TServiceItem } from '@/Interface/TServiceItems';
 import { useNavigate } from 'react-router-dom';
 import DeleteServiceModal from './DeletaServiceModal';
+import Loading from '@/Components/Loading';
+import { useDeleteService } from '../hook/usedeleteService';
+import { toast } from 'react-toastify';
 
 const ServiceManager: React.FC = () => {
   const navigate = useNavigate();
   const languageId = useAuthStore((state) => state.id);
+
   const [typeOfCustomer, setTypeOfCustomer] = useState<'ADULT' | 'CHILDREN'>('ADULT');
   const [isAvailable, setIsAvailable] = useState(true);
+
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
 
   const { data, isLoading, refetch } = useService(
     languageId ?? '',
     typeOfCustomer,
-    isAvailable ? 'true' : 'false'
+    isAvailable ? 'true' : 'false',
+    page.toString(),
+    limit.toString()
   );
 
-  const services: TServiceItem[] = Array.isArray(data) ? data : [];
+  const services: TServiceItem[] = data?.data ?? [];
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<TServiceItem | null>(null);
+
+  const availabilityMap = useMemo(() => {
+    const map: Record<string, boolean> = {};
+    services.forEach((s) => {
+      if (s.service_id) {
+        map[s.service_id] = isAvailable;
+      }
+    });
+    return map;
+  }, [services, isAvailable]);
+
+  const { mutate: deleteService, isPending } = useDeleteService({
+    onSuccess: () => {
+      const serviceName = selectedService?.service_name;
+      const status = availabilityMap[selectedService?.service_id || ''];
+      toast.success(`${status ? 'Đã khóa' : 'Đã mở khóa'} dịch vụ ${serviceName}`);
+      setIsModalOpen(false);
+      setSelectedService(null);
+      refetch?.();
+    },
+    onError: () => {
+      toast.error(`Lỗi khi cập nhật trạng thái dịch vụ ${selectedService?.service_name}`);
+    },
+  });
 
   const handleDelete = (service: TServiceItem) => {
     setSelectedService(service);
     setIsModalOpen(true);
   };
 
-  const confirmDelete = async () => {
-    if (!selectedService) return;
-
-    try {
-      // 🔧 TODO: Gọi API xóa tại đây
-      // await deleteServiceAPI(selectedService.id);
-
-      message.success(`Đã xóa dịch vụ "${selectedService.name}"`);
-      setIsModalOpen(false);
-      setSelectedService(null);
-      refetch?.();
-    } catch (error) {
-      message.error('Xóa thất bại');
+  const confirmDelete = () => {
+    if (selectedService) {
+      deleteService(selectedService.service_id!);
     }
   };
 
@@ -59,15 +82,27 @@ const ServiceManager: React.FC = () => {
       </div>
 
       {isLoading ? (
-        <Spin tip="Đang tải dữ liệu..." />
+        <Loading />
       ) : (
         <ServiceTable
           data={services}
-          showAddButton
+          showAddButton={true}
+          onAdd={() => navigate('/create-ticket')}
           onEdit={(id) => navigate(`/edit-ticket/${id}`)}
           onDelete={(id) => {
             const found = services.find((s) => s.service_id === id);
             if (found) handleDelete(found);
+          }}
+          availabilityMap={availabilityMap}
+          pagination={{
+            current: page,
+            pageSize: limit,
+            total: data?.totalRecords ?? 0,
+            showSizeChanger: true,
+            onChange: (newPage, newLimit) => {
+              setPage(newPage);
+              setLimit(newLimit);
+            },
           }}
         />
       )}
@@ -80,6 +115,7 @@ const ServiceManager: React.FC = () => {
         }}
         onConfirm={confirmDelete}
         serviceName={selectedService?.service_name}
+        confirmLoading={isPending}
       />
     </div>
   );
