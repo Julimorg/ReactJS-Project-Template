@@ -5,32 +5,18 @@ import { FaDownload } from 'react-icons/fa';
 import TopCards from './TopCards';
 import { useGetStatisticOption } from '../Hooks/useGetStatisticRevenue';
 import { toast } from 'react-toastify';
-import { Bar } from 'react-chartjs-2';
+import StatisticChartData from './StatisticChartData';
 import * as XLSX from 'xlsx';
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-} from 'chart.js';
 import StatisticTableData from './StasticticTableData';
 
-// Register Chart.js components
-ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
-// Định nghĩa interface cho dữ liệu
-interface ServiceData {
+interface ProcessedData {
+  service_name: string;
   quantity: number;
   price: number;
   momo: number;
   cash: number;
-}
-
-interface ApiResponse {
-  [service_name: string]: ServiceData;
+  revenue: number;
 }
 
 const ReportPage: React.FC = () => {
@@ -54,16 +40,19 @@ const ReportPage: React.FC = () => {
     }
     setFetchData(true);
     refetch().then(() => {
-      console.log('API Data:', data); // Kiểm tra dữ liệu
+      console.log('API Data:', data);
     });
   };
 
-  // Chuyển object thành mảng để sử dụng trong bảng và biểu đồ
-  const processedData = data
-    ? Object.entries(data as ApiResponse).map(([service_name, details]) => ({
+  // Convert Object --> Array
+  const processedData: ProcessedData[] = data
+    ? Object.entries(data).map(([service_name, details]) => ({
         service_name,
-        ...details,
-        revenue: details.quantity * details.price, // Tính doanh thu
+        quantity: details.quantity,
+        price: details.price,
+        momo: details.momo,
+        cash: details.cash,
+        revenue: details.quantity * details.price,
       }))
     : [];
 
@@ -86,48 +75,6 @@ const ReportPage: React.FC = () => {
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
     XLSX.writeFile(workbook, `Report_${startDate}_to_${endDate}.xlsx`);
-  };
-
-  // Chuẩn bị dữ liệu cho biểu đồ
-  const chartData = {
-    labels: processedData.map((item) => item.service_name),
-    datasets: [
-      {
-        label: 'Doanh thu',
-        data: processedData.map((item) => item.revenue),
-        backgroundColor: 'rgba(54, 162, 235, 0.6)',
-        borderColor: 'rgba(54, 162, 235, 1)',
-        borderWidth: 1,
-      },
-    ],
-  };
-
-  const chartOptions = {
-    responsive: true,
-    plugins: {
-      legend: {
-        position: 'top' as const,
-      },
-      title: {
-        display: true,
-        text: 'Biểu đồ Doanh thu theo Dịch vụ',
-      },
-    },
-    scales: {
-      y: {
-        beginAtZero: true,
-        title: {
-          display: true,
-          text: 'Doanh thu (VND)',
-        },
-      },
-      x: {
-        title: {
-          display: true,
-          text: 'Dịch vụ',
-        },
-      },
-    },
   };
 
   return (
@@ -194,11 +141,11 @@ const ReportPage: React.FC = () => {
         </div>
         {error && <p className="text-red-500">Lỗi: {error.message}</p>}
         {viewMode === 'table' ? (
-          <StatisticTableData dataSource={processedData} isLoading={isLoading} />
+          <StatisticTableData dataSource={data} isLoading={isLoading} />
         ) : (
           <div className="max-w-4xl mx-auto">
-            {processedData.length > 0 ? (
-              <Bar data={chartData} options={chartOptions} />
+            {data && Object.keys(data).length > 0 ? (
+              <StatisticChartData dataSource={data} isLoading={isLoading} />
             ) : (
               <p className="text-gray-500">Không có dữ liệu để hiển thị biểu đồ</p>
             )}
