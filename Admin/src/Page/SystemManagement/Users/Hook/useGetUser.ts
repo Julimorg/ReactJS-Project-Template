@@ -9,6 +9,7 @@ type UseGetUserOption = Omit<
   "queryKey" | "queryFn"
 >;
 
+
 export const useGetUser = (options?: UseGetUserOption) => {
   return useQuery<GetUserResponse, AxiosError<{ message?: string }>, GetUserResponse>({
     queryKey: [QueryKeys.USER],
