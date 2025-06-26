@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Table, Button, Input, Tag, Space, Typography } from 'antd';
-import { EditFilled, KeyOutlined } from '@ant-design/icons';
+import { EditFilled } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
 
 import { useGetUser } from '../Hook/useGetUser';
@@ -103,13 +103,13 @@ const UserTable = () => {
             {role !== 'Receptionist' && (
               <Button
                 type="link"
-                icon={<KeyOutlined />}
-                title="Reset mật khẩu"
                 disabled={role === 'ADMIN'}
                 onClick={() =>
                   setResetModal({ visible: true, userId: record.id || '', confirm: false })
                 }
-              />
+              >
+                Reset mật khẩu
+              </Button>
             )}
           </Space>
         );

@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { docApi } from '@/Api/docApi';
+import { toast } from 'react-toastify';
+import type { AxiosError } from 'axios';
 
 const EditUsers = () => {
   const location = useLocation();
   const navigate = useNavigate();
-
   const userId = location.state?.userId;
 
   const [isActive, setIsActive] = useState(true);
@@ -13,7 +14,7 @@ const EditUsers = () => {
 
   useEffect(() => {
     if (!userId) {
-      alert('Không tìm thấy ID người dùng!');
+      toast.error('Không tìm thấy ID người dùng!');
       navigate('/users');
       return;
     }
@@ -25,7 +26,7 @@ const EditUsers = () => {
         setIsActive(data.is_Active ?? true);
       } catch (error) {
         console.error('Lỗi khi lấy user theo id:', error);
-        alert('Không tải được dữ liệu người dùng');
+        // toast.error('Không tải được dữ liệu người dùng!');
       } finally {
         setLoading(false);
       }
@@ -38,12 +39,14 @@ const EditUsers = () => {
     e.preventDefault();
     try {
       setLoading(true);
-      await docApi.UpdateUser(userId, { is_Active: isActive });
-      alert('Cập nhật trạng thái người dùng thành công!');
+      await docApi.ChangeUserStatus(userId, isActive);
+      toast.success('Cập nhật trạng thái người dùng thành công!');
       navigate('/users');
     } catch (error) {
+      const err = error as AxiosError<{ message?: string }>;
+      const errorMessage = err.response?.data?.message || 'Cập nhật thất bại, vui lòng thử lại.';
+      toast.error(errorMessage);
       console.error('Lỗi cập nhật trạng thái:', error);
-      alert('Cập nhật thất bại, vui lòng thử lại.');
     } finally {
       setLoading(false);
     }
