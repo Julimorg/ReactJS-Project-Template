@@ -9,6 +9,9 @@ RUN apk add --no-cache git
 WORKDIR /app
 
 COPY package*.json ./
+
+RUN yarn config set network-timeout 600000
+
 RUN yarn
 
 COPY . .
