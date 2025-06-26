@@ -24,7 +24,7 @@ const DetailTicketPage: React.FC = () => {
   const userName = useAuthStore((state) => state.userName);
 
   const ticket = Array.isArray(data) ? data[0] : data;
-
+  console.log(ticket);
   if (!contractID || contractID.trim() === '') {
     return (
       <div className="flex justify-center items-center h-screen bg-gray-50">
