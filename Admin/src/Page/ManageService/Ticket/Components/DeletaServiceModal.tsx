@@ -18,7 +18,7 @@ const DeleteServiceModal: React.FC<DeleteServiceModalProps> = ({
 }) => {
   return (
     <Modal
-      title="Xác nhận xóa"
+      title="Xác nhận khóa"
       open={visible}
       onOk={onConfirm}
       onCancel={onCancel}

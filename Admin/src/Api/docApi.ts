@@ -10,12 +10,13 @@ import type {
   TServiceListResponse,
 } from '@/Interface/TServiceItems';
 import type { LanguageResponse } from '@/Interface/TLanguage';
-import type { DiscountService, DiscountServiceRs } from '@/Interface/TDiscountService';
+import type { EditDiscountService, DiscountServiceRs,CreateDiscountService, GetDiscountServiceResponse } from '@/Interface/TDiscountService';
 import type { ChangePasswordPayload } from '@/Interface/ChangePassword';
 import type { EditUserRequest } from '@/Interface/TEditUser';
 import type { StatisticResponse } from '@/Interface/TRevenue';
 import type { SearchResponse } from '@/Interface/TSearchTicket';
 import type { TransactionDetailResponse } from '@/Interface/TTransactionDetail';
+import type { CodeRemoveRs, DiscountCodeRs, DiscountCodeUpdate } from '@/Interface/TDiscountCode';
 
 export const docApi = {
   Login: async (body: Login): Promise<LoginResponseTokenData> => {
@@ -78,7 +79,7 @@ export const docApi = {
     const res = await axiosClient.patch(url);
     return res.data;
   },
-  /*--------------------------------------Delete Service --------------------------------------------------------------- */
+  /*--------------------------------------update Service --------------------------------------------------------------- */
   updateService: async (service_id: string, data: FormData): Promise<DeleteserviceRs> => {
     const url = `service/update-service/${service_id}`;
     const res = await axiosClient.patch(url, data, {
@@ -95,16 +96,31 @@ export const docApi = {
     });
     return res.data;
   },
+   /*--------------------------------------createServiceDiscount --------------------------------------------------------------- */
+createServiceDiscount:async(body:CreateDiscountService):Promise<DiscountServiceRs>=>{
+ const url =`price/create-discount`
+ const res = await axiosClient.post(url,body)
+ return res.data
+},
 
-  /*--------------------------------------CreateService --------------------------------------------------------------- */
+
+  /*--------------------------------------editServiceDiscount --------------------------------------------------------------- */
   editServiceDiscount: async (
-    service_id: string,
-    body: DiscountService
+    id: string,
+    body: EditDiscountService
   ): Promise<DiscountServiceRs> => {
-    const url = `price/edit/${service_id}`;
+    const url = `price/edit/${id}`;
     const res = await axiosClient.post(url, body);
     return res.data;
   },
+ /*--------------------------------------getalldiscount service --------------------------------------------------------------- */
+ getdiscountservice:async():Promise<GetDiscountServiceResponse>=>{
+  const url =`price`
+  const res= await axiosClient.get(url)
+  return res.data
+
+ },
+
 
   /*--------------------------------------Get User By ID--------------------------------------------------------------- */
   GetUserById: async (id: string) => {
@@ -162,4 +178,30 @@ export const docApi = {
     const res = await axiosClient.patch(`/user/change-status/${id}`, { isActive });
     return res.data;
   },
+/*--------------------------------------Get Discount Code--------------------------------------------------------------- */
+getDiscountCode: async (params: { page: number; limit: number }): Promise<DiscountCodeRs> => {
+  const { page, limit } = params;
+  const url = `discountcode?page=${page}&limit=${limit}`;
+  const res = await axiosClient.get(url);
+  return res.data;
+},
+/*--------------------------------------Remove Discount Code--------------------------------------------------------------- */
+
+removeDiscountCode : async(id:string):Promise<CodeRemoveRs>=>{
+  const url =`discountcode/change/${id}`
+  const res =await axiosClient.patch(url,id)
+  return res.data
+},
+/*--------------------------------------Update Discount Code--------------------------------------------------------------- */
+updateDiscountCode : async(id:string,body:DiscountCodeUpdate):Promise<CodeRemoveRs>=>{
+  const url =`discountcode/${id}`
+  const res = await axiosClient.patch(url,body)
+  return res.data
+},
+createDiscountCode: async(body:DiscountCodeUpdate):Promise<CodeRemoveRs>=>{
+  const url =`discountcode`
+  const res =await axiosClient.post(url,body)
+  return res.data
+},
+
 };

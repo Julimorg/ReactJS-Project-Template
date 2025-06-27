@@ -6,7 +6,7 @@ const Ticket = () => {
     <div className="p-6">
       <Header />
       <div className="flex items-center justify-center w-full h-16">
-        <h1 className="text-2xl font-bold text-center text-gray-800">Loại vé và dịch vụ</h1>
+        <h1 className="text-2xl font-bold text-center text-gray-800">Dịch vụ</h1>
       </div>
       <ServiceManager />
     </div>

@@ -3,19 +3,24 @@ import { Radio, Checkbox } from 'antd';
 import { useAuthStore } from '@/Store/auth';
 import ServiceTable from '@/Components/Table/Servicetable';
 import type { TServiceItem } from '@/Interface/TServiceItems';
-import { useNavigate } from 'react-router-dom';
 import Loading from '@/Components/Loading';
 import { useService } from '../../Ticket/hook/usegetService';
 
-const ServiceManager: React.FC = () => {
-  const navigate = useNavigate();
+import dayjs from 'dayjs';
+import { useCreateServiceDiscount } from '../hook/usecreateServiceDiscount';
+import type { CreateDiscountService } from '@/Interface/TDiscountService';
+import { toast } from 'react-toastify';
+import CreateDiscountServiceModal from './CreateDiscountServiceModal';
+
+const DiscountServiceManager: React.FC = () => {
   const languageId = useAuthStore((state) => state.id);
 
   const [typeOfCustomer, setTypeOfCustomer] = useState<'ADULT' | 'CHILDREN'>('ADULT');
   const [isAvailable, setIsAvailable] = useState(true);
-
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [selectedServiceId, setSelectedServiceId] = useState<string | undefined>(undefined);
 
   const { data, isLoading } = useService(
     languageId ?? '',
@@ -24,6 +29,15 @@ const ServiceManager: React.FC = () => {
     page.toString(),
     limit.toString()
   );
+
+  const { mutate: createDiscount, isPending } = useCreateServiceDiscount({
+    onSuccess: () => {
+      toast.success('Tạo giảm giá thành công');
+    },
+    onError: () => {
+      toast.error('Tạo giảm giá thất bại');
+    },
+  });
 
   const services: TServiceItem[] = data?.data ?? [];
 
@@ -37,6 +51,37 @@ const ServiceManager: React.FC = () => {
     return map;
   }, [services, isAvailable]);
 
+  const handleOpenModal = (id: string) => {
+    setSelectedServiceId(id);
+    setIsModalVisible(true);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedServiceId(undefined);
+    setIsModalVisible(false);
+  };
+
+  const handleSubmitDiscount = (
+    values: { dateRange: [dayjs.Dayjs, dayjs.Dayjs]; discount_value_vnd: number },
+    serviceId?: string
+  ) => {
+    if (!serviceId) return;
+
+    const [startDate, endDate] = values.dateRange;
+
+    const payload: CreateDiscountService = {
+      service_id: serviceId,
+      start_date: startDate.format('YYYY-MM-DD'),
+      end_date: endDate.format('YYYY-MM-DD'),
+      discount_type: 'PERCENTAGE',
+      apply_for_target: typeOfCustomer,
+      discount_value_vnd: values.discount_value_vnd,
+    };
+
+    createDiscount(payload);
+    handleCloseModal();
+  };
+
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16 }}>
@@ -46,7 +91,7 @@ const ServiceManager: React.FC = () => {
         </Radio.Group>
 
         <Checkbox checked={isAvailable} onChange={(e) => setIsAvailable(e.target.checked)}>
-          Is Available
+          Vé Đang Hoạt Động
         </Checkbox>
       </div>
 
@@ -54,9 +99,9 @@ const ServiceManager: React.FC = () => {
         <Loading />
       ) : (
         <ServiceTable
-          data={services}
           showAddButton={true}
-          onEdit={(id) => navigate(`/edit-discount/${id}`)}
+          onAddicon={handleOpenModal}
+          actionsColumnTitle="Thêm Giảm Giá"
           availabilityMap={availabilityMap}
           pagination={{
             current: page,
@@ -68,10 +113,19 @@ const ServiceManager: React.FC = () => {
               setLimit(newLimit);
             },
           }}
+          data={services}
         />
       )}
+
+      <CreateDiscountServiceModal
+        visible={isModalVisible}
+        serviceId={selectedServiceId}
+        onClose={handleCloseModal}
+        onSubmit={handleSubmitDiscount}
+        confirmLoading={isPending}
+      />
     </div>
   );
 };
 
-export default ServiceManager;
+export default DiscountServiceManager;

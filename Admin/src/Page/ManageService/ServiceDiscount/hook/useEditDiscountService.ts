@@ -1,12 +1,12 @@
 import { docApi } from "@/Api/docApi";
 import { QueryKeys } from "@/Constant/query-key";
-import type { DiscountService, DiscountServiceRs } from "@/Interface/TDiscountService";
+import type { EditDiscountService, DiscountServiceRs } from "@/Interface/TDiscountService";
 import { useMutation, type UseMutationOptions } from "@tanstack/react-query";
 
 
 type EditServiceDiscountVariables = {
-  service_id: string;
-  body: DiscountService;
+  id: string;
+  body: EditDiscountService;
 };
 
 type UseEditServiceDiscountOptions = UseMutationOptions<
@@ -18,8 +18,8 @@ type UseEditServiceDiscountOptions = UseMutationOptions<
 export const useEditServiceDiscount = (options?: UseEditServiceDiscountOptions) => {
   return useMutation({
     mutationKey: [QueryKeys.EDITDISCOUNTSERVICE],
-    mutationFn: ({ service_id, body }: EditServiceDiscountVariables) =>
-      docApi.editServiceDiscount(service_id, body),
+    mutationFn: ({ id, body }: EditServiceDiscountVariables) =>
+      docApi.editServiceDiscount(id, body),
     ...options,
   });
 };
