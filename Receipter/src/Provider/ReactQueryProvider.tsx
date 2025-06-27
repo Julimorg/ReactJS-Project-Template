@@ -1,4 +1,3 @@
-import { showToastErrors } from '@/Utils/toast_errors';
 import {
   MutationCache,
   QueryCache,
@@ -22,15 +21,15 @@ function ReactQueryProvider({ children }: Props) {
       },
     },
     queryCache: new QueryCache({
-      onError: (err) => {
+      onError: () => {
         // console.log('QueryCache', err);
-        showToastErrors(err);
+        // showToastErrors(err);
       },
     }),
     mutationCache: new MutationCache({
-      onError: (err) => {
+      onError: () => {
         // console.log('mutationCache', err);
-        showToastErrors(err);
+        // showToastErrors(err);
       },
     }),
   });

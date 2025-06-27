@@ -1,5 +1,5 @@
 import Header from '@/Components/Header/Header';
-import ServiceManager from './Components/TableServiceManager';
+import TicketServiceManager from './Components/TableServiceManager';
 
 const Ticket = () => {
   return (
@@ -8,7 +8,7 @@ const Ticket = () => {
       <div className="flex items-center justify-center w-full h-16">
         <h1 className="text-2xl font-bold text-center text-gray-800">Dịch vụ</h1>
       </div>
-      <ServiceManager />
+      <TicketServiceManager />
     </div>
   );
 };

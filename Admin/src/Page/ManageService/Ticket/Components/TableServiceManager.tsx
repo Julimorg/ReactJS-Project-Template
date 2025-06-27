@@ -10,7 +10,7 @@ import Loading from '@/Components/Loading';
 import { useDeleteService } from '../hook/usedeleteService';
 import { toast } from 'react-toastify';
 
-const ServiceManager: React.FC = () => {
+const TicketServiceManager: React.FC = () => {
   const navigate = useNavigate();
   const languageId = useAuthStore((state) => state.id);
 
@@ -32,6 +32,7 @@ const ServiceManager: React.FC = () => {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<TServiceItem | null>(null);
+  const [isUnlocking, setIsUnlocking] = useState(false);
 
   const availabilityMap = useMemo(() => {
     const map: Record<string, boolean> = {};
@@ -59,6 +60,7 @@ const ServiceManager: React.FC = () => {
 
   const handleDelete = (service: TServiceItem) => {
     setSelectedService(service);
+    setIsUnlocking(!availabilityMap[service.service_id || '']);
     setIsModalOpen(true);
   };
 
@@ -116,9 +118,10 @@ const ServiceManager: React.FC = () => {
         onConfirm={confirmDelete}
         serviceName={selectedService?.service_name}
         confirmLoading={isPending}
+        isUnlocking={isUnlocking}
       />
     </div>
   );
 };
 
-export default ServiceManager;
+export default TicketServiceManager;

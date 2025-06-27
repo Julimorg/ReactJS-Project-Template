@@ -2,7 +2,7 @@
 import React, { useState, useMemo } from 'react';
 import { Table, Tag, Input, Button, Spin, Alert } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
-import { DeleteOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons';
+import { EditOutlined, LockOutlined, PlusOutlined, UnlockOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 
 import type { DiscountCodeItem, DiscountCodeUpdate } from '@/Interface/TDiscountCode';
@@ -23,6 +23,7 @@ const DiscountCodeTable: React.FC = () => {
   // Delete modal state
   const [deleteModalVisible, setDeleteModalVisible] = useState(false);
   const [selectedDeleteId, setSelectedDeleteId] = useState<string | null>(null);
+  const [selectedToggleStatus, setSelectedToggleStatus] = useState<boolean | null>(null);
 
   // Edit modal state
   const [editModalVisible, setEditModalVisible] = useState(false);
@@ -35,9 +36,13 @@ const DiscountCodeTable: React.FC = () => {
     selectedDeleteId || '',
     {
       onSuccess: () => {
+        toast.success('Cập nhật thành công');
         setDeleteModalVisible(false);
         setSelectedDeleteId(null);
         refetch();
+      },
+      onError: () => {
+        toast.error('Cập nhật thất bại');
       },
     }
   );
@@ -170,10 +175,16 @@ const DiscountCodeTable: React.FC = () => {
           />
 
           <Button
-            danger
-            icon={<DeleteOutlined />}
+            icon={
+              record.is_Available ? (
+                <LockOutlined style={{ color: 'red' }} />
+              ) : (
+                <UnlockOutlined style={{ color: 'green' }} />
+              )
+            }
             onClick={() => {
               setSelectedDeleteId(record.id);
+              setSelectedToggleStatus(record.is_Available);
               setDeleteModalVisible(true);
             }}
           />
@@ -237,8 +248,15 @@ const DiscountCodeTable: React.FC = () => {
         onCancel={() => {
           setDeleteModalVisible(false);
           setSelectedDeleteId(null);
+          setSelectedToggleStatus(null);
         }}
-        description="Bạn có chắc chắn muốn xoá mã giảm giá này không?"
+        title={selectedToggleStatus ? 'Xác nhận khoá' : 'Xác nhận mở khoá'}
+        description={
+          selectedToggleStatus
+            ? 'Bạn có chắc chắn muốn khoá mục này không?'
+            : 'Bạn có chắc chắn muốn mở khoá mục này không?'
+        }
+        okText={selectedToggleStatus ? 'Khoá' : 'Mở khoá'}
       />
 
       {editInitialValues && (
