@@ -60,11 +60,17 @@ const Sidebar = () => {
               <TagOutlined />
               Dịch vụ
             </NavLink>
-            <NavLink to="/servicediscount" className={menuItemClass}>
+
+            <NavLink to="/createservicediscount" className={menuItemClass}>
               <TagOutlined />
-              Dịch vụ giảm giá
+              Tạo giảm giá dịch vụ
             </NavLink>
-            <NavLink to="/edit-discountservice" className={menuItemClass}>
+            <NavLink to="/allservicediscount" className={menuItemClass}>
+              <TagOutlined />
+              Dịch vụ đang giảm giá
+            </NavLink>
+
+            <NavLink to="/discountcode" className={menuItemClass}>
               <TagOutlined />
               Mã giảm giá
             </NavLink>
