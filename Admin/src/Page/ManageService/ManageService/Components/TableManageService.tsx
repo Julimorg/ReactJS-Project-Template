@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Radio, Checkbox, Spin } from 'antd';
 import { useAuthStore } from '@/Store/auth';
 import ServiceTable from '@/Components/Table/Servicetable';
@@ -7,20 +7,25 @@ import { useService } from '../../Ticket/hook/usegetService';
 
 const ServiceManager: React.FC = () => {
   const languageId = useAuthStore((state) => state.id);
+
   const [typeOfCustomer, setTypeOfCustomer] = useState<'ADULT' | 'CHILDREN'>('ADULT');
   const [isAvailable, setIsAvailable] = useState(true);
-  const [page, setPage] = useState('1');
-  const [limit] = useState('10');
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+
+  useEffect(() => {
+    setPage(1);
+  }, [typeOfCustomer, isAvailable]);
 
   const { data, isLoading } = useService(
     languageId ?? '',
     typeOfCustomer,
     isAvailable ? 'true' : 'false',
-    page,
-    limit
+    page.toString(),
+    limit.toString()
   );
 
-  const services: TServiceItem[] = Array.isArray(data) ? data : [];
+  const services: TServiceItem[] = data?.data ?? [];
 
   const customColumns = useMemo(
     () => [
@@ -74,7 +79,7 @@ const ServiceManager: React.FC = () => {
         key: 'discount',
         render: (_: any, record: TServiceItem) =>
           record.discount_type === 'PERCENTAGE' ? (
-            <span style={{ color: 'orange' }}>{record.discount_value_another}%</span>
+            <span style={{ color: 'orange' }}>{record.discount_value_vnd}%</span>
           ) : (
             <span style={{ color: 'gray' }}>Không</span>
           ),
@@ -114,9 +119,14 @@ const ServiceManager: React.FC = () => {
           customColumns={customColumns}
           showAddButton={false}
           pagination={{
-            current: Number(page),
-            pageSize: Number(limit),
-            onChange: (newPage) => setPage(newPage.toString()),
+            current: page,
+            pageSize: limit,
+            total: data?.totalRecords ?? 0,
+            showSizeChanger: true,
+            onChange: (newPage, newLimit) => {
+              setPage(newPage);
+              setLimit(newLimit);
+            },
           }}
         />
       )}

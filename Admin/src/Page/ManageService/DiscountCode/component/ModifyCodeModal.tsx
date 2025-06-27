@@ -11,10 +11,12 @@ interface DeleteConfirmModalProps {
   onCancel: () => void;
   title?: string;
   description?: string;
+  okText?: string;
 }
 
 export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
   open,
+  okText,
   loading = false,
   onOk,
   onCancel,
@@ -28,7 +30,7 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
       onOk={onOk}
       confirmLoading={loading}
       onCancel={onCancel}
-      okText="Xoá"
+      okText={okText}
       cancelText="Huỷ"
       okButtonProps={{ danger: true }}
     >
