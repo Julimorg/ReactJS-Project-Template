@@ -30,6 +30,7 @@ import EditDisountService from '@/Page/ManageService/DiscountService/Components/
 import EditProfile from '@/Page/EditProfile/EditProfile';
 import Transaction from '@/Page/ManageService/Transaction/Transaction';
 import TransactionDetail from '@/Page/ManageService/Transaction/Components/TransactionDetail';
+import GateManagement from '@/Page/SystemManagement/Gate/GateManagement';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -71,6 +72,7 @@ const DefaultRouter = () => {
 
         <Route path="/edit-discountservice" element={<EditDisountService />} />
         <Route path="/transaction-detail/:cart_id" element={<TransactionDetail />} />
+        <Route path="/manage-gate" element={<GateManagement />} />
 
         <Route path="/settings-pos" element={<SettingsPos />} />
         <Route path="/settings-kiosk" element={<SettingsKiosk />} />
