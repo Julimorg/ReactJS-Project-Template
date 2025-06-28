@@ -31,7 +31,7 @@ const CreateService: React.FC = () => {
     description: '',
   });
 
-  const [errors, setErrors] = useState<{ vi?: string; en?: string }>({});
+  const [errors, setErrors] = useState<{ vi?: string; en?: string; language?: string }>({});
 
   const handleChangeVi = (e: React.ChangeEvent<any>) => {
     const { name, type, value, checked } = e.target;
@@ -66,7 +66,7 @@ const CreateService: React.FC = () => {
       newErrors.en = 'Vui lòng nhập đầy đủ thông tin tiếng Anh';
     }
     if (!selectedLangId) {
-      newErrors.vi = (newErrors.vi || '') + '\nVui lòng chọn ngôn ngữ';
+      newErrors.language = 'Vui lòng chọn ngôn ngữ';
     }
 
     setErrors(newErrors);
@@ -122,6 +122,7 @@ const CreateService: React.FC = () => {
             </option>
           ))}
         </select>
+        {errors.language && <p className="mt-1 text-sm text-red-600">{errors.language}</p>}
       </div>
 
       {/* Chọn customer_type */}

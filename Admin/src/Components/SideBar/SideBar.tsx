@@ -2,8 +2,6 @@ import {
   TagOutlined,
   SettingOutlined,
   UserOutlined,
-  ShopOutlined,
-  CalendarOutlined,
   BarChartOutlined,
   DesktopOutlined,
   ScanOutlined,
@@ -125,14 +123,6 @@ const Sidebar = () => {
             <NavLink to="/users" className={menuItemClass}>
               <UserOutlined />
               Quản lý người dùng
-            </NavLink>
-            <NavLink to="/channels" className={menuItemClass}>
-              <ShopOutlined />
-              Quản lý kênh bán
-            </NavLink>
-            <NavLink to="/shifts" className={menuItemClass}>
-              <CalendarOutlined />
-              Quản lý ca làm việc
             </NavLink>
           </div>
         )}
