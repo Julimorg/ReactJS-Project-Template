@@ -1,67 +1,58 @@
-import {
-  Button,
-  Card,
-  Descriptions,
-  Modal,
-  Spin,
-  Table,
-  Tag,
-  message,
-} from "antd";
-import { FC, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { useConfigGateById } from "@/hooks/useQueryGate";
-import { useMQTT } from "../../../context";
+import { Button, Card, Descriptions, Spin, Table, Tag, message } from 'antd';
+import { useState, type FC } from 'react';
+import { useParams } from 'react-router-dom';
 
-import { GateCommand } from "@/Constant";
-import GateConfigModal from "./GateConfigModal";
-import { CheckCircleOutlined, CloseCircleOutlined } from "@ant-design/icons";
+import GateConfigModal from './GateConfigModal';
+import { CheckCircleOutlined, CloseCircleOutlined } from '@ant-design/icons';
+import { useMQTT } from '@/Context';
+import { useConfigGateById } from '../Hooks/useQueryGate';
+import { GateCommand } from '@/Constant/Status';
 
 const GateDetail: FC = () => {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const { publish } = useMQTT();
   const [isConfigModalOpen, setIsConfigModalOpen] = useState(false);
-  const { getGateById } = useConfigGateById(id || "");
+  const { getGateById } = useConfigGateById(id || '');
 
   const handleApplyConfig = () => {
     try {
       if (!getGateById.data?.data) return;
 
       publish(
-        "command",
+        'command',
         JSON.stringify({
           cmd: GateCommand.SYNC_CONFIG,
           client_id: getGateById.data.data.serialNo,
         })
       );
-      message.success("Đã gửi lệnh áp dụng cấu hình");
+      message.success('Đã gửi lệnh áp dụng cấu hình');
     } catch (error) {
-      message.error("Không thể gửi lệnh áp dụng cấu hình. Vui lòng thử lại.");
+      message.error('Không thể gửi lệnh áp dụng cấu hình. Vui lòng thử lại.');
     }
   };
 
   const columns = [
     {
-      title: "Key Config",
-      dataIndex: "key",
-      key: "key",
+      title: 'Key Config',
+      dataIndex: 'key',
+      key: 'key',
     },
     {
-      title: "Giá trị",
-      dataIndex: "value",
-      key: "value",
+      title: 'Giá trị',
+      dataIndex: 'value',
+      key: 'value',
     },
     {
-      title: "Giá trị mặc định",
-      dataIndex: "defaultValue",
-      key: "defaultValue",
+      title: 'Giá trị mặc định',
+      dataIndex: 'defaultValue',
+      key: 'defaultValue',
     },
   ];
 
   if (getGateById.isLoading) {
     return (
-      <div className="flex justify-center items-center h-screen">
+      <div className="flex items-center justify-center h-screen">
         <Spin size="large" />
       </div>
     );
@@ -69,7 +60,7 @@ const GateDetail: FC = () => {
 
   if (!getGateById.data?.data) {
     return (
-      <div className="flex justify-center items-center h-screen">
+      <div className="flex items-center justify-center h-screen">
         <p>Không tìm thấy thông tin cổng</p>
       </div>
     );
@@ -89,12 +80,10 @@ const GateDetail: FC = () => {
           </Descriptions.Item>
           <Descriptions.Item label="Trạng thái" span={3}>
             <Tag
-              color={gate.state ? "success" : "error"}
-              icon={
-                gate.state ? <CheckCircleOutlined /> : <CloseCircleOutlined />
-              }
+              color={gate.state ? 'success' : 'error'}
+              icon={gate.state ? <CheckCircleOutlined /> : <CloseCircleOutlined />}
             >
-              {gate.state ? "Đã kết nối" : "Mất kết nối"}
+              {gate.state ? 'Đã kết nối' : 'Mất kết nối'}
             </Tag>
           </Descriptions.Item>
 
@@ -112,23 +101,13 @@ const GateDetail: FC = () => {
               Chỉnh sửa cấu hình
             </Button>
             {/* <Button onClick={handleApplyConfig}>Áp dụng cấu hình</Button> */}
-            <Button
-              variant="solid"
-              color="gold"
-              onClick={handleApplyConfig}
-              className=" flex-1"
-            >
+            <Button variant="solid" color="gold" onClick={handleApplyConfig} className="flex-1 ">
               Áp dụng cấu hình
             </Button>
           </div>
         }
       >
-        <Table
-          columns={columns}
-          dataSource={gate.configs}
-          rowKey="key"
-          pagination={false}
-        />
+        <Table columns={columns} dataSource={gate.configs} rowKey="key" pagination={false} />
       </Card>
 
       <GateConfigModal
