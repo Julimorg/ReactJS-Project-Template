@@ -128,7 +128,7 @@ const Login: React.FC = () => {
             </Icons.Form.Item>
           </Icons.Form>
 
-          <p className="mt-4 text-sm text-center text-gray-500">{t('login.needHelp')}</p>
+          {/* <p className="mt-4 text-sm text-center text-gray-500">{t('login.needHelp')}</p> */}
 
           <Icons.Divider className="my-4 border-gray-200" />
 
