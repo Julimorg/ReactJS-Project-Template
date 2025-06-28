@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect,useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { docApi } from '@/Api/docApi';
 import { toast } from 'react-toastify';
@@ -26,7 +26,7 @@ const EditUsers = () => {
         setIsActive(data.is_Active ?? true);
       } catch (error) {
         console.error('Lỗi khi lấy user theo id:', error);
-        // toast.error('Không tải được dữ liệu người dùng!');
+        toast.error('Không tải được dữ liệu người dùng!');
       } finally {
         setLoading(false);
       }
@@ -34,6 +34,7 @@ const EditUsers = () => {
 
     fetchUser();
   }, [userId, navigate]);
+  
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
