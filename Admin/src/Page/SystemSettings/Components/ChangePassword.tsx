@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { docApi } from '@/Api/docApi';
+import { toast } from 'react-toastify';
 
 const ChangeInformation = () => {
   const [oldPassword, setOldPassword] = useState('');
@@ -15,17 +16,17 @@ const ChangeInformation = () => {
 
   const handleSave = async () => {
     if (newPassword.length < 6) {
-      alert('Mật khẩu mới phải có ít nhất 6 ký tự.');
+      toast.error('Mật khẩu mới phải có ít nhất 6 ký tự.');
       return;
     }
 
     if (!oldPassword || !newPassword || !confirmPassword) {
-      alert('Vui lòng điền đầy đủ thông tin.');
+      toast.error('Vui lòng điền đầy đủ thông tin.');
       return;
     }
 
     if (newPassword !== confirmPassword) {
-      alert('Mật khẩu xác nhận không trùng khớp.');
+      toast.error('Mật khẩu xác nhận không trùng khớp.');
       return;
     }
 
@@ -36,11 +37,11 @@ const ChangeInformation = () => {
         newPassword,
         confirmPassword,
       });
-      alert('Đổi mật khẩu thành công!');
+      toast.success('Đổi mật khẩu thành công!');
       handleCancel();
     } catch (err) {
       console.error('Lỗi đổi mật khẩu:', err);
-      alert('Đổi mật khẩu thất bại. Vui lòng thử lại.');
+      toast.error('Đổi mật khẩu thất bại. Vui lòng thử lại.');
     } finally {
       setLoading(false);
     }
