@@ -5,20 +5,13 @@ import TopCards from './TopCards';
 import { useGetStatisticOption } from '../Hooks/useGetStatisticRevenue';
 import { toast } from 'react-toastify';
 import StatisticChartData from './StatisticChartData';
-import * as XLSX from 'xlsx';
+
 import StatisticTableData from './StasticticTableData';
 import { useExportExcel } from '../Hooks/useExcelExporter';
 import type { StatisticResponse } from '@/Interface/TRevenue';
 import Loading from '@/Components/Loading';
 
-interface ProcessedData {
-  service_name: string;
-  quantity: number;
-  price: number;
-  momo: number;
-  cash: number;
-  revenue: number;
-}
+
 
 const ReportPage: React.FC = () => {
   const [startDate, setStartDate] = useState<string>('');
