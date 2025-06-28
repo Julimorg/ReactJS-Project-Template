@@ -16,6 +16,7 @@ interface ServiceTableProps {
   availabilityMap?: Record<string, boolean>;
   pagination?: TablePaginationConfig;
   actionsColumnTitle?: string;
+  isDiscounted?: (service: TServiceItem) => boolean;
 }
 
 const ServiceTable: React.FC<ServiceTableProps> = ({
@@ -30,6 +31,7 @@ const ServiceTable: React.FC<ServiceTableProps> = ({
   showAddButton,
   pagination,
   actionsColumnTitle,
+  isDiscounted,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -41,11 +43,6 @@ const ServiceTable: React.FC<ServiceTableProps> = ({
   }, [data, searchTerm]);
 
   const defaultColumns: ColumnsType<TServiceItem> = [
-    {
-      title: 'Mã dịch vụ',
-      dataIndex: 'service_id',
-      key: 'service_id',
-    },
     {
       title: 'Tên dịch vụ',
       dataIndex: 'service_name',
@@ -79,6 +76,12 @@ const ServiceTable: React.FC<ServiceTableProps> = ({
           },
         ]
       : []),
+
+    {
+      title: 'Cổng',
+      dataIndex: 'client_id',
+      key: 'client_id',
+    },
     {
       title: 'Combo',
       dataIndex: 'is_Combo',
@@ -136,11 +139,13 @@ const ServiceTable: React.FC<ServiceTableProps> = ({
                 onClick={() => onDelete(record.service_id!)}
               />
             )}
+
             {onAddicon && (
               <Button
                 type="primary"
                 icon={<PlusOutlined />}
                 onClick={() => onAddicon(record.service_id!)}
+                disabled={isDiscounted?.(record)}
               >
                 Thêm khuyến mãi
               </Button>

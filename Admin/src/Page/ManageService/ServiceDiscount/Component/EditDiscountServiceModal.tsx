@@ -67,7 +67,12 @@ const EditDiscountServiceModal: React.FC<EditDiscountServiceModalProps> = ({
           label="Khoảng thời gian"
           rules={[{ required: true, message: 'Chọn khoảng thời gian' }]}
         >
-          <RangePicker style={{ width: '100%' }} />
+          <RangePicker
+            style={{ width: '100%' }}
+            disabledDate={(current) => {
+              return current && current < dayjs().startOf('day');
+            }}
+          />
         </Form.Item>
 
         <Form.Item

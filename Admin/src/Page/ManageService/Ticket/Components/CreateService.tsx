@@ -43,12 +43,31 @@ const CreateService: React.FC = () => {
     const { name, value } = e.target;
     setFormEn((prev) => ({ ...prev, [name]: value }));
   };
+  const isValidImage = (file: File) => {
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
+    const allowedExts = ['jpg', 'jpeg', 'png', 'webp'];
+    const fileTypeValid = allowedTypes.includes(file.type);
+    const ext = file.name.split('.').pop()?.toLowerCase() || '';
+    const extValid = allowedExts.includes(ext);
+    return fileTypeValid && extValid;
+  };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setFormVi((prev) => ({ ...prev, image: file }));
+    if (!file) return;
+
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
+    const allowedExts = ['jpg', 'jpeg', 'png', 'webp'];
+    const fileTypeValid = allowedTypes.includes(file.type);
+    const ext = file.name.split('.').pop()?.toLowerCase() || '';
+    const extValid = allowedExts.includes(ext);
+
+    if (!fileTypeValid || !extValid) {
+      toast.error('File không hợp lệ. Chỉ chấp nhận ảnh JPG, PNG, WEBP.');
+      return;
     }
+
+    setFormVi((prev) => ({ ...prev, image: file }));
   };
 
   const handleLanguageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
