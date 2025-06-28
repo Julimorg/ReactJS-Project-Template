@@ -1,8 +1,4 @@
-import {
-  CheckCircleOutlined,
-  CloseCircleOutlined,
-  EyeOutlined,
-} from "@ant-design/icons";
+import { CheckCircleOutlined, CloseCircleOutlined, EyeOutlined } from '@ant-design/icons';
 import {
   Button,
   Form,
@@ -15,15 +11,14 @@ import {
   Table,
   Tag,
   Tooltip,
-} from "antd";
-import { Trash2,Pencil  } from "lucide-react";
+} from 'antd';
+import { Trash2, Pencil } from 'lucide-react';
 
-import { useQueryGate } from "./Hooks/useQueryGate";
-import { useState, type FC } from "react";
-import type { TGate, TUpdateGate } from "@/Interface/TGate";
-import { useNavigate } from "react-router-dom";
-import GateConfigModal from "./Components/GateConfigModal";
-
+import { useQueryGate } from './Hooks/useQueryGate';
+import { useState, type FC } from 'react';
+import type { TGate, TUpdateGate } from '@/Interface/TGate';
+import { useNavigate } from 'react-router-dom';
+import GateConfigModal from './Components/GateConfigModal';
 
 const GateManagement: FC = () => {
   const { getAllGate, updateGate, deleteGate } = useQueryGate();
@@ -31,7 +26,7 @@ const GateManagement: FC = () => {
   const [configModalVisible, setConfigModalVisible] = useState(false);
   const [selectedGate, setSelectedGate] = useState<TGate | null>(null);
 
-  console.log(getAllGate.data?.data)
+  console.log(getAllGate.data?.data);
 
   const [updateForm] = Form.useForm();
   const navigate = useNavigate();
@@ -47,10 +42,10 @@ const GateManagement: FC = () => {
     setSelectedGate(null);
   };
 
-  const handleOpenConfigModal = (gate: TGate) => {
-    setSelectedGate(gate);
-    setConfigModalVisible(true);
-  };
+  // const handleOpenConfigModal = (gate: TGate) => {
+  //   setSelectedGate(gate);
+  //   setConfigModalVisible(true);
+  // };
 
   const handleCloseConfigModal = () => {
     setConfigModalVisible(false);
@@ -64,11 +59,11 @@ const GateManagement: FC = () => {
         {
           onSuccess: () => {
             handleCloseUpdateModal();
-            message.success("Cập nhật thành công");
+            message.success('Cập nhật thành công');
           },
           onError: (error) => {
             console.log(error);
-            message.error("Không thể cập nhật cổng. Vui lòng thử lại.");
+            message.error('Không thể cập nhật cổng. Vui lòng thử lại.');
           },
         }
       );
@@ -79,10 +74,10 @@ const GateManagement: FC = () => {
     if (id) {
       deleteGate.mutate(id, {
         onSuccess: () => {
-          message.success("Xóa thành công");
+          message.success('Xóa thành công');
         },
         onError: (error) => {
-          message.error("Không thể xóa cổng. Vui lòng thử lại.");
+          message.error('Không thể xóa cổng. Vui lòng thử lại.');
           console.log(error);
         },
       });
@@ -91,62 +86,62 @@ const GateManagement: FC = () => {
 
   const columns = [
     {
-      title: "STT",
-      dataIndex: "index",
-      key: "index",
-      render: (text: string, record: TGate, index: number) => index + 1,
+      title: 'STT',
+      dataIndex: 'index',
+      key: 'index',
+      render: (index: number) => index + 1,
     },
     {
-      title: "Mã serial",
-      dataIndex: "serialNo",
-      key: "serialNo",
+      title: 'Mã serial',
+      dataIndex: 'serialNo',
+      key: 'serialNo',
     },
     {
-      title: "Tên cổng",
-      dataIndex: "name",
-      key: "name",
+      title: 'Tên cổng',
+      dataIndex: 'name',
+      key: 'name',
     },
     {
-      title: "Tên đăng nhập",
-      dataIndex: "userName",
-      key: "userName",
+      title: 'Tên đăng nhập',
+      dataIndex: 'userName',
+      key: 'userName',
     },
     {
-      title: "Trạng thái",
-      dataIndex: "state",
-      key: "state",
+      title: 'Trạng thái',
+      dataIndex: 'state',
+      key: 'state',
       render: (state: number) => (
         <Tag
-          color={state ? "success" : "error"}
+          color={state ? 'success' : 'error'}
           icon={state ? <CheckCircleOutlined /> : <CloseCircleOutlined />}
         >
-          {state ? "Đã kết nối" : "Mất kết nối"}
+          {state ? 'Đã kết nối' : 'Mất kết nối'}
         </Tag>
       ),
     },
     {
-      title: "Ngày tạo",
-      dataIndex: "createdAt",
-      key: "createdAt",
-      render: (date: string) => new Date(date).toLocaleDateString("vi-VN"),
+      title: 'Ngày tạo',
+      dataIndex: 'createdAt',
+      key: 'createdAt',
+      render: (date: string) => new Date(date).toLocaleDateString('vi-VN'),
     },
     {
-      title: "Hành động",
-      key: "action",
+      title: 'Hành động',
+      key: 'action',
       render: (_: any, record: TGate) => (
         <Space size="middle">
           {/* <Tooltip title="Cấu hình cổng">
             <Button
               type="text"
-              className="hover: bg-amber-50  text-amber-500"
-              icon={<Settings className=" h-4  w-4  text-base" />}
+              className="hover: bg-amber-50 text-amber-500"
+              icon={<Settings className="w-4 h-4 text-base " />}
               onClick={() => handleOpenConfigModal(record)}
             />
           </Tooltip> */}
           <Tooltip title="Chi tiết cổng">
             <Button
               type="text"
-              className="hover: bg-amber-50  text-amber-500"
+              className="hover: bg-amber-50 text-amber-500"
               icon={<EyeOutlined />}
               onClick={() => navigate(`/gate/settings/${record.id}`)}
             ></Button>
@@ -155,8 +150,8 @@ const GateManagement: FC = () => {
           <Tooltip title="Sửa cổng">
             <Button
               type="text"
-              className="hover: bg-blue-50  text-blue-600 "
-              icon={<Pencil className=" h-4  w-4" />}
+              className="text-blue-600 hover: bg-blue-50 "
+              icon={<Pencil className="w-4 h-4 " />}
               onClick={() => handleOpenUpdateModal(record)}
             />
           </Tooltip>
@@ -169,11 +164,7 @@ const GateManagement: FC = () => {
             cancelText="Không"
           >
             <Tooltip title="Xóa cổng">
-              <Button
-                type="text"
-                danger
-                icon={<Trash2 className=" h-5  w-5" />}
-              />
+              <Button type="text" danger icon={<Trash2 className="w-5 h-5 " />} />
             </Tooltip>
           </Popconfirm>
         </Space>
@@ -183,12 +174,12 @@ const GateManagement: FC = () => {
 
   return (
     <div className="">
-      <div className=" flex  justify-between  items-center">
-        <h2 className=" text-3xl  font-bold  tracking-tight">Quản lý cổng</h2>
+      <div className="flex items-center justify-between ">
+        <h2 className="text-3xl font-bold tracking-tight ">Quản lý cổng</h2>
       </div>
 
       {getAllGate.isLoading ? (
-        <div className=" flex  justify-center  items-center  h-64">
+        <div className="flex items-center justify-center h-64 ">
           <Spin size="large" />
         </div>
       ) : (
@@ -196,9 +187,9 @@ const GateManagement: FC = () => {
           columns={columns}
           dataSource={getAllGate.data?.data}
           rowKey="id"
-          pagination={{ pageSize: 10, position: ["bottomCenter"] }}
-          tableLayout={"auto"}
-          scroll={{ x: "max-content" }}
+          pagination={{ pageSize: 10, position: ['bottomCenter'] }}
+          tableLayout={'auto'}
+          scroll={{ x: 'max-content' }}
         />
       )}
 
@@ -222,14 +213,14 @@ const GateManagement: FC = () => {
           <Form.Item
             label="Tên cổng"
             name="name"
-            rules={[{ required: true, message: "Vui lòng nhập tên cổng" }]}
+            rules={[{ required: true, message: 'Vui lòng nhập tên cổng' }]}
           >
             <Input placeholder="Nhập tên cổng" />
           </Form.Item>
           <Form.Item
             label="Tên đăng nhập"
             name="userName"
-            rules={[{ required: true, message: "Vui lòng nhập tên đăng nhập" }]}
+            rules={[{ required: true, message: 'Vui lòng nhập tên đăng nhập' }]}
           >
             <Input placeholder="Nhập tên đăng nhập" />
           </Form.Item>
@@ -237,16 +228,16 @@ const GateManagement: FC = () => {
           <Form.Item
             label="Mật khẩu mới"
             name="password"
-            rules={[{ required: true, message: "Vui lòng nhập mật khẩu mới" }]}
+            rules={[{ required: true, message: 'Vui lòng nhập mật khẩu mới' }]}
           >
             <Input.Password placeholder="Nhập mật khẩu mới" />
           </Form.Item>
-          <div className=" flex  justify-end  gap-2  w-full">
-            <Button className=" w-full" danger onClick={handleCloseUpdateModal}>
+          <div className="flex justify-end w-full gap-2 ">
+            <Button className="w-full " danger onClick={handleCloseUpdateModal}>
               Hủy
             </Button>
             <Button
-              className=" w-full"
+              className="w-full "
               type="primary"
               htmlType="submit"
               loading={updateGate.isPending}

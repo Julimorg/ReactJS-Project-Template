@@ -10,6 +10,7 @@ export const gateApi = {
     const url = `/api/gate/get-all?org_name=${encodedOrgName}`;
     const res = await axiosClient.get(url);
     return res.data;
+    
   },
   acceptNewGate: async (): Promise<TResponse<boolean>> => {
     const url = `/api/gate/accept_new_connection`;

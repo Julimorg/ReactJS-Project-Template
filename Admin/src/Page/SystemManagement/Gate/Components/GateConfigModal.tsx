@@ -1,20 +1,11 @@
-import type { TGate, TGateConfig } from "@/Interface/TGate";
-import {
-  Button,
-  Form,
-  Input,
-  Modal,
-  Spin,
-  message,
-  Select,
-  Avatar,
-} from "antd";
-import { useEffect, type FC } from "react";
-import { useConfigGateById } from "../Hooks/useQueryGate";
-import { useMQTT } from "@/Context/MQTTContext";
-import type { TProduct } from "@/Interface/TProduct";
-import { GateCommand } from "@/Constant/Status";
-import { useGetProductGate } from "../Hooks/useGetProducetGate";
+import type { TGate, TGateConfig } from '@/Interface/TGate';
+import { Button, Form, Input, Modal, Spin, message, Select, Avatar } from 'antd';
+import { useEffect, type FC } from 'react';
+import { useConfigGateById } from '../Hooks/useQueryGate';
+// import { useMQTT } from '@/Context/MQTTContext';
+import type { TProduct } from '@/Interface/TProduct';
+// import { GateCommand } from '@/Constant/Status';
+import { useGetProductGate } from '../Hooks/useGetProducetGate';
 
 interface GateConfigModalProps {
   open: boolean;
@@ -22,14 +13,10 @@ interface GateConfigModalProps {
   gate: TGate;
 }
 
-const GateConfigModal: FC<GateConfigModalProps> = ({
-  open,
-  onCancel,
-  gate,
-}) => {
+const GateConfigModal: FC<GateConfigModalProps> = ({ open, onCancel, gate }) => {
   const [form] = Form.useForm();
   const { getGateById, updateConfigGate } = useConfigGateById(gate.id);
-  const { publish } = useMQTT();
+  // const { publish } = useMQTT();
   const { data: productGate = [] } = useGetProductGate();
 
   useEffect(() => {
@@ -44,24 +31,18 @@ const GateConfigModal: FC<GateConfigModalProps> = ({
     }
   }, [getGateById.data, form]);
 
-  const handleProductSelect = (
-    productId: string,
-    productName: string,
-    fieldName: number
-  ) => {
+  const handleProductSelect = (productId: string, productName: string, fieldName: number) => {
     form.setFieldsValue({
-      configs: form
-        .getFieldValue("configs")
-        .map((config: any, index: number) => {
-          if (index === fieldName) {
-            return {
-              ...config,
-              value: productId,
-              defaultValue: productName,
-            };
-          }
-          return config;
-        }),
+      configs: form.getFieldValue('configs').map((config: any, index: number) => {
+        if (index === fieldName) {
+          return {
+            ...config,
+            value: productId,
+            defaultValue: productName,
+          };
+        }
+        return config;
+      }),
     });
   };
 
@@ -69,44 +50,39 @@ const GateConfigModal: FC<GateConfigModalProps> = ({
     try {
       console.log(values.configs);
       await updateConfigGate.mutateAsync(values.configs);
-      message.success("Cập nhật cấu hình thành công");
+      message.success('Cập nhật cấu hình thành công');
       onCancel();
     } catch (error) {
-      message.error("Không thể cập nhật cấu hình. Vui lòng thử lại.");
+      message.error('Không thể cập nhật cấu hình. Vui lòng thử lại.');
     }
   };
 
-  const handleApplyConfig = () => {
-    try {
-      publish(
-        "command",
-        JSON.stringify({
-          cmd: GateCommand.SYNC_CONFIG,
-          client_id: gate.serialNo,
-        })
-      );
-      // console.log(
-      //   "command",
-      //   JSON.stringify({
-      //     cmd: GateCommand.SYNC_CONFIG,
-      //     client_id: gate.serialNo,
-      //   })
-      // );
-      message.success("Đã gửi lệnh áp dụng cấu hình");
-    } catch (error) {
-      message.error("Không thể gửi lệnh áp dụng cấu hình. Vui lòng thử lại.");
-    }
-  };
+  // const handleApplyConfig = () => {
+  //   try {
+  //     publish(
+  //       "command",
+  //       JSON.stringify({
+  //         cmd: GateCommand.SYNC_CONFIG,
+  //         client_id: gate.serialNo,
+  //       })
+  //     );
+  //     // console.log(
+  //     //   "command",
+  //     //   JSON.stringify({
+  //     //     cmd: GateCommand.SYNC_CONFIG,
+  //     //     client_id: gate.serialNo,
+  //     //   })
+  //     // );
+  //     message.success("Đã gửi lệnh áp dụng cấu hình");
+  //   } catch (error) {
+  //     message.error("Không thể gửi lệnh áp dụng cấu hình. Vui lòng thử lại.");
+  //   }
+  // };
 
   if (getGateById.isLoading) {
     return (
-      <Modal
-        title={`Cấu hình cổng: ${gate.name}`}
-        open={open}
-        onCancel={onCancel}
-        footer={null}
-      >
-        <div className=" flex  justify-center  items-center  h-40">
+      <Modal title={`Cấu hình cổng: ${gate.name}`} open={open} onCancel={onCancel} footer={null}>
+        <div className="flex items-center justify-center h-40 ">
           <Spin size="large" />
         </div>
       </Modal>
@@ -136,19 +112,16 @@ const GateConfigModal: FC<GateConfigModalProps> = ({
           {(fields) => (
             <>
               {fields.map(({ key, name, ...restField }) => {
-                const configKey = form.getFieldValue(["configs", name, "key"]);
-                const isServiceIdConfig = configKey === "SERVICE_ID";
+                const configKey = form.getFieldValue(['configs', name, 'key']);
+                const isServiceIdConfig = configKey === 'SERVICE_ID';
 
                 return (
-                  <div
-                    key={key}
-                    className=" border  border-gray-200  p-4  rounded-lg  mb-4"
-                  >
+                  <div key={key} className="p-4 mb-4 border border-gray-200 rounded-lg ">
                     <Form.Item
                       {...restField}
-                      name={[name, "key"]}
+                      name={[name, 'key']}
                       label="Key Config"
-                      rules={[{ required: true, message: "Vui lòng nhập " }]}
+                      rules={[{ required: true, message: 'Vui lòng nhập ' }]}
                     >
                       <Input
                         readOnly
@@ -159,11 +132,9 @@ const GateConfigModal: FC<GateConfigModalProps> = ({
                     </Form.Item>
                     <Form.Item
                       {...restField}
-                      name={[name, "value"]}
+                      name={[name, 'value']}
                       label="Giá trị"
-                      rules={[
-                        { required: true, message: "Vui lòng nhập giá trị" },
-                      ]}
+                      rules={[{ required: true, message: 'Vui lòng nhập giá trị' }]}
                     >
                       {isServiceIdConfig ? (
                         <Select
@@ -185,9 +156,9 @@ const GateConfigModal: FC<GateConfigModalProps> = ({
                               <div className="flex items-center gap-2">
                                 {product.resources && product.resources[0] && (
                                   <Avatar
-                                    src={`${
-                                      import.meta.env.VITE_BASE_URL_SADEC_ADMIN
-                                    }/${product.resources[0]}`}
+                                    src={`${import.meta.env.VITE_BASE_URL_SADEC_ADMIN}/${
+                                      product.resources[0]
+                                    }`}
                                     size="small"
                                   />
                                 )}
@@ -202,9 +173,9 @@ const GateConfigModal: FC<GateConfigModalProps> = ({
                     </Form.Item>
                     <Form.Item
                       {...restField}
-                      name={[name, "defaultValue"]}
+                      name={[name, 'defaultValue']}
                       label="Giá trị mặc định"
-                      rules={[{ required: true, message: "Vui lòng nhập " }]}
+                      rules={[{ required: true, message: 'Vui lòng nhập ' }]}
                     >
                       <Input.TextArea placeholder="Nhập giá trị mặc định " />
                     </Form.Item>
@@ -215,15 +186,15 @@ const GateConfigModal: FC<GateConfigModalProps> = ({
           )}
         </Form.List>
 
-        <div className=" flex  justify-between  gap-2">
-          <Button danger onClick={onCancel} className=" flex-1">
+        <div className="flex justify-between gap-2 ">
+          <Button danger onClick={onCancel} className="flex-1 ">
             Hủy
           </Button>
           <Button
             type="primary"
             htmlType="submit"
             loading={updateConfigGate.isPending}
-            className=" flex-1"
+            className="flex-1 "
           >
             Lưu
           </Button>
@@ -231,7 +202,7 @@ const GateConfigModal: FC<GateConfigModalProps> = ({
             variant="solid"
             color="gold"
             onClick={handleApplyConfig}
-            className=" flex-1"
+            className="flex-1 "
           >
             Áp dụng
           </Button> */}
@@ -242,5 +213,3 @@ const GateConfigModal: FC<GateConfigModalProps> = ({
 };
 
 export default GateConfigModal;
-
-

@@ -31,7 +31,7 @@ const CreateService: React.FC = () => {
     description: '',
   });
 
-  const [errors, setErrors] = useState<{ vi?: string; en?: string }>({});
+  const [errors, setErrors] = useState<{ vi?: string; en?: string; language?: string }>({});
 
   const handleChangeVi = (e: React.ChangeEvent<any>) => {
     const { name, type, value, checked } = e.target;
@@ -43,12 +43,31 @@ const CreateService: React.FC = () => {
     const { name, value } = e.target;
     setFormEn((prev) => ({ ...prev, [name]: value }));
   };
+  const isValidImage = (file: File) => {
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
+    const allowedExts = ['jpg', 'jpeg', 'png', 'webp'];
+    const fileTypeValid = allowedTypes.includes(file.type);
+    const ext = file.name.split('.').pop()?.toLowerCase() || '';
+    const extValid = allowedExts.includes(ext);
+    return fileTypeValid && extValid;
+  };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setFormVi((prev) => ({ ...prev, image: file }));
+    if (!file) return;
+
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
+    const allowedExts = ['jpg', 'jpeg', 'png', 'webp'];
+    const fileTypeValid = allowedTypes.includes(file.type);
+    const ext = file.name.split('.').pop()?.toLowerCase() || '';
+    const extValid = allowedExts.includes(ext);
+
+    if (!fileTypeValid || !extValid) {
+      toast.error('File không hợp lệ. Chỉ chấp nhận ảnh JPG, PNG, WEBP.');
+      return;
     }
+
+    setFormVi((prev) => ({ ...prev, image: file }));
   };
 
   const handleLanguageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -66,7 +85,7 @@ const CreateService: React.FC = () => {
       newErrors.en = 'Vui lòng nhập đầy đủ thông tin tiếng Anh';
     }
     if (!selectedLangId) {
-      newErrors.vi = (newErrors.vi || '') + '\nVui lòng chọn ngôn ngữ';
+      newErrors.language = 'Vui lòng chọn ngôn ngữ';
     }
 
     setErrors(newErrors);
@@ -122,6 +141,7 @@ const CreateService: React.FC = () => {
             </option>
           ))}
         </select>
+        {errors.language && <p className="mt-1 text-sm text-red-600">{errors.language}</p>}
       </div>
 
       {/* Chọn customer_type */}

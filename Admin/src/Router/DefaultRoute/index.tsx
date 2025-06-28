@@ -9,10 +9,9 @@ import DevicePrinter from '@/Page/SystemManagement/Device/DevicePrinter/DevicePr
 import DeviceScan from '@/Page/SystemManagement/Device/DeviceScan/DeviceScan';
 import DeviceKisok from '@/Page/SystemManagement/Device/DeviceKiosk/DeviceKiosk';
 import Users from '@/Page/SystemManagement/Users/Users';
-import Shifts from '@/Page/SystemManagement/Shifts/Shifts';
+
 import SystemSettings from '@/Page/SystemSettings/SystemSettings';
 import ReportingAndAnalysis from '@/Page/ReportingAndAnalysis/ReportingAndAnalysis';
-import Channel from '@/Page/SystemManagement/Channels/Channels';
 
 import EditTicket from '@/Page/ManageService/Ticket/Components/EditTicket';
 
@@ -22,7 +21,7 @@ import SettingsScan from '@/Page/SystemManagement/Device/DeviceScan/Components/S
 import SettingsPrinter from '@/Page/SystemManagement/Device/DevicePrinter/Components/SettingsPrinter';
 import AddUsers from '@/Page/SystemManagement/Users/Components/AddUsers';
 import EditUsers from '@/Page/SystemManagement/Users/Components/EditUsers';
-import AddShift from '@/Page/SystemManagement/Shifts/Components/AddShift';
+
 import ManageService from '@/Page/ManageService/ManageService/ManageService';
 import CreateService from '@/Page/ManageService/Ticket/Components/CreateService';
 
@@ -65,10 +64,10 @@ const DefaultRouter = () => {
         <Route path="/deviceScan" element={<DeviceScan />} />
         <Route path="/deviceKiosk" element={<DeviceKisok />} />
         <Route path="/users" element={<Users />} />
-        <Route path="/shifts" element={<Shifts />} />
+
         <Route path="/reportingAndAnalysis" element={<ReportingAndAnalysis />} />
         <Route path="/settings" element={<SystemSettings />} />
-        <Route path="/channels" element={<Channel />} />
+
         <Route path="/create-ticket" element={<CreateService />} />
         <Route path="/edit-ticket/:id" element={<EditTicket />} />
 
@@ -85,7 +84,6 @@ const DefaultRouter = () => {
         <Route path="/settings-printer" element={<SettingsPrinter />} />
         <Route path="/add-users" element={<AddUsers />} />
         <Route path="/settings-users" element={<EditUsers />} />
-        <Route path="/add-shift" element={<AddShift />} />
       </Route>
     </Routes>
   );
