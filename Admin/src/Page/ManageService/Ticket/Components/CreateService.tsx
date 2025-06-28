@@ -43,14 +43,6 @@ const CreateService: React.FC = () => {
     const { name, value } = e.target;
     setFormEn((prev) => ({ ...prev, [name]: value }));
   };
-  const isValidImage = (file: File) => {
-    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
-    const allowedExts = ['jpg', 'jpeg', 'png', 'webp'];
-    const fileTypeValid = allowedTypes.includes(file.type);
-    const ext = file.name.split('.').pop()?.toLowerCase() || '';
-    const extValid = allowedExts.includes(ext);
-    return fileTypeValid && extValid;
-  };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
