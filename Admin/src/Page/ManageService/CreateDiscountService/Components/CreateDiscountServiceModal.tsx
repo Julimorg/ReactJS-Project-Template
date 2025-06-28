@@ -39,7 +39,7 @@ const EditDiscountServiceModal: React.FC<EditDiscountServiceModalProps> = ({
   return (
     <Modal
       open={visible}
-      title={<Title level={4}>Chỉnh sửa khuyến mãi</Title>}
+      title={<Title level={4}>Thêm khuyến mãi</Title>}
       onCancel={onClose}
       onOk={handleOk}
       okText="Lưu"
