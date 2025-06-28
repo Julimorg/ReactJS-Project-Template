@@ -102,12 +102,12 @@ const ServiceManager: React.FC = () => {
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16 }}>
         <Radio.Group value={typeOfCustomer} onChange={(e) => setTypeOfCustomer(e.target.value)}>
-          <Radio.Button value="ADULT">Adult</Radio.Button>
-          <Radio.Button value="CHILDREN">Children</Radio.Button>
+          <Radio.Button value="ADULT">Người Lớn</Radio.Button>
+          <Radio.Button value="CHILDREN">Trẻ Em</Radio.Button>
         </Radio.Group>
 
         <Checkbox checked={isAvailable} onChange={(e) => setIsAvailable(e.target.checked)}>
-          Is Available
+          Vé Đang Hoạt Động
         </Checkbox>
       </div>
 

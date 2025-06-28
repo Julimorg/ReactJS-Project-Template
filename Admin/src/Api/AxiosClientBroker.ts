@@ -7,7 +7,7 @@ const AxiosClientBroker = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
-  // withCredentials: false,
+  withCredentials: true,
 });
 
 // axiosClient.interceptors.response.use(

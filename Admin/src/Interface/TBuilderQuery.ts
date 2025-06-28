@@ -1,4 +1,5 @@
-import { TQueryOperator, TQueryOperatorParent } from '@/utils';
+import type { TQueryOperator, TQueryOperatorParent } from "@/Utils/queryBuilder";
+
 
 export type TQueryCondition = {
   [key: string]: {
