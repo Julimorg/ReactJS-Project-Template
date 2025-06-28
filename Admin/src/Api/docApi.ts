@@ -13,7 +13,7 @@ import type { LanguageResponse } from '@/Interface/TLanguage';
 import type { EditDiscountService, DiscountServiceRs,CreateDiscountService, GetDiscountServiceResponse } from '@/Interface/TDiscountService';
 import type { ChangePasswordPayload } from '@/Interface/ChangePassword';
 import type { EditUserRequest } from '@/Interface/TEditUser';
-import type { StatisticResponse } from '@/Interface/TRevenue';
+import type { StatisticRequestExportExelFile, StatisticResponse } from '@/Interface/TRevenue';
 import type { SearchResponse } from '@/Interface/TSearchTicket';
 import type { TransactionDetailResponse } from '@/Interface/TTransactionDetail';
 import type { CodeRemoveRs, DiscountCodeRs, DiscountCodeUpdate } from '@/Interface/TDiscountCode';
@@ -203,5 +203,13 @@ createDiscountCode: async(body:DiscountCodeUpdate):Promise<CodeRemoveRs>=>{
   const res =await axiosClient.post(url,body)
   return res.data
 },
+
+/*--------------------------------------Export Exel File Module--------------------------------------------------------------- */
+
+exportExelFile: async(body: StatisticRequestExportExelFile): Promise<Blob> => {
+  const url = 'excel/export';
+  const res = await axiosClient.post(url, body, {responseType: "blob"});
+  return res.data;
+}
 
 };
