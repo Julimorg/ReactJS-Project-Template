@@ -7,7 +7,7 @@ import type { ColumnsType } from 'antd/es/table';
 import { useGetUser } from '../Hook/useGetUser';
 import { docApi } from '@/Api/docApi';
 import type { GetUserData } from '@/Interface/TGetUser';
-
+import { toast } from 'react-toastify';
 const { Text } = Typography;
 
 const UserTable = () => {
@@ -30,11 +30,11 @@ const UserTable = () => {
     try {
       setResetLoading(true);
       await docApi.UpdateUser(resetModal.userId, { password: '123456' });
-      alert('Reset mật khẩu thành công! Mật khẩu mới là: 123456');
+      toast.success(' Reset mật khẩu thành công! Mật khẩu mới là: 123456');
       setResetModal({ visible: false, userId: '', confirm: false });
     } catch (err) {
       console.error('Reset password failed:', err);
-      alert('Reset mật khẩu thất bại!');
+      toast('Reset mật khẩu thất bại!');
     } finally {
       setResetLoading(false);
     }
@@ -103,7 +103,7 @@ const UserTable = () => {
             {role !== 'Receptionist' && (
               <Button
                 type="link"
-                disabled={role === 'ADMIN'}
+                disabled={role === 'ADMIN' || role === 'SUPERADMIN'}
                 onClick={() =>
                   setResetModal({ visible: true, userId: record.id || '', confirm: false })
                 }
