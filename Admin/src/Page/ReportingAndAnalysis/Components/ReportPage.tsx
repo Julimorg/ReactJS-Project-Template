@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { DatePicker } from 'antd';
 import { FaDownload } from 'react-icons/fa';
@@ -8,7 +7,9 @@ import { toast } from 'react-toastify';
 import StatisticChartData from './StatisticChartData';
 import * as XLSX from 'xlsx';
 import StatisticTableData from './StasticticTableData';
-
+import { useExportExcel } from '../Hooks/useExcelExporter';
+import type { StatisticResponse } from '@/Interface/TRevenue';
+import Loading from '@/Components/Loading';
 
 interface ProcessedData {
   service_name: string;
@@ -29,6 +30,26 @@ const ReportPage: React.FC = () => {
     enabled: fetchData && !!startDate && !!endDate,
   });
 
+  const { mutate, isPending } = useExportExcel({
+    onSuccess: (blob, variables) => {
+      //? tạo Url và down File về
+      const url = window.URL.createObjectURL(new Blob([blob]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `Report_${variables.fromDate}_to_${variables.toDate}.xlsx`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+
+      toast.success('Export File Excel thành công');
+    },
+    onError: (error) => {
+      const errorMessage = error.response?.data?.message || 'Không thể xuất file Excel';
+      toast.error(errorMessage);
+    },
+  });
+
   const handleGenerateReport = () => {
     if (!startDate || !endDate) {
       toast.error('Vui lòng chọn cả ngày bắt đầu và ngày kết thúc');
@@ -44,41 +65,45 @@ const ReportPage: React.FC = () => {
     });
   };
 
-  // Convert Object --> Array
-  const processedData: ProcessedData[] = data
-    ? Object.entries(data).map(([service_name, details]) => ({
-        service_name,
-        quantity: details.quantity,
-        price: details.price,
-        momo: details.momo,
-        cash: details.cash,
-        revenue: details.quantity * details.price,
-      }))
-    : [];
-
   const handleExportExcel = () => {
-    if (!processedData.length) {
+
+    // if (!processedData.length) {
+    //   toast.error('Không có dữ liệu để xuất');
+    //   return;
+    // }
+
+    // const worksheet = XLSX.utils.json_to_sheet(
+    //   processedData.map((item) => ({
+    //     'Tên dịch vụ': item.service_name,
+    //     'Số lượng': item.quantity,
+    //     Giá: item.price,
+    //     'Doanh thu': item.revenue,
+    //     'Thanh toán Momo': item.momo,
+    //     'Thanh toán Tiền mặt': item.cash,
+    //   }))
+    // );
+    // const workbook = XLSX.utils.book_new();
+    // XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
+    // XLSX.writeFile(workbook, `Report_${startDate}_to_${endDate}.xlsx`);
+
+
+    if (!data || Object.keys(data).length === 0) {
       toast.error('Không có dữ liệu để xuất');
       return;
     }
 
-    const worksheet = XLSX.utils.json_to_sheet(
-      processedData.map((item) => ({
-        'Tên dịch vụ': item.service_name,
-        'Số lượng': item.quantity,
-        'Giá': item.price,
-        'Doanh thu': item.revenue,
-        'Thanh toán Momo': item.momo,
-        'Thanh toán Tiền mặt': item.cash,
-      }))
-    );
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
-    XLSX.writeFile(workbook, `Report_${startDate}_to_${endDate}.xlsx`);
+    const requestBody: StatisticResponse = data;
+    // console.log(data);
+    mutate({
+      fromDate: startDate,
+      toDate: endDate,
+      data: requestBody,
+    });
   };
 
   return (
     <div className="min-h-screen p-6 space-y-6 bg-gray-50">
+      {isPending && <Loading/>}
       <TopCards />
       <div className="p-4 space-y-4 bg-white rounded shadow">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
