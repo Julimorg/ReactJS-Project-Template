@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import type { UseQueryOptions } from "@tanstack/react-query";
-
 import { QueryKeys } from "@/Constant/query-key";
 import type { Language, LanguageResponse } from "@/Interface/TLanguage";
 import { docApi } from "@/Api/docApi";
