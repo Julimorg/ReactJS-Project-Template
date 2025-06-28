@@ -124,7 +124,13 @@ const ServiceTable: React.FC<ServiceTableProps> = ({
 
             {onDelete && (
               <Button
-                icon={available ? <LockOutlined /> : <UnlockOutlined />}
+                icon={
+                  available ? (
+                    <LockOutlined style={{ color: 'red' }} />
+                  ) : (
+                    <UnlockOutlined style={{ color: 'green' }} />
+                  )
+                }
                 type="text"
                 danger
                 onClick={() => onDelete(record.service_id!)}
@@ -136,7 +142,7 @@ const ServiceTable: React.FC<ServiceTableProps> = ({
                 icon={<PlusOutlined />}
                 onClick={() => onAddicon(record.service_id!)}
               >
-                Tạo mã
+                Thêm khuyến mãi
               </Button>
             )}
           </div>
