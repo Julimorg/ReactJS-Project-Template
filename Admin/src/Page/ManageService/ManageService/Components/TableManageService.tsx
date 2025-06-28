@@ -30,11 +30,6 @@ const ServiceManager: React.FC = () => {
   const customColumns = useMemo(
     () => [
       {
-        title: 'Mã dịch vụ',
-        dataIndex: 'service_id',
-        key: 'service_id',
-      },
-      {
         title: 'Tên dịch vụ',
         dataIndex: 'service_name',
         key: 'service_name',
@@ -62,6 +57,11 @@ const ServiceManager: React.FC = () => {
         render: (url: string) => (
           <img src={url} alt="Dịch vụ" style={{ width: 50, height: 50, objectFit: 'cover' }} />
         ),
+      },
+      {
+        title: 'Cổng',
+        dataIndex: 'client_id',
+        key: 'client_id',
       },
       {
         title: 'Combo',

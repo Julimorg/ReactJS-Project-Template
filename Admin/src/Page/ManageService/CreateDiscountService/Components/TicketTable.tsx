@@ -40,6 +40,8 @@ const DiscountServiceManager: React.FC = () => {
   });
 
   const services: TServiceItem[] = data?.data ?? [];
+  const isServiceDiscounted = (service: TServiceItem) =>
+    service.discount_value_vnd != null && service.discount_value_vnd !== 0;
 
   const availabilityMap = useMemo(() => {
     const map: Record<string, boolean> = {};
@@ -52,6 +54,9 @@ const DiscountServiceManager: React.FC = () => {
   }, [services, isAvailable]);
 
   const handleOpenModal = (id: string) => {
+    const service = services.find((s) => s.service_id === id);
+    if (!service) return;
+
     setSelectedServiceId(id);
     setIsModalVisible(true);
   };
@@ -101,6 +106,7 @@ const DiscountServiceManager: React.FC = () => {
         <ServiceTable
           showAddButton={true}
           onAddicon={handleOpenModal}
+          isDiscounted={isServiceDiscounted}
           actionsColumnTitle="Thêm Khuyến Mại"
           availabilityMap={availabilityMap}
           pagination={{

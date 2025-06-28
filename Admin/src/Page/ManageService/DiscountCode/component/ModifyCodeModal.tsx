@@ -80,7 +80,7 @@ export const EditDiscountCodeModal: React.FC<EditDiscountCodeModalProps> = ({
       onCancel={onCancel}
       confirmLoading={loading}
       okText="Lưu"
-      cancelText="Huỷ"
+      cancelText="Huỷ" 
     >
       <Form
         layout="vertical"
