@@ -18,7 +18,7 @@ const EditService: React.FC = () => {
     price: '',
     description: '',
     image: '' as string | File,
-    is_combo: false,
+    is_Combo: false,
   });
 
   const [formEn, setFormEn] = useState({
@@ -41,7 +41,7 @@ const EditService: React.FC = () => {
       price: data.price?.toString() || '',
       description: data.description || '',
       image: data.image || '',
-      is_combo: data.is_Combo || false,
+      is_Combo: data.is_Combo || false,
     });
 
     setFormEn({
@@ -96,7 +96,7 @@ const EditService: React.FC = () => {
     formData.append('type', formVi.type);
     formData.append('price', formVi.price);
     formData.append('description', formVi.description);
-    formData.append('is_combo', String(formVi.is_combo));
+    formData.append('is_Combo', String(formVi.is_Combo));
 
     if (formVi.image instanceof File) {
       formData.append('image', formVi.image);
@@ -234,17 +234,6 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
             className="w-40 h-40 mt-2 border rounded"
           />
         )}
-
-        <label className="inline-flex items-center mt-4">
-          <input
-            type="checkbox"
-            name="is_combo"
-            checked={formData.is_combo}
-            onChange={onChange}
-            className="mr-2"
-          />
-          Là combo
-        </label>
       </>
     )}
 

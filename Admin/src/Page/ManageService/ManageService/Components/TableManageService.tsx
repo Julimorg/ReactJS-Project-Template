@@ -30,11 +30,6 @@ const ServiceManager: React.FC = () => {
   const customColumns = useMemo(
     () => [
       {
-        title: 'Mã dịch vụ',
-        dataIndex: 'service_id',
-        key: 'service_id',
-      },
-      {
         title: 'Tên dịch vụ',
         dataIndex: 'service_name',
         key: 'service_name',
@@ -62,6 +57,11 @@ const ServiceManager: React.FC = () => {
         render: (url: string) => (
           <img src={url} alt="Dịch vụ" style={{ width: 50, height: 50, objectFit: 'cover' }} />
         ),
+      },
+      {
+        title: 'Cổng',
+        dataIndex: 'client_id',
+        key: 'client_id',
       },
       {
         title: 'Combo',
@@ -102,12 +102,12 @@ const ServiceManager: React.FC = () => {
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16 }}>
         <Radio.Group value={typeOfCustomer} onChange={(e) => setTypeOfCustomer(e.target.value)}>
-          <Radio.Button value="ADULT">Adult</Radio.Button>
-          <Radio.Button value="CHILDREN">Children</Radio.Button>
+          <Radio.Button value="ADULT">Người Lớn</Radio.Button>
+          <Radio.Button value="CHILDREN">Trẻ Em</Radio.Button>
         </Radio.Group>
 
         <Checkbox checked={isAvailable} onChange={(e) => setIsAvailable(e.target.checked)}>
-          Is Available
+          Vé Đang Hoạt Động
         </Checkbox>
       </div>
 

@@ -40,6 +40,8 @@ const DiscountServiceManager: React.FC = () => {
   });
 
   const services: TServiceItem[] = data?.data ?? [];
+  const isServiceDiscounted = (service: TServiceItem) =>
+    service.discount_value_vnd != null && service.discount_value_vnd !== 0;
 
   const availabilityMap = useMemo(() => {
     const map: Record<string, boolean> = {};
@@ -52,6 +54,9 @@ const DiscountServiceManager: React.FC = () => {
   }, [services, isAvailable]);
 
   const handleOpenModal = (id: string) => {
+    const service = services.find((s) => s.service_id === id);
+    if (!service) return;
+
     setSelectedServiceId(id);
     setIsModalVisible(true);
   };
@@ -86,8 +91,8 @@ const DiscountServiceManager: React.FC = () => {
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16 }}>
         <Radio.Group value={typeOfCustomer} onChange={(e) => setTypeOfCustomer(e.target.value)}>
-          <Radio.Button value="ADULT">Adult</Radio.Button>
-          <Radio.Button value="CHILDREN">Children</Radio.Button>
+          <Radio.Button value="ADULT">Người Lớn</Radio.Button>
+          <Radio.Button value="CHILDREN">Trẻ Em</Radio.Button>
         </Radio.Group>
 
         <Checkbox checked={isAvailable} onChange={(e) => setIsAvailable(e.target.checked)}>
@@ -101,7 +106,8 @@ const DiscountServiceManager: React.FC = () => {
         <ServiceTable
           showAddButton={true}
           onAddicon={handleOpenModal}
-          actionsColumnTitle="Thêm Giảm Giá"
+          isDiscounted={isServiceDiscounted}
+          actionsColumnTitle="Thêm Khuyến Mại"
           availabilityMap={availabilityMap}
           pagination={{
             current: page,
