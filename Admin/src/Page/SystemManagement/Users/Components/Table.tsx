@@ -121,15 +121,7 @@ const UserTable = () => {
     <div className="p-4 bg-white border rounded-md">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-semibold">Quản lý người dùng</h2>
-        <Button
-          onClick={() => navigate('/add-users')}
-          icon={<span>+</span>}
-          style={{
-            backgroundColor: 'rgb(0, 79, 210)',
-            borderColor: 'rgb(0, 79, 210)',
-            color: '#fff',
-          }}
-        >
+        <Button onClick={() => navigate('/add-users')} icon={<span>+</span>} type="primary">
           Thêm người dùng
         </Button>
       </div>
@@ -159,10 +151,10 @@ const UserTable = () => {
       />
 
       {resetModal.visible && (
-        <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-30">
           <div className="bg-white rounded-lg p-6 w-[400px] shadow-md">
-            <h3 className="text-lg font-semibold mb-3">Xác nhận reset mật khẩu</h3>
-            <p className="text-sm text-gray-700 mb-4">
+            <h3 className="mb-3 text-lg font-semibold">Xác nhận reset mật khẩu</h3>
+            <p className="mb-4 text-sm text-gray-700">
               Bạn có chắc chắn muốn reset mật khẩu người dùng này không?
               <br />
               Hành động này không thể hoàn tác.
@@ -183,7 +175,7 @@ const UserTable = () => {
 
             <div className="flex justify-end gap-3">
               <button
-                className="px-4 py-2 bg-gray-100 text-gray-800 rounded-md hover:bg-gray-200"
+                className="px-4 py-2 text-gray-800 bg-gray-100 rounded-md hover:bg-gray-200"
                 onClick={() => setResetModal({ visible: false, userId: '', confirm: false })}
               >
                 Hủy bỏ

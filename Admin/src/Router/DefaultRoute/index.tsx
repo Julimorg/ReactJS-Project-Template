@@ -25,11 +25,13 @@ import EditUsers from '@/Page/SystemManagement/Users/Components/EditUsers';
 import AddShift from '@/Page/SystemManagement/Shifts/Components/AddShift';
 import ManageService from '@/Page/ManageService/ManageService/ManageService';
 import CreateService from '@/Page/ManageService/Ticket/Components/CreateService';
-import ServiceDiscount from '@/Page/ManageService/DiscountService/ServiceDiscount';
-import EditDisountService from '@/Page/ManageService/DiscountService/Components/EditVoucher';
+
 import EditProfile from '@/Page/EditProfile/EditProfile';
 import Transaction from '@/Page/ManageService/Transaction/Transaction';
 import TransactionDetail from '@/Page/ManageService/Transaction/Components/TransactionDetail';
+import CreateServiceDiscount from '@/Page/ManageService/CreateDiscountService/CreateServiceDiscount';
+import ServiceDiscount from '@/Page/ManageService/ServiceDiscount/ServiceDiscount';
+import DiscountCode from '@/Page/ManageService/DiscountCode/DiscountCode';
 import GateManagement from '@/Page/SystemManagement/Gate/GateManagement';
 
 const DefaultRouter = () => {
@@ -51,7 +53,11 @@ const DefaultRouter = () => {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/tickets" element={<Ticket />} />
 
-        <Route path="/servicediscount" element={<ServiceDiscount />} />
+        <Route path="/createservicediscount" element={<CreateServiceDiscount />} />
+        <Route path="/allservicediscount" element={<ServiceDiscount />} />
+
+        <Route path="/discountcode" element={<DiscountCode />} />
+
         <Route path="/manageCouponCodes" element={<ManageService />} />
 
         <Route path="/devicePos" element={<DevicePos />} />
@@ -65,12 +71,11 @@ const DefaultRouter = () => {
         <Route path="/channels" element={<Channel />} />
         <Route path="/create-ticket" element={<CreateService />} />
         <Route path="/edit-ticket/:id" element={<EditTicket />} />
-        {/* <Route path="/add-ticket" element={<AddTicketForm />} /> */}
+
         <Route path="/edit-ticket" element={<EditTicket />} />
         <Route path="/edit-profile" element={<EditProfile />} />
         <Route path="/manageTransaction" element={<Transaction />} />
 
-        <Route path="/edit-discountservice" element={<EditDisountService />} />
         <Route path="/transaction-detail/:cart_id" element={<TransactionDetail />} />
         <Route path="/manage-gate" element={<GateManagement />} />
 

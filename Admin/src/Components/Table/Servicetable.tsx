@@ -11,9 +11,11 @@ interface ServiceTableProps {
   onAdd?: () => void;
   onEdit?: (id: string) => void;
   onDelete?: (id: string) => void;
+  onAddicon?: (id: string) => void;
   showImage?: boolean;
   availabilityMap?: Record<string, boolean>;
   pagination?: TablePaginationConfig;
+  actionsColumnTitle?: string;
 }
 
 const ServiceTable: React.FC<ServiceTableProps> = ({
@@ -22,10 +24,12 @@ const ServiceTable: React.FC<ServiceTableProps> = ({
   onAdd,
   onEdit,
   onDelete,
+  onAddicon,
   showImage = true,
   availabilityMap = {},
   showAddButton,
   pagination,
+  actionsColumnTitle,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -87,7 +91,7 @@ const ServiceTable: React.FC<ServiceTableProps> = ({
       key: 'discount',
       render: (_, record) =>
         record.discount_type === 'PERCENTAGE' ? (
-          <Tag color="orange">{record.discount_value_another}%</Tag>
+          <Tag color="orange">{record.discount_value_vnd}%</Tag>
         ) : (
           <Tag color="gray">Không</Tag>
         ),
@@ -103,7 +107,7 @@ const ServiceTable: React.FC<ServiceTableProps> = ({
         ),
     },
     {
-      title: 'Thao tác',
+      title: actionsColumnTitle || 'Thao tác',
       key: 'actions',
       render: (_, record) => {
         const available = availabilityMap[record.service_id || ''] ?? true;
@@ -125,6 +129,15 @@ const ServiceTable: React.FC<ServiceTableProps> = ({
                 danger
                 onClick={() => onDelete(record.service_id!)}
               />
+            )}
+            {onAddicon && (
+              <Button
+                type="primary"
+                icon={<PlusOutlined />}
+                onClick={() => onAddicon(record.service_id!)}
+              >
+                Tạo mã
+              </Button>
             )}
           </div>
         );
