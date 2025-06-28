@@ -5,20 +5,11 @@ import TopCards from './TopCards';
 import { useGetStatisticOption } from '../Hooks/useGetStatisticRevenue';
 import { toast } from 'react-toastify';
 import StatisticChartData from './StatisticChartData';
-import * as XLSX from 'xlsx';
+
 import StatisticTableData from './StasticticTableData';
 import { useExportExcel } from '../Hooks/useExcelExporter';
 import type { StatisticResponse } from '@/Interface/TRevenue';
 import Loading from '@/Components/Loading';
-
-interface ProcessedData {
-  service_name: string;
-  quantity: number;
-  price: number;
-  momo: number;
-  cash: number;
-  revenue: number;
-}
 
 const ReportPage: React.FC = () => {
   const [startDate, setStartDate] = useState<string>('');
@@ -66,7 +57,6 @@ const ReportPage: React.FC = () => {
   };
 
   const handleExportExcel = () => {
-
     // if (!processedData.length) {
     //   toast.error('Không có dữ liệu để xuất');
     //   return;
@@ -86,7 +76,6 @@ const ReportPage: React.FC = () => {
     // XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
     // XLSX.writeFile(workbook, `Report_${startDate}_to_${endDate}.xlsx`);
 
-
     if (!data || Object.keys(data).length === 0) {
       toast.error('Không có dữ liệu để xuất');
       return;
@@ -103,7 +92,7 @@ const ReportPage: React.FC = () => {
 
   return (
     <div className="min-h-screen p-6 space-y-6 bg-gray-50">
-      {isPending && <Loading/>}
+      {isPending && <Loading />}
       <TopCards />
       <div className="p-4 space-y-4 bg-white rounded shadow">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
