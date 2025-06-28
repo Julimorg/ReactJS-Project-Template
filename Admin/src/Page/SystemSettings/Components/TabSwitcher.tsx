@@ -1,4 +1,4 @@
-import ChangeInformation from './ChangeInformation';
+// import ChangeInformation from './ChangeInformation';
 import ChangePassword from './ChangePassword';
 interface TabSwitcherProps {
   activeTab: string;
@@ -9,7 +9,7 @@ const TabSwitcher = ({ activeTab, onChange }: TabSwitcherProps) => {
   return (
     <div className="border w-full border-gray-300 rounded-lg bg-white p-2">
       <div className="flex bg-gray-200 rounded-lg p-2 gap-2">
-        <button
+        {/* <button
           className={`flex-1 py-2 font-bold rounded-md transition ${
             activeTab === 'DoiThongTin'
               ? 'bg-blue-400 text-white'
@@ -18,7 +18,7 @@ const TabSwitcher = ({ activeTab, onChange }: TabSwitcherProps) => {
           onClick={() => onChange('DoiThongTin')}
         >
           Đổi thông tin
-        </button>
+        </button> */}
         <button
           className={`flex-1 py-2 font-bold rounded-md transition ${
             activeTab === 'DoiMatKhau'
@@ -31,7 +31,7 @@ const TabSwitcher = ({ activeTab, onChange }: TabSwitcherProps) => {
         </button>
       </div>
             <div className="mt-6">
-        {activeTab === 'DoiThongTin' && <ChangeInformation />}
+        {/* {activeTab === 'DoiThongTin' && <ChangeInformation />} */}
         {activeTab === 'DoiMatKhau' && <ChangePassword />}
       </div>
     </div>
