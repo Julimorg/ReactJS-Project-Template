@@ -17,11 +17,11 @@ const EditProfile: React.FC = () => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 
-
   const { mutate, isPending, error } = useUpdateAdminProfile(user_id ?? "", {
     onSuccess: () => {
       setSubmitted(true);
       setErrors({});
+      console.log("user-id after: " , user_id);
     },
     onError: (err) => {
       setErrors({ email: err.response?.data.message || "Cập nhật thất bại" });

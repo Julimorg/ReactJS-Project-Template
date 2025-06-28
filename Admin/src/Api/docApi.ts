@@ -141,7 +141,7 @@ createServiceDiscount:async(body:CreateDiscountService):Promise<DiscountServiceR
 
   /*--------------------------------------Edit User Profile Module--------------------------------------------------------------- */
   UpdateAdmin: async (body: EditUserRequest, id: string): Promise<void> => {
-    const url = `/user/profile/b${id}`;
+    const url = `/user/profile/${id}`;
     const res = await axiosClient.patch(url, body);
     return res.data;
   },
