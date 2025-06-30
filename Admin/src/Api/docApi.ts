@@ -122,13 +122,6 @@ createServiceDiscount:async(body:CreateDiscountService):Promise<DiscountServiceR
  },
 
 
-<<<<<<< HEAD
-  /*--------------------------------------Get User By ID--------------------------------------------------------------- */
-  GetUserById: async (id: string) => {
-    const res = await axiosClient.get(`/user/${id}`);
-    return res.data;
-  },
-=======
 //   /*--------------------------------------Get User By ID--------------------------------------------------------------- */
 // GetUserById: async (id: string) => {
 //   const allUsers = await axiosClient.get('/user/all');
@@ -137,7 +130,6 @@ createServiceDiscount:async(body:CreateDiscountService):Promise<DiscountServiceR
 //   return foundUser;
 // }
 // ,
->>>>>>> Nam
   /*--------------------------------------Change Password--------------------------------------------------------------- */
   ChangePassword: async (payload: ChangePasswordPayload) => {
     const url = '/account/change-password';
