@@ -29,6 +29,7 @@ const EditService: React.FC = () => {
   });
 
   const [errors, setErrors] = useState<{ vi?: string; en?: string }>({});
+  const [isImageValid, setIsImageValid] = useState(true);
 
   useEffect(() => {
     if (!data) return;
@@ -69,9 +70,22 @@ const EditService: React.FC = () => {
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setFormVi((prev) => ({ ...prev, image: file }));
+    if (!file) return;
+
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
+    const allowedExts = ['jpg', 'jpeg', 'png', 'webp'];
+    const fileTypeValid = allowedTypes.includes(file.type);
+    const ext = file.name.split('.').pop()?.toLowerCase() || '';
+    const extValid = allowedExts.includes(ext);
+
+    if (!fileTypeValid || !extValid) {
+      toast.error('File không hợp lệ. Chỉ chấp nhận ảnh JPG, PNG, WEBP.');
+      setIsImageValid(false);
+      return;
     }
+
+    setFormVi((prev) => ({ ...prev, image: file }));
+    setIsImageValid(true);
   };
 
   const validate = () => {
@@ -90,6 +104,11 @@ const EditService: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+
+    if (!isImageValid) {
+      toast.error('Ảnh không hợp lệ. Không thể lưu.');
+      return;
+    }
 
     const formData = new FormData();
     formData.append('name', formVi.name);
@@ -132,6 +151,7 @@ const EditService: React.FC = () => {
           onChange={handleViChange}
           onImageChange={handleImageUpload}
           error={errors.vi}
+          isImageValid={isImageValid}
         />
         <ServiceForm
           title="Tiếng Anh"
@@ -150,7 +170,11 @@ const EditService: React.FC = () => {
         >
           Hủy
         </button>
-        <button type="submit" className="px-4 py-2 text-white bg-blue-600 rounded">
+        <button
+          type="submit"
+          disabled={!isImageValid}
+          className="px-4 py-2 text-white bg-blue-600 rounded disabled:opacity-50 disabled:cursor-not-allowed"
+        >
           Lưu
         </button>
       </div>
@@ -160,8 +184,6 @@ const EditService: React.FC = () => {
 
 export default EditService;
 
-// ---------- form data----------
-
 export interface ServiceFormProps {
   title: string;
   formData: any;
@@ -169,6 +191,7 @@ export interface ServiceFormProps {
   onImageChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   error?: string;
   isEnglish?: boolean;
+  isImageValid?: boolean;
 }
 
 export const ServiceForm: React.FC<ServiceFormProps> = ({
@@ -178,6 +201,7 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
   onImageChange,
   error,
   isEnglish = false,
+  isImageValid = true,
 }) => (
   <div>
     <h3 className="mb-2 text-lg font-semibold">{title}</h3>
@@ -233,6 +257,11 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
             alt="Preview"
             className="w-40 h-40 mt-2 border rounded"
           />
+        )}
+        {!isImageValid && (
+          <p className="mt-2 text-sm text-red-600">
+            Ảnh không hợp lệ. Chỉ chấp nhận JPG, PNG, WEBP.
+          </p>
         )}
       </>
     )}

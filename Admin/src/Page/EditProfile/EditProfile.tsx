@@ -1,39 +1,38 @@
 // EditProfile.tsx
-import { useAuthStore } from "@/Store/auth";
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useAuthStore } from '@/Store/auth';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import type { EditUserRequest } from "@/Interface/TEditUser";
-import { useUpdateAdminProfile } from "./Hook/useUpdateProfile";
+import type { EditUserRequest } from '@/Interface/TEditUser';
+import { useUpdateAdminProfile } from './Hook/useUpdateProfile';
 
 const EditProfile: React.FC = () => {
   const navigate = useNavigate();
   const userName = useAuthStore((state) => state.userName);
   const user_id = useAuthStore((state) => state.user_id);
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
   const [errors, setErrors] = useState<{ fullName?: string; email?: string }>({});
   const [submitted, setSubmitted] = useState(false);
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-
-  const { mutate, isPending, error } = useUpdateAdminProfile(user_id ?? "", {
+  const { mutate, isPending, error } = useUpdateAdminProfile(user_id ?? '', {
     onSuccess: () => {
       setSubmitted(true);
       setErrors({});
-      console.log("user-id after: " , user_id);
+      console.log('user-id after: ', user_id);
     },
     onError: (err) => {
-      setErrors({ email: err.response?.data.message || "Cập nhật thất bại" });
+      setErrors({ email: err.response?.data.message || 'Cập nhật thất bại' });
       setSubmitted(false);
     },
   });
 
   const validate = () => {
     const newErrors: { fullName?: string; email?: string } = {};
-    if (!fullName.trim()) newErrors.fullName = "Họ và tên là bắt buộc.";
-    if (!email.trim()) newErrors.email = "Email là bắt buộc.";
-    else if (!emailRegex.test(email)) newErrors.email = "Định dạng email không hợp lệ.";
+    if (!fullName.trim()) newErrors.fullName = 'Họ và tên là bắt buộc.';
+    if (!email.trim()) newErrors.email = 'Email là bắt buộc.';
+    else if (!emailRegex.test(email)) newErrors.email = 'Định dạng email không hợp lệ.';
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -49,11 +48,11 @@ const EditProfile: React.FC = () => {
   };
 
   const handleBack = () => {
-    navigate("/dashboard");
+    navigate('/dashboard');
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-indigo-100 p-8">
+    <div className="flex items-center justify-center min-h-screen p-8 bg-gradient-to-br from-slate-50 to-indigo-100">
       <form
         onSubmit={handleSubmit}
         className="relative bg-white px-12 py-14 rounded-3xl shadow-2xl min-w-[440px] w-full max-w-lg"
@@ -65,67 +64,62 @@ const EditProfile: React.FC = () => {
         >
           Trở về trang chủ
         </button>
-        <h2 className="text-center mb-9 text-indigo-900 font-bold tracking-wide text-3xl">
+        <h2 className="text-3xl font-bold tracking-wide text-center text-indigo-900 mb-9">
           Chỉnh sửa thông tin
         </h2>
         {/* User Info Section */}
-        <div className="mb-8 p-5 rounded-xl bg-indigo-50 border border-indigo-100">
+        <div className="p-5 mb-8 border border-indigo-100 rounded-xl bg-indigo-50">
           <div className="flex flex-col gap-2 text-base text-gray-700">
             <div>
-              <span className="font-semibold text-indigo-700">User ID:</span>{" "}
-              <span>{user_id}</span>
+              <span className="font-semibold text-indigo-700">User ID:</span> <span>{user_id}</span>
             </div>
             <div>
-              <span className="font-semibold text-indigo-700">Tên người dùng:</span>{" "}
+              <span className="font-semibold text-indigo-700">Tên người dùng:</span>{' '}
               <span>{userName}</span>
             </div>
           </div>
         </div>
         <div className="mb-8">
-          <label className="font-medium text-gray-600 text-lg">Họ và Tên</label>
+          <label className="text-lg font-medium text-gray-600">Họ và Tên</label>
           <input
             type="text"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             className={`w-full py-4 mt-3 rounded-xl border-2 outline-none text-lg transition ${
-              errors.fullName ? "border-red-500" : "border-slate-300"
+              errors.fullName ? 'border-red-500' : 'border-slate-300'
             }`}
             placeholder="Nhập họ và tên ..."
           />
-          {errors.fullName && (
-            <div className="text-red-500 text-base mt-2">{errors.fullName}</div>
-          )}
+          {errors.fullName && <div className="mt-2 text-base text-red-500">{errors.fullName}</div>}
         </div>
         <div className="mb-9">
-          <label className="font-medium text-gray-600 text-lg">Email</label>
+          <label className="text-lg font-medium text-gray-600">Email</label>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className={`w-full py-4 mt-3 rounded-xl border-2 outline-none text-lg transition ${
-              errors.email ? "border-red-500" : "border-slate-300"
+              errors.email ? 'border-red-500' : 'border-slate-300'
             }`}
             placeholder="Nhập email ..."
           />
-          {errors.email && (
-            <div className="text-red-500 text-base mt-2">{errors.email}</div>
-          )}
+          {errors.email && <div className="mt-2 text-base text-red-500">{errors.email}</div>}
         </div>
         <button
           type="submit"
           disabled={isPending}
-          className="w-full py-4 bg-gradient-to-r from-indigo-500 to-indigo-400 text-white font-semibold text-xl border-none rounded-xl cursor-pointer shadow-lg hover:from-indigo-600 hover:to-indigo-500 transition disabled:opacity-50"
+          className="w-full py-4 text-xl font-semibold text-white transition border-none shadow-lg cursor-pointer bg-gradient-to-r from-indigo-500 to-indigo-400 rounded-xl hover:from-indigo-600 hover:to-indigo-500 disabled:opacity-50"
         >
-          {isPending ? "Đang xử lý..." : "Submit"}
+          {isPending ? 'Đang xử lý...' : 'Submit'}
         </button>
         {submitted && (
-          <div className="text-green-600 mt-6 text-center font-medium text-lg">
+          <div className="mt-6 text-lg font-medium text-center text-green-600">
             Cập nhật hồ sơ thành công!
           </div>
         )}
         {error && (
-          <div className="text-red-600 mt-6 text-center font-medium text-lg">
-            Lỗi: {error.response?.data.message || "Cập nhật thất bại"}
+          <div className="mt-6 text-lg font-medium text-center text-red-600">
+            Lỗi: {error.response?.data.message || 'Cập nhật thất bại'}
           </div>
         )}
       </form>

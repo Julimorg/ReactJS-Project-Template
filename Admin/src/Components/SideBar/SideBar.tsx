@@ -47,7 +47,7 @@ const Sidebar = () => {
         >
           <span className="flex items-center gap-2">
             <TagOutlined />
-            Quản lý vé
+            Quản lý dịch vụ
           </span>
           <span>{openMenu === 'ticket' ? '▲' : '▼'}</span>
         </button>
@@ -61,7 +61,7 @@ const Sidebar = () => {
 
             <NavLink to="/createservicediscount" className={menuItemClass}>
               <TagOutlined />
-              Tạo giảm giá dịch vụ
+              Dịch vụ khuyến mãi
             </NavLink>
             <NavLink to="/allservicediscount" className={menuItemClass}>
               <TagOutlined />
@@ -72,10 +72,7 @@ const Sidebar = () => {
               <TagOutlined />
               Mã giảm giá
             </NavLink>
-            <NavLink to="/manageCouponCodes" className={menuItemClass}>
-              <TagOutlined />
-              Quản lý dịch vụ
-            </NavLink>
+
             <NavLink to="/manageTransaction" className={menuItemClass}>
               <TagOutlined />
               Quản lý giao dịch
@@ -133,6 +130,8 @@ const Sidebar = () => {
           <BarChartOutlined />
           Quản lý cổng
         </NavLink>
+      </div>
+      <div className="mt-4">
         <NavLink to="/reportingAndAnalysis" className={menuItemClass}>
           <BarChartOutlined />
           Báo cáo & Thống kê
