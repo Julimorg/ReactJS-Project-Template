@@ -103,12 +103,13 @@ const ServiceTable: React.FC<ServiceTableProps> = ({
       title: 'Giá sau giảm',
       key: 'discount_price',
       render: (_, record) =>
-        record.discount_price ? (
+        record.discount_price != null ? (
           <span style={{ color: 'green' }}>{record.discount_price.toLocaleString()} VND</span>
         ) : (
           ''
         ),
     },
+
     {
       title: actionsColumnTitle || 'Thao tác',
       key: 'actions',

@@ -47,6 +47,7 @@ interface EditDiscountCodeModalProps {
   initialValues: DiscountCodeUpdate;
   onCancel: () => void;
   onSubmit: (values: DiscountCodeUpdate) => void;
+  title?: string;
 }
 
 export const EditDiscountCodeModal: React.FC<EditDiscountCodeModalProps> = ({
@@ -55,6 +56,7 @@ export const EditDiscountCodeModal: React.FC<EditDiscountCodeModalProps> = ({
   initialValues,
   onCancel,
   onSubmit,
+  title,
 }) => {
   const [form] = Form.useForm();
 
@@ -74,13 +76,13 @@ export const EditDiscountCodeModal: React.FC<EditDiscountCodeModalProps> = ({
 
   return (
     <Modal
-      title="Chỉnh sửa mã giảm giá"
+      title={title || 'Chỉnh sửa mã giảm giá'}
       open={open}
       onOk={handleOk}
       onCancel={onCancel}
       confirmLoading={loading}
       okText="Lưu"
-      cancelText="Huỷ" 
+      cancelText="Huỷ"
     >
       <Form
         layout="vertical"

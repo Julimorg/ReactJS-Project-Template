@@ -22,12 +22,12 @@ const DiscountTableData = ({ data, isLoading, onRefresh }: DiscountTableProps) =
 
   const { mutate: editDiscountService, isPending: isSubmitting } = useEditServiceDiscount({
     onSuccess: () => {
-      toast.success('sửa giảm giá thành công');
+      toast.success('Sửa giảm giá thành công');
       setModalVisible(false);
       onRefresh?.();
     },
     onError: () => {
-      toast.error('sửa giảm giá thất bại');
+      toast.error('Sửa giảm giá thất bại');
     },
   });
 

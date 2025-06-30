@@ -22,7 +22,7 @@ const DiscountServiceManager: React.FC = () => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectedServiceId, setSelectedServiceId] = useState<string | undefined>(undefined);
 
-  const { data, isLoading } = useService(
+  const { data, isLoading, refetch } = useService(
     languageId ?? '',
     typeOfCustomer,
     isAvailable ? 'true' : 'false',
@@ -33,6 +33,7 @@ const DiscountServiceManager: React.FC = () => {
   const { mutate: createDiscount, isPending } = useCreateServiceDiscount({
     onSuccess: () => {
       toast.success('Tạo giảm giá thành công');
+      refetch();
     },
     onError: () => {
       toast.error('Tạo giảm giá thất bại');
