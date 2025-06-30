@@ -1,4 +1,4 @@
-import React, { useEffect,useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { docApi } from '@/Api/docApi';
 import { toast } from 'react-toastify';
@@ -12,28 +12,28 @@ const EditUsers = () => {
   const [isActive, setIsActive] = useState(true);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (!userId) {
-      toast.error('Không tìm thấy ID người dùng!');
-      navigate('/users');
-      return;
-    }
+  // useEffect(() => {
+  //   if (!userId) {
+  //     toast.error('Không tìm thấy ID người dùng!');
+  //     navigate('/users');
+  //     return;
+  //   }
 
-    const fetchUser = async () => {
-      try {
-        setLoading(true);
-        const data = await docApi.GetUserById(userId);
-        setIsActive(data.is_Active ?? true);
-      } catch (error) {
-        console.error('Lỗi khi lấy user theo id:', error);
-        toast.error('Không tải được dữ liệu người dùng!');
-      } finally {
-        setLoading(false);
-      }
-    };
+  //   const fetchUser = async () => {
+  //     try {
+  //       setLoading(true);
+  //       const data = await docApi.GetUserById(userId);
+  //       setIsActive(data.is_Active ?? true);
+  //     } catch (error) {
+  //       console.error('Lỗi khi lấy user theo id:', error);
+  //       toast.error('Không tải được dữ liệu người dùng!');
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
 
-    fetchUser();
-  }, [userId, navigate]);
+  //   fetchUser();
+  // }, [userId, navigate]);
   
 
   const handleSubmit = async (e: React.FormEvent) => {

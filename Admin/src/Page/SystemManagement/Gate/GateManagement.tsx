@@ -174,8 +174,8 @@ const GateManagement: FC = () => {
 
   return (
     <div className="">
-      <div className="flex items-center justify-between ">
-        <h2 className="text-3xl font-bold tracking-tight ">Quản lý cổng</h2>
+      <div className="flex items-center justify-center w-full h-16">
+        <h1 className="text-2xl font-bold text-center text-gray-800">Quản lý cổng</h1>
       </div>
 
       {getAllGate.isLoading ? (

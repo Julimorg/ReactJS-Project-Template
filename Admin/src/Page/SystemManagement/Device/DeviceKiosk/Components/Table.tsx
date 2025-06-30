@@ -9,7 +9,7 @@ const TableKiosk = () => {
 
   return (
     <DeviceTable
-      title="Danh sách máy Kiosk"
+      title="Danh sách Kiosk"
       deviceData={kioskDevices}
       showActions
       onEdit={(device) => navigate(`/edit-kiosk/${device.id}`)}
