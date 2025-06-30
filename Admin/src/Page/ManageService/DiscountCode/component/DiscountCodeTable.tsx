@@ -264,6 +264,7 @@ const DiscountCodeTable: React.FC = () => {
           open={editModalVisible}
           loading={isUpdating || isCreating}
           initialValues={editInitialValues!}
+          title={selectedEditId ? 'Chỉnh sửa mã giảm giá' : 'Tạo mã giảm giá'}
           onCancel={() => {
             setEditModalVisible(false);
             setEditInitialValues(null);

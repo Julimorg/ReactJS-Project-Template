@@ -22,7 +22,6 @@ import SettingsPrinter from '@/Page/SystemManagement/Device/DevicePrinter/Compon
 import AddUsers from '@/Page/SystemManagement/Users/Components/AddUsers';
 import EditUsers from '@/Page/SystemManagement/Users/Components/EditUsers';
 
-import ManageService from '@/Page/ManageService/ManageService/ManageService';
 import CreateService from '@/Page/ManageService/Ticket/Components/CreateService';
 
 import EditProfile from '@/Page/EditProfile/EditProfile';
@@ -56,8 +55,6 @@ const DefaultRouter = () => {
         <Route path="/allservicediscount" element={<ServiceDiscount />} />
 
         <Route path="/discountcode" element={<DiscountCode />} />
-
-        <Route path="/manageCouponCodes" element={<ManageService />} />
 
         <Route path="/devicePos" element={<DevicePos />} />
         <Route path="/devicePrinter" element={<DevicePrinter />} />

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
@@ -32,6 +32,13 @@ const CreateService: React.FC = () => {
   });
 
   const [errors, setErrors] = useState<{ vi?: string; en?: string; language?: string }>({});
+
+  const selectedLangCode = useMemo(() => {
+    const selectedLang = languageData?.data.find((lang) => lang.id === selectedLangId);
+    return selectedLang?.code?.toLowerCase() || '';
+  }, [languageData, selectedLangId]);
+
+  const isVietnamese = selectedLangCode.startsWith('vi');
 
   const handleChangeVi = (e: React.ChangeEvent<any>) => {
     const { name, type, value, checked } = e.target;
@@ -70,12 +77,17 @@ const CreateService: React.FC = () => {
     e.preventDefault();
 
     const newErrors: typeof errors = {};
+
     if (!formVi.name || !formVi.type || !formVi.price || !formVi.description) {
       newErrors.vi = 'Vui lòng nhập đầy đủ thông tin tiếng Việt';
     }
-    if (!formEn.name || !formEn.type || !formEn.price || !formEn.description) {
-      newErrors.en = 'Vui lòng nhập đầy đủ thông tin tiếng Anh';
+
+    if (!isVietnamese) {
+      if (!formEn.name || !formEn.type || !formEn.price || !formEn.description) {
+        newErrors.en = 'Vui lòng nhập đầy đủ thông tin tiếng Anh';
+      }
     }
+
     if (!selectedLangId) {
       newErrors.language = 'Vui lòng chọn ngôn ngữ';
     }
@@ -96,10 +108,13 @@ const CreateService: React.FC = () => {
     }
 
     formData.append('language_id', selectedLangId);
-    formData.append('translate_name', formEn.name);
-    formData.append('translate_type', formEn.type);
-    formData.append('translate_description', formEn.description);
-    formData.append('translate_price', String(formEn.price));
+
+    if (!isVietnamese) {
+      formData.append('translate_name', formEn.name);
+      formData.append('translate_type', formEn.type);
+      formData.append('translate_description', formEn.description);
+      formData.append('translate_price', String(formEn.price));
+    }
 
     createServiceMutation.mutate(formData, {
       onSuccess: () => {
@@ -118,7 +133,7 @@ const CreateService: React.FC = () => {
     <form onSubmit={handleSubmit} className="max-w-4xl p-6 mx-auto bg-white rounded shadow">
       <h2 className="mb-6 text-2xl font-semibold text-center">Tạo dịch vụ mới</h2>
 
-      {/* Select Language */}
+      {/* Chọn ngôn ngữ */}
       <div className="mb-4">
         <label className="block mb-2 font-medium">Chọn ngôn ngữ gốc</label>
         <select
@@ -136,7 +151,7 @@ const CreateService: React.FC = () => {
         {errors.language && <p className="mt-1 text-sm text-red-600">{errors.language}</p>}
       </div>
 
-      {/* Chọn customer_type */}
+      {/* Đối tượng khách hàng */}
       <div className="mb-4">
         <label className="block mb-2 font-medium">Đối tượng khách hàng</label>
         <select
@@ -150,7 +165,8 @@ const CreateService: React.FC = () => {
         </select>
       </div>
 
-      <div className="grid grid-cols-2 gap-8">
+      {/* Form input */}
+      <div className={`grid gap-8 ${isVietnamese ? 'grid-cols-1' : 'grid-cols-2'}`}>
         <ServiceForm
           title="Tiếng Việt"
           formData={formVi}
@@ -159,15 +175,18 @@ const CreateService: React.FC = () => {
           error={errors.vi}
           isEnglish={false}
         />
-        <ServiceForm
-          title="Tiếng Anh"
-          formData={formEn}
-          onChange={handleChangeEn}
-          error={errors.en}
-          isEnglish={true}
-        />
+        {!isVietnamese && (
+          <ServiceForm
+            title="Tiếng Anh"
+            formData={formEn}
+            onChange={handleChangeEn}
+            error={errors.en}
+            isEnglish={true}
+          />
+        )}
       </div>
 
+      {/* Buttons */}
       <div className="flex justify-end mt-6">
         <button
           type="button"
