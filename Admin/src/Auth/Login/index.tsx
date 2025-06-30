@@ -45,7 +45,7 @@ const Login: React.FC = () => {
         onSuccess: () => {
           setLoading(false);
           toast.success(t('login.loginSuccess') || 'Đăng nhập thành công');
-          navigate('/dashboard');
+          navigate('/tickets');
         },
         onError: (error: any) => {
           setLoading(false);
