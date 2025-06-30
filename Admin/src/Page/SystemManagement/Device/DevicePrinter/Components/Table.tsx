@@ -9,7 +9,7 @@ const TablePrinter = () => {
 
   return (
     <DeviceTable
-      title="Danh sách máy Printer"
+      title="Danh sách máy in"
       deviceData={PrinterDevices}
       showActions
       onEdit={(device) => navigate(`/edit-printer/${device.id}`)}

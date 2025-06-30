@@ -74,7 +74,7 @@ export const EditDiscountCodeModal: React.FC<EditDiscountCodeModalProps> = ({
 
   return (
     <Modal
-      title="Chỉnh sửa mã giảm giá"
+      title="Thêm mã giảm giá"
       open={open}
       onOk={handleOk}
       onCancel={onCancel}

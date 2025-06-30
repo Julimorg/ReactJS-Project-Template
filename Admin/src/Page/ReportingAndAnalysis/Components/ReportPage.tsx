@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { DatePicker } from 'antd';
 import { FaDownload } from 'react-icons/fa';
-import TopCards from './TopCards';
+// import TopCards from './TopCards';
 import { useGetStatisticOption } from '../Hooks/useGetStatisticRevenue';
 import { toast } from 'react-toastify';
 import StatisticChartData from './StatisticChartData';
@@ -93,7 +93,7 @@ const ReportPage: React.FC = () => {
   return (
     <div className="min-h-screen p-6 space-y-6 bg-gray-50">
       {isPending && <Loading />}
-      <TopCards />
+      {/* <TopCards /> */}
       <div className="p-4 space-y-4 bg-white rounded shadow">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
