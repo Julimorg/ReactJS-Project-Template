@@ -49,7 +49,7 @@ const EditProfile: React.FC = () => {
   };
 
   const handleBack = () => {
-    navigate("/dashboard");
+    navigate("/tickets");
   };
 
   return (
@@ -71,10 +71,10 @@ const EditProfile: React.FC = () => {
         {/* User Info Section */}
         <div className="mb-8 p-5 rounded-xl bg-indigo-50 border border-indigo-100">
           <div className="flex flex-col gap-2 text-base text-gray-700">
-            <div>
+            {/* <div>
               <span className="font-semibold text-indigo-700">User ID:</span>{" "}
               <span>{user_id}</span>
-            </div>
+            </div> */}
             <div>
               <span className="font-semibold text-indigo-700">Tên người dùng:</span>{" "}
               <span>{userName}</span>

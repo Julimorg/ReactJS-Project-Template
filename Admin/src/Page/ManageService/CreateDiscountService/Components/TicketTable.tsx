@@ -107,7 +107,7 @@ const DiscountServiceManager: React.FC = () => {
           showAddButton={true}
           onAddicon={handleOpenModal}
           isDiscounted={isServiceDiscounted}
-          actionsColumnTitle="Thêm Khuyến Mại"
+          actionsColumnTitle="Thêm khuyến mãi"
           availabilityMap={availabilityMap}
           pagination={{
             current: page,

@@ -43,6 +43,14 @@ const Logo: React.FC = () => {
               </li>
               <li>
                 <button
+                  onClick={() => navigate("/change-password")}
+                  className="w-full text-left px-6 py-3 text-sm hover:bg-gray-100 rounded-b-xl text-red-600"
+                >
+                  Đổi mật khẩu
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={handleLogout}
                   className="w-full text-left px-6 py-3 text-sm hover:bg-gray-100 rounded-b-xl text-red-600"
                 >
