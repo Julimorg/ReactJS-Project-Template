@@ -122,11 +122,22 @@ createServiceDiscount:async(body:CreateDiscountService):Promise<DiscountServiceR
  },
 
 
+<<<<<<< HEAD
   /*--------------------------------------Get User By ID--------------------------------------------------------------- */
   GetUserById: async (id: string) => {
     const res = await axiosClient.get(`/user/${id}`);
     return res.data;
   },
+=======
+//   /*--------------------------------------Get User By ID--------------------------------------------------------------- */
+// GetUserById: async (id: string) => {
+//   const allUsers = await axiosClient.get('/user/all');
+//   const foundUser = allUsers.data.data.find((user: any) => user.id === id);
+//   if (!foundUser) throw new Error('User not found');
+//   return foundUser;
+// }
+// ,
+>>>>>>> Nam
   /*--------------------------------------Change Password--------------------------------------------------------------- */
   ChangePassword: async (payload: ChangePasswordPayload) => {
     const url = '/account/change-password';

@@ -1,17 +1,20 @@
 import { useState } from 'react';
 import { docApi } from '@/Api/docApi';
 import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router-dom';
 
 const ChangeInformation = () => {
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const handleCancel = () => {
     setOldPassword('');
     setNewPassword('');
     setConfirmPassword('');
+    navigate('/tickets');
   };
 
   const handleSave = async () => {
