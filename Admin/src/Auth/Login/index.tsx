@@ -30,7 +30,7 @@ const Login: React.FC = () => {
 
     if (matchedLang) {
       setLanguageId(matchedLang.id);
-      console.log('Đã lưu languageId :', matchedLang.id);
+      // console.log('Đã lưu languageId :', matchedLang.id);
     }
   }, [languageData, i18n.language, setLanguageId]);
 

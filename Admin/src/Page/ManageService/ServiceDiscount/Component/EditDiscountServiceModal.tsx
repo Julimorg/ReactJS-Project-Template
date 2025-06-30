@@ -80,11 +80,20 @@ const EditDiscountServiceModal: React.FC<EditDiscountServiceModalProps> = ({
           label="Giảm giá (%)"
           rules={[
             {
+              required: true,
+              message: 'Vui lòng nhập giảm giá',
+            },
+            {
               type: 'number',
               min: 0,
               max: 100,
-              required: true,
               message: 'Nhập từ 0 đến 100%',
+            },
+            {
+              validator: (_, value) =>
+                value === undefined || Number.isInteger(value)
+                  ? Promise.resolve()
+                  : Promise.reject(new Error('Chỉ được nhập số nguyên')),
             },
           ]}
         >
