@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Button, Empty, Space, Table } from 'antd';
-import { EditOutlined } from '@ant-design/icons';
+import { EyeOutlined } from '@ant-design/icons';
 import type { TableProps } from 'antd';
 import { useNavigate } from 'react-router-dom';
 import { ResSearchTicker } from '@/Interface/TSearchTicket';
@@ -100,9 +100,12 @@ export const DataContainer: React.FC<DataContainerProps> = ({ data, isLoading })
         <Space size="middle">
           <Button
             type="link"
-            icon={<EditOutlined />}
+            icon={<EyeOutlined />}
+            title="Xem chi tiết"
             onClick={() => handleViewDetail(record.cart_id)}
-          />
+          >
+            Xem chi tiết
+          </Button>
         </Space>
       ),
     },
