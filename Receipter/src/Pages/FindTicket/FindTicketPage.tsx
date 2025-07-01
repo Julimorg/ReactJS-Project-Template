@@ -13,10 +13,10 @@ import Loading from '@/Components/Loading';
 // import 'react-simple-keyboard/build/css/index.css';
 
 const FindTicket: React.FC = () => {
-  //? --- parameter declared ---
+
   const location = useLocation();
   const navigate = useNavigate();
-  //? --- React Hook declared ---
+
   const [isSearched, setIsSearched] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const [error, setIsError] = useState(false);
@@ -24,7 +24,7 @@ const FindTicket: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { mutate, data } = useSearchTicket();
 
-  //? --- Logic Function Declared
+
   const handleSearch = () => {
     if (searchValue.trim() === '') {
       setIsError(true);
