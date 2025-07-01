@@ -61,7 +61,7 @@ const Sidebar = () => {
 
             <NavLink to="/createservicediscount" className={menuItemClass}>
               <TagOutlined />
-              Dịch vụ khuyến mãi
+              Áp dụng khuyến mãi
             </NavLink>
             <NavLink to="/allservicediscount" className={menuItemClass}>
               <TagOutlined />
