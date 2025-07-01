@@ -104,15 +104,29 @@ export const EditDiscountCodeModal: React.FC<EditDiscountCodeModalProps> = ({
         <Form.Item
           label="Phần trăm giảm"
           name="value_percentage"
-          rules={[{ required: true, message: 'Vui lòng nhập phần trăm giảm' }]}
+          rules={[
+            { required: true, message: 'Vui lòng nhập phần trăm giảm' },
+            {
+              validator: (_, value) =>
+                value > 0 ? Promise.resolve() : Promise.reject(new Error('% giảm  phải lớn hơn 0')),
+            },
+          ]}
         >
-          <InputNumber min={0} max={100} addonAfter="%" style={{ width: '100%' }} />
+          <InputNumber min={1} max={100} addonAfter="%" style={{ width: '100%' }} />
         </Form.Item>
 
         <Form.Item
           label="Tổng số lượng"
           name="total"
-          rules={[{ required: true, message: 'Vui lòng nhập tổng số lượng' }]}
+          rules={[
+            { required: true, message: 'Vui lòng nhập tổng số lượng' },
+            {
+              validator: (_, value) =>
+                value > 0
+                  ? Promise.resolve()
+                  : Promise.reject(new Error('Tổng số lượng phải lớn hơn 0')),
+            },
+          ]}
         >
           <InputNumber min={0} style={{ width: '100%' }} />
         </Form.Item>
