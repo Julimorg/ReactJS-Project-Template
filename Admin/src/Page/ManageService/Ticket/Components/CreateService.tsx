@@ -135,7 +135,7 @@ const CreateService: React.FC = () => {
 
       {/* Chọn ngôn ngữ */}
       <div className="mb-4">
-        <label className="block mb-2 font-medium">Chọn ngôn ngữ gốc</label>
+        <label className="block mb-2 font-medium">Chọn ngôn ngữ </label>
         <select
           className="w-full p-2 border rounded"
           value={selectedLangId}

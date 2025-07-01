@@ -106,7 +106,11 @@ const DiscountTableData = ({ data, isLoading, onRefresh }: DiscountTableProps) =
       dataIndex: 'start_date',
       key: 'start_date',
       render: (date) => (date ? new Date(date).toLocaleDateString('vi-VN') : 'N/A'),
+      sorter: (a, b) => new Date(a.start_date).getTime() - new Date(b.start_date).getTime(),
+      defaultSortOrder: 'descend',
+      sortDirections: ['descend', 'ascend'],
     },
+
     {
       title: 'Ngày kết thúc',
       dataIndex: 'end_date',
