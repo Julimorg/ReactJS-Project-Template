@@ -65,7 +65,7 @@ const Sidebar = () => {
             </NavLink>
             <NavLink to="/allservicediscount" className={menuItemClass}>
               <TagOutlined />
-              Dịch vụ đang giảm giá
+              Dịch vụ đang khuyến mãi
             </NavLink>
 
             <NavLink to="/discountcode" className={menuItemClass}>
@@ -135,6 +135,12 @@ const Sidebar = () => {
         <NavLink to="/reportingAndAnalysis" className={menuItemClass}>
           <BarChartOutlined />
           Báo cáo & Thống kê
+        </NavLink>
+      </div>
+      <div className="mt-4">
+        <NavLink to="/reportingAndAnalysis" className={menuItemClass}>
+          <BarChartOutlined />
+          Quản lý phân quyền
         </NavLink>
       </div>
       <div className="mt-4">

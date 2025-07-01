@@ -48,8 +48,7 @@ const EditProfile: React.FC = () => {
   };
 
   const handleBack = () => {
-    navigate("/tickets");
-
+    navigate('/tickets');
   };
 
   return (
@@ -90,7 +89,7 @@ const EditProfile: React.FC = () => {
             className={`w-full py-4 mt-3 rounded-xl border-2 outline-none text-lg transition ${
               errors.fullName ? 'border-red-500' : 'border-slate-300'
             }`}
-            placeholder="Nhập họ và tên ..."
+            placeholder="    Nhập họ và tên ..."
           />
           {errors.fullName && <div className="mt-2 text-base text-red-500">{errors.fullName}</div>}
         </div>
@@ -103,7 +102,7 @@ const EditProfile: React.FC = () => {
             className={`w-full py-4 mt-3 rounded-xl border-2 outline-none text-lg transition ${
               errors.email ? 'border-red-500' : 'border-slate-300'
             }`}
-            placeholder="Nhập email ..."
+            placeholder="   Nhập email ..."
           />
           {errors.email && <div className="mt-2 text-base text-red-500">{errors.email}</div>}
         </div>

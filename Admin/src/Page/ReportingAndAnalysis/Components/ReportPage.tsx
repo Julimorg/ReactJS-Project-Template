@@ -153,7 +153,8 @@ const ReportPage: React.FC = () => {
             <FaDownload /> Xuất file Excel
           </button>
         </div>
-        {error && <p className="text-red-500">Lỗi: {error.message}</p>}
+        {error && <p className="text-red-500">Lỗi: {error.response?.data?.detail}</p>}
+
         {viewMode === 'table' ? (
           <StatisticTableData dataSource={data} isLoading={isLoading} />
         ) : (
