@@ -60,7 +60,7 @@ const Login: React.FC = () => {
     <>
       {loading && <Loading />}
 
-      <div className="relative flex items-center justify-center min-h-screen bg-loginbg">
+      <div className="relative flex items-center justify-center min-h-screen  bg-loginbg">
         <div className="absolute flex items-center space-x-4 top-10">
           <div className="flex items-center justify-center w-12 h-12 bg-black rounded-lg">
             <span className="text-3xl font-bold text-pink-100">Z</span>
@@ -89,25 +89,26 @@ const Login: React.FC = () => {
           </Option>
         </Icons.Select>
 
-        <div className="w-full max-w-md p-8 bg-white shadow-md rounded-xl">
-          <h2 className="text-2xl font-bold text-center text-gray-800">{t('login.title')}</h2>
+        <div className=" max-w-[40rem] w-full p-8 bg-white shadow-md h-[40rem] rounded-xl">
+          <h2 className="text-[45px] font-bold text-center text-gray-800">{t('login.title')}</h2>
           <p className="mb-6 text-sm text-center text-gray-500">{t('login.description')}</p>
 
-          <Icons.Form layout="vertical" onFinish={onFinish}>
+          <Icons.Form layout="vertical" onFinish={onFinish} className='mb-20'>
             <Icons.Form.Item
               label={t('login.username')}
               name="username"
               rules={[{ required: true, message: t('login.usernamePlaceholder') }]}
             >
-              <Icons.Input placeholder={t('login.usernamePlaceholder')} />
+              <Icons.Input placeholder={t('login.usernamePlaceholder')}  className="h-16 text-lg px-4"/>
             </Icons.Form.Item>
 
             <Icons.Form.Item
               label={t('login.password')}
               name="password"
               rules={[{ required: true, message: t('login.passwordPlaceholder') }]}
+              className='mb-[4rem]'
             >
-              <Icons.Input.Password placeholder={t('login.passwordPlaceholder')} />
+              <Icons.Input.Password placeholder={t('login.passwordPlaceholder')} className="h-16 text-lg px-4" />
             </Icons.Form.Item>
 
             <Icons.Form.Item>
@@ -115,7 +116,7 @@ const Login: React.FC = () => {
                 type="primary"
                 htmlType="submit"
                 loading={loading}
-                className="w-full bg-green-600 hover:bg-green-700"
+                className="w-full bg-green-600 hover:bg-green-700 h-16 text-lg px-4"
               >
                 {t('login.loginButton')}
               </Icons.Button>

@@ -41,7 +41,7 @@ const Navbar: React.FC = () => {
 
   const menuItems = [
     { key: 'dashboard', label: 'Hướng dẫn', to: '/dashboard' },
-    { key: 'ticket', label: 'Vé', to: '/ticket' },
+    { key: 'ticket', label: 'Bán Vé', to: '/ticket' },
     { key: 'find-ticket', label: 'Tìm Kiếm', to: '/find-ticket' },
     { key: 'shift', label: 'Ca làm việc', to: '/shift' },
 
@@ -63,7 +63,7 @@ const Navbar: React.FC = () => {
             <Link
               key={key}
               to={to}
-              className={`px-4 py-2 rounded-md text-white text-lg transition-colors duration-300 ${
+              className={`px-4 py-2 rounded-md text-white text-[25px] mr-10 ml-10 transition-colors duration-300 ${
                 selectedKey === key ? 'bg-white/25 font-semibold' : 'hover:bg-white/10'
               }`}
             >
