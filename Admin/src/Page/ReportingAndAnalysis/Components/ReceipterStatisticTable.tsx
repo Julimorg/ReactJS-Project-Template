@@ -8,12 +8,12 @@ interface DataType {
   receipter_name: string;
   total_order: number;
   total_revenue: number;
-  momo: string; 
+  momo: string;
   cash: string;
 }
 
 interface ReceipterStatisticTableDataProps {
-  dataSource?: { data: ReceipterStatisticResponse } ; 
+  dataSource?: { data: ReceipterStatisticResponse };
   isLoading?: boolean;
 }
 
@@ -26,8 +26,8 @@ const ReceipterStatisticTable: React.FC<ReceipterStatisticTableDataProps> = ({ d
       receipter_name,
       total_order: data?.total_order ? parseInt(data.total_order, 10) : 0,
       total_revenue: data?.total_revenue ?? 0,
-      cash: data?.cash != null ? `${data.cash.toLocaleString('vi-VN')} VND` : '0 VND',
-      momo: data?.momo != null ? `${data.momo.toLocaleString('vi-VN')} VND` : '0 VND',
+      cash: data?.cash != null ? `${data.cash.toLocaleString('vi-VN')} ` : '0 ',
+      momo: data?.momo != null ? `${data.momo.toLocaleString('vi-VN')}` : '0 ',
     }));
   };
 
@@ -46,13 +46,7 @@ const ReceipterStatisticTable: React.FC<ReceipterStatisticTableDataProps> = ({ d
       key: 'total_order',
       sorter: (a, b) => a.total_order - b.total_order,
     },
-    {
-      title: 'Tổng Doanh thu',
-      dataIndex: 'total_revenue',
-      key: 'total_revenue',
-      sorter: (a, b) => a.total_revenue - b.total_revenue,
-      render: (value: number) => `${value.toLocaleString('vi-VN')} VND`, // Định dạng tiền tệ
-    },
+
     {
       title: 'Tiền mặt',
       dataIndex: 'cash',
@@ -64,6 +58,13 @@ const ReceipterStatisticTable: React.FC<ReceipterStatisticTableDataProps> = ({ d
       dataIndex: 'momo',
       key: 'momo',
       sorter: (a, b) => parseFloat(a.momo.replace(/[^\d]/g, '')) - parseFloat(b.momo.replace(/[^\d]/g, '')),
+    },
+    {
+      title: 'Tổng Doanh thu',
+      dataIndex: 'total_revenue',
+      key: 'total_revenue',
+      sorter: (a, b) => a.total_revenue - b.total_revenue,
+      render: (value: number) => `${value.toLocaleString('vi-VN')} VND`,
     },
   ];
 
