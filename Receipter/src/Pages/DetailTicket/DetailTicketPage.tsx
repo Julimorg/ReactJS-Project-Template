@@ -123,14 +123,14 @@ const DetailTicketPage: React.FC = () => {
             }
           >
             <Descriptions column={1} bordered>
-              <Descriptions.Item label="Tên">{ticketDetails.userName}</Descriptions.Item>
+              <Descriptions.Item label="Họ và Tên">{ticketDetails.userName}</Descriptions.Item>
               <Descriptions.Item label="Số điện thoại">{ticketDetails.phoneNum}</Descriptions.Item>
               <Descriptions.Item label="Email">{ticketDetails.email}</Descriptions.Item>
               <Descriptions.Item label="Ngày giờ">{ticketDetails.dateTime}</Descriptions.Item>
               <Descriptions.Item label="Phương thức thanh toán">
                 {ticketDetails.checkout}
               </Descriptions.Item>
-              <Descriptions.Item label="Nhân viên">{ticketDetails.cashier}</Descriptions.Item>
+              {/* <Descriptions.Item label="Nhân viên">{ticketDetails.cashier}</Descriptions.Item> */}
             </Descriptions>
           </Card>
         </div>

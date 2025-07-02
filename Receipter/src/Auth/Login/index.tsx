@@ -7,6 +7,7 @@ import Loading from '@/Components/Loading/index';
 import { useLogin } from '@/Auth/Login/Hook/useLogin';
 import { useLanguage } from './Hook/usegetLanguage';
 import { useAuthStore } from '@/Store/auth';
+import { ClassNames } from '@emotion/react';
 
 const Login: React.FC = () => {
   const [loading, setLoading] = useState(false);
@@ -93,20 +94,21 @@ const Login: React.FC = () => {
           <h2 className="text-[45px] font-bold text-center text-gray-800">{t('login.title')}</h2>
           <p className="mb-6 text-sm text-center text-gray-500">{t('login.description')}</p>
 
-          <Icons.Form layout="vertical" onFinish={onFinish} className='mb-20'>
+          <Icons.Form layout="vertical" onFinish={onFinish} className='mb-20 '>
             <Icons.Form.Item
-              label={t('login.username')}
+              label={<span style={{ fontSize: '18px', fontWeight: 600, color: '#4b5563' }}>{t('login.username')}</span>}
               name="username"
+            
               rules={[{ required: true, message: t('login.usernamePlaceholder') }]}
             >
               <Icons.Input placeholder={t('login.usernamePlaceholder')}  className="h-16 text-lg px-4"/>
             </Icons.Form.Item>
 
             <Icons.Form.Item
-              label={t('login.password')}
+              label={<span style={{ fontSize: '18px', fontWeight: 600, color: '#4b5563' }}>{t('login.password')}</span>}
               name="password"
               rules={[{ required: true, message: t('login.passwordPlaceholder') }]}
-              className='mb-[4rem]'
+              className='mb-[3rem]'
             >
               <Icons.Input.Password placeholder={t('login.passwordPlaceholder')} className="h-16 text-lg px-4" />
             </Icons.Form.Item>

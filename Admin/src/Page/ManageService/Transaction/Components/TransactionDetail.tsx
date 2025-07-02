@@ -4,7 +4,7 @@ import { ArrowLeftOutlined } from '@ant-design/icons';
 import { useGetTicketDetail } from '../Hooks/useGetTicketDetail';
 import type { ColumnsType } from 'antd/es/table';
 import { formatCurrency, formatToVietnamTime } from '@/Utils';
-import { useAuthStore } from '@/Store/auth';
+// import { useAuthStore } from '@/Store/auth';
 import type { TransactionDetailResponseData } from '@/Interface/TTransactionDetail';
 
 const { Title, Text } = Typography;
@@ -13,7 +13,7 @@ const TransactionDetail: React.FC = () => {
   const navigate = useNavigate();
   const { cart_id } = useParams<{ cart_id: string }>();
   const { data: ticket, isLoading, error } = useGetTicketDetail(cart_id);
-  const userName = useAuthStore((state) => state.userName);
+  // const userName = useAuthStore((state) => state.userName);
 
   //   console.log('cartId:', cart_id);
   //   console.log('ticket:', ticket);
@@ -140,7 +140,7 @@ const TransactionDetail: React.FC = () => {
             <Descriptions.Item label="Phương thức thanh toán">
               {displayPaymentMethod(ticket.method)}
             </Descriptions.Item>
-            <Descriptions.Item label="Nhân viên">{userName || 'N/A'}</Descriptions.Item>
+            {/* <Descriptions.Item label="Nhân viên">{userName || 'N/A'}</Descriptions.Item> */}
           </Descriptions>
         </Card>
         <Card

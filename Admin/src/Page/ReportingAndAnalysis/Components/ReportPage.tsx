@@ -50,6 +50,9 @@ const ReportPage: React.FC = () => {
       toast.error('Ngày kết thúc phải lớn hơn hoặc bằng ngày bắt đầu');
       return;
     }
+    if( error?.response?.status == 400) {
+      toast.error("Không có dữ liệu của vé trong thời gian này !");
+    }
     setFetchData(true);
     refetch().then(() => {
       console.log('API Data:', data);
@@ -153,7 +156,7 @@ const ReportPage: React.FC = () => {
             <FaDownload /> Xuất file Excel
           </button>
         </div>
-        {error && <p className="text-red-500">Lỗi: {error.message}</p>}
+        {/* {error && <p className="text-red-500">Lỗi: {error.message}</p>} */}
         {viewMode === 'table' ? (
           <StatisticTableData dataSource={data} isLoading={isLoading} />
         ) : (
