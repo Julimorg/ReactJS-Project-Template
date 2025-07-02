@@ -18,16 +18,16 @@ interface StatisticTableDataProps {
 }
 
 const StatisticTableData: React.FC<StatisticTableDataProps> = ({ dataSource, isLoading }) => {
- 
+
   const transformData = (apiData: StatisticResponse): DataType[] => {
     return Object.entries(apiData).map(([service_name, data], index) => ({
       key: `${index}`,
       service_name,
       ticketsSold: data.quantity,
       revenue: `${data.price.toLocaleString('vi-VN')} VND`,
-      cash: `${data.cash.toLocaleString('vi-VN')} VND`,
-      momo: `${data.momo.toLocaleString('vi-VN')} VND`,
-    })); 
+      cash: `${data.cash.toLocaleString('vi-VN')} `,
+      momo: `${data.momo.toLocaleString('vi-VN')} `,
+    }));
   };
 
   const tableData = dataSource && Object.keys(dataSource).length > 0 ? transformData(dataSource) : [];
@@ -45,13 +45,7 @@ const StatisticTableData: React.FC<StatisticTableDataProps> = ({ dataSource, isL
       key: 'ticketsSold',
       sorter: (a, b) => a.ticketsSold - b.ticketsSold,
     },
-    {
-      title: 'Doanh thu',
-      dataIndex: 'revenue',
-      key: 'revenue',
-      sorter: (a, b) =>
-        parseFloat(a.revenue.replace(/[^\d]/g, '')) - parseFloat(b.revenue.replace(/[^\d]/g, '')),
-    },
+
     {
       title: 'Tiền mặt',
       dataIndex: 'cash',
@@ -65,6 +59,13 @@ const StatisticTableData: React.FC<StatisticTableDataProps> = ({ dataSource, isL
       key: 'momo',
       sorter: (a, b) =>
         parseFloat(a.momo.replace(/[^\d]/g, '')) - parseFloat(b.momo.replace(/[^\d]/g, '')),
+    },
+    {
+      title: 'Doanh thu',
+      dataIndex: 'revenue',
+      key: 'revenue',
+      sorter: (a, b) =>
+        parseFloat(a.revenue.replace(/[^\d]/g, '')) - parseFloat(b.revenue.replace(/[^\d]/g, '')),
     },
   ];
 
