@@ -1,5 +1,5 @@
 import Header from '@/Components/Header/Header';
-import ReportPage from './Components/ReportPage';
+import ReportPage from './ReportPage';
 
 const Analytics = () => {
   return (
