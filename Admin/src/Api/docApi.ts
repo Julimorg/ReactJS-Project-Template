@@ -13,7 +13,7 @@ import type { LanguageResponse } from '@/Interface/TLanguage';
 import type { EditDiscountService, DiscountServiceRs,CreateDiscountService, GetDiscountServiceResponse } from '@/Interface/TDiscountService';
 import type { ChangePasswordPayload } from '@/Interface/ChangePassword';
 import type { EditUserRequest } from '@/Interface/TEditUser';
-import type { StatisticRequestExportExelFile, StatisticResponse } from '@/Interface/TRevenue';
+import type {  ReceipterStatisticResponseData, StatisticRequestExportExelFile, StatisticResponse } from '@/Interface/TRevenue';
 import type { SearchResponse } from '@/Interface/TSearchTicket';
 import type { TransactionDetailResponse } from '@/Interface/TTransactionDetail';
 import type { CodeRemoveRs, DiscountCodeRs, DiscountCodeUpdate } from '@/Interface/TDiscountCode';
@@ -213,6 +213,13 @@ createDiscountCode: async(body:DiscountCodeUpdate):Promise<CodeRemoveRs>=>{
 exportExelFile: async(body: StatisticRequestExportExelFile): Promise<Blob> => {
   const url = 'excel/export';
   const res = await axiosClient.post(url, body, {responseType: "blob"});
+  return res.data;
+},
+
+/*-------------------------------------- Receipter Statistic Module --------------------------------------------------------------- */
+GetReceipterStatistic: async(start_date: string, end_date: string): Promise<ReceipterStatisticResponseData> => {
+  const url = `statistic/over-all?from=${start_date}&to=${end_date}`;
+  const res = await axiosClient.get(url);
   return res.data;
 },
 
