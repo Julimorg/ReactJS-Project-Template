@@ -32,6 +32,7 @@ import ServiceDiscount from '@/Page/ManageService/ServiceDiscount/ServiceDiscoun
 import DiscountCode from '@/Page/ManageService/DiscountCode/DiscountCode';
 import GateManagement from '@/Page/SystemManagement/Gate/GateManagement';
 import ChangePassword from '@/Page/SystemSettings/Components/ChangePassword';
+import MomoPage from '@/Page/MomoManagement/MomoPage';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -82,6 +83,8 @@ const DefaultRouter = () => {
         <Route path="/settings-printer" element={<SettingsPrinter />} />
         <Route path="/add-users" element={<AddUsers />} />
         <Route path="/settings-users" element={<EditUsers />} />
+        <Route path="/momo" element={<MomoPage />} />
+
         <Route path="/change-password" element={<ChangePassword />} />
       </Route>
     </Routes>

@@ -17,6 +17,7 @@ import type { StatisticRequestExportExelFile, StatisticResponse } from '@/Interf
 import type { SearchResponse } from '@/Interface/TSearchTicket';
 import type { TransactionDetailResponse } from '@/Interface/TTransactionDetail';
 import type { CodeRemoveRs, DiscountCodeRs, DiscountCodeUpdate } from '@/Interface/TDiscountCode';
+import type { MomoResponse } from '@/Interface/TMomo';
 
 export const docApi = {
   Login: async (body: Login): Promise<LoginResponseTokenData> => {
@@ -213,6 +214,15 @@ exportExelFile: async(body: StatisticRequestExportExelFile): Promise<Blob> => {
   const url = 'excel/export';
   const res = await axiosClient.post(url, body, {responseType: "blob"});
   return res.data;
+},
+
+/*--------------------------------------Get Momo Module--------------------------------------------------------------- */
+
+GetMomo: async(): Promise<MomoResponse> => {
+  const url = '/momo';
+  const res = await axiosClient.get(url);
+  return res.data;
 }
+
 
 };
