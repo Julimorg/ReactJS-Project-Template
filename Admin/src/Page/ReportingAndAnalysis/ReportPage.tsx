@@ -9,8 +9,9 @@ import StatisticTableData from './Components/StasticticTableData';
 import ReceipterStatisticTable from './Components/ReceipterStatisticTable';
 import { useExportExcel } from './Hooks/useExcelExporter';
 import Loading from '@/Components/Loading';
-import type { StatisticResponse } from '@/Interface/TRevenue';
+import type { ReceipterStatisticResponseData, StatisticResponse } from '@/Interface/TRevenue';
 import ReceipterStatisticChartData from './Components/ReceipterStatisticChartData';
+import { useExportReceipterExcel } from './Hooks/useReceipterExcelExporter';
 
 const ReportPage: React.FC = () => {
   const [startDate, setStartDate] = useState<string>('');
@@ -39,6 +40,24 @@ const ReportPage: React.FC = () => {
   });
 
   const { mutate, isPending } = useExportExcel({
+    onSuccess: (blob, variables) => {
+      const url = window.URL.createObjectURL(new Blob([blob]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `Report_${variables.fromDate}_to_${variables.toDate}.xlsx`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+
+      toast.success('Export File Excel thành công');
+    },
+    onError: (error) => {
+      const errorMessage = error.response?.data?.message || 'Không thể xuất file Excel';
+      toast.error(errorMessage);
+    },
+  });
+  const { mutate: exportReceipter, isPending: Pending } = useExportReceipterExcel({
     onSuccess: (blob, variables) => {
       const url = window.URL.createObjectURL(new Blob([blob]));
       const link = document.createElement('a');
@@ -101,23 +120,35 @@ const ReportPage: React.FC = () => {
   };
 
   const handleExportExcel = () => {
-    const currentData = showStatisticData ? revenueData : receipterData;
-    if (!currentData || Object.keys(currentData).length === 0) {
+    if (!revenueData || Object.keys(revenueData).length === 0) {
       toast.error('Không có dữ liệu để xuất');
       return;
     }
 
-    const requestBody: StatisticResponse = currentData;
+    // const requestBody: StatisticResponse = revenueData;
     mutate({
       fromDate: startDate,
       toDate: endDate,
-      data: requestBody,
+    });
+  };
+
+  const handleExportReceipterExcel = () => {
+    if (!receipterData || Object.keys(receipterData).length === 0) {
+      toast.error('Không có dữ liệu để xuất');
+      return;
+    }
+
+    // const requestBody: ReceipterStatisticResponseData = receipterData;
+    exportReceipter({
+      fromDate: startDate,
+      toDate: endDate,
     });
   };
 
   return (
     <div className="min-h-screen p-6 space-y-6 bg-gray-50">
       {isPending && <Loading />}
+      {Pending && <Loading />}
       <div className="p-4 space-y-4 bg-white rounded shadow">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
@@ -216,7 +247,7 @@ const ReportPage: React.FC = () => {
             <span className="text-xl font-bold">Doanh Thu Theo Thu Ngân</span>
             <button
               className="flex items-center gap-2 px-4 py-2 border rounded hover:bg-gray-100"
-              onClick={handleExportExcel}
+              onClick={handleExportReceipterExcel}
             >
               <FaDownload /> Xuất file Excel
             </button>

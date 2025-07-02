@@ -13,7 +13,7 @@ import type { LanguageResponse } from '@/Interface/TLanguage';
 import type { EditDiscountService, DiscountServiceRs,CreateDiscountService, GetDiscountServiceResponse } from '@/Interface/TDiscountService';
 import type { ChangePasswordPayload } from '@/Interface/ChangePassword';
 import type { EditUserRequest } from '@/Interface/TEditUser';
-import type {  ReceipterStatisticResponseData, StatisticRequestExportExelFile, StatisticResponse } from '@/Interface/TRevenue';
+import type {  ReceipterRequestExportExeilFile, ReceipterStatisticResponseData, StatisticRequestExportExelFile, StatisticResponse } from '@/Interface/TRevenue';
 import type { SearchResponse } from '@/Interface/TSearchTicket';
 import type { TransactionDetailResponse } from '@/Interface/TTransactionDetail';
 import type { CodeRemoveRs, DiscountCodeRs, DiscountCodeUpdate } from '@/Interface/TDiscountCode';
@@ -208,9 +208,9 @@ createDiscountCode: async(body:DiscountCodeUpdate):Promise<CodeRemoveRs>=>{
   return res.data
 },
 
-/*--------------------------------------Export Exel File Module--------------------------------------------------------------- */
+/*--------------------------------------Export Exel File Revenue Statistic Module--------------------------------------------------------------- */
 
-exportExelFile: async(body: StatisticRequestExportExelFile): Promise<Blob> => {
+ExportRevenueExcelFile: async(body: StatisticRequestExportExelFile): Promise<Blob> => {
   const url = 'excel/export';
   const res = await axiosClient.post(url, body, {responseType: "blob"});
   return res.data;
@@ -222,7 +222,12 @@ GetReceipterStatistic: async(start_date: string, end_date: string): Promise<Rece
   const res = await axiosClient.get(url);
   return res.data;
 },
-
+/*-------------------------------------- Export Exel File Receipter Statistic Module --------------------------------------------------------------- */
+ExportReceipterStatisticExcelFile: async(body: ReceipterRequestExportExeilFile): Promise<Blob> => {
+  const url = `excel/export-receipter`;
+  const res = await axiosClient.post(url, body, {responseType: "blob"});
+  return res.data;
+},
 /*--------------------------------------Get Momo Module--------------------------------------------------------------- */
 
 GetMomo: async(): Promise<MomoResponse> => {
