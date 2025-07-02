@@ -124,7 +124,33 @@ const Sidebar = () => {
           </div>
         )}
       </div>
+      <div className="mt-4">
+        <button
+          onClick={() => toggleMenu('edit-system')}
+          className="flex items-center justify-between w-full px-4 py-2 font-medium text-gray-700 rounded-lg hover:bg-gray-100"
+        >
+          <span className="flex items-center gap-2">
+            <SettingOutlined />
+            Cài đặt hệ thống
+          </span>
+          <span>{openMenu === 'edit-system' ? '▲' : '▼'}</span>
+        </button>
 
+        {openMenu === 'edit-system' && (
+          <div className="py-2 pl-8 space-y-2">
+            <NavLink to="/momo" className={menuItemClass}>
+              <CreditCardOutlined />
+              Quản Lý Momo
+            </NavLink>
+          </div>
+        )}
+      </div>
+      {/* <div className="mt-4">
+        <NavLink to="/settings" className={menuItemClass}>
+          <SettingOutlined />
+          Cài đặt hệ thống
+        </NavLink>
+      </div> */}
       <div className="mt-4">
         <NavLink to="/manage-gate" className={menuItemClass}>
           <BarChartOutlined />
@@ -135,12 +161,6 @@ const Sidebar = () => {
         <NavLink to="/reportingAndAnalysis" className={menuItemClass}>
           <BarChartOutlined />
           Báo cáo & Thống kê
-        </NavLink>
-      </div>
-      <div className="mt-4">
-        <NavLink to="/settings" className={menuItemClass}>
-          <SettingOutlined />
-          Cài đặt hệ thống
         </NavLink>
       </div>
     </aside>

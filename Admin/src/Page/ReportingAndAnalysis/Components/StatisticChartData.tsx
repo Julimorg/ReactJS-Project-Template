@@ -31,7 +31,7 @@ interface StatisticChartProps {
 }
 
 const StatisticChartData: React.FC<StatisticChartProps> = ({ dataSource, isLoading }) => {
-  // Chuyển object thành mảng để sử dụng trong biểu đồ
+
   const processedData: ProcessedData[] = Object.entries(dataSource).map(([service_name, details]) => ({
     service_name,
     quantity: details.quantity,

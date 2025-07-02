@@ -32,6 +32,8 @@ import ServiceDiscount from '@/Page/ManageService/ServiceDiscount/ServiceDiscoun
 import DiscountCode from '@/Page/ManageService/DiscountCode/DiscountCode';
 import GateManagement from '@/Page/SystemManagement/Gate/GateManagement';
 import ChangePassword from '@/Page/SystemSettings/Components/ChangePassword';
+import MomoPage from '@/Page/MomoManagement/MomoPage';
+import GateDetail from '@/Page/SystemManagement/Gate/Components/GateDetail';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -74,14 +76,16 @@ const DefaultRouter = () => {
         <Route path="/manageTransaction" element={<Transaction />} />
 
         <Route path="/transaction-detail/:cart_id" element={<TransactionDetail />} />
-        <Route path="/manage-gate" element={<GateManagement />} />
 
+        <Route path="/manage-gate" element={<GateManagement />}/>
+        <Route path="/gate-detail/:id" element={<GateDetail />} />
         <Route path="/settings-pos" element={<SettingsPos />} />
         <Route path="/settings-kiosk" element={<SettingsKiosk />} />
         <Route path="/settings-scan" element={<SettingsScan />} />
         <Route path="/settings-printer" element={<SettingsPrinter />} />
         <Route path="/add-users" element={<AddUsers />} />
         <Route path="/settings-users" element={<EditUsers />} />
+        <Route path="/momo" element={<MomoPage />} />
         <Route path="/change-password" element={<ChangePassword />} />
       </Route>
     </Routes>

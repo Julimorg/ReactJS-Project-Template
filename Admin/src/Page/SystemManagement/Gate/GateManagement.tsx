@@ -143,7 +143,7 @@ const GateManagement: FC = () => {
               type="text"
               className="hover: bg-amber-50 text-amber-500"
               icon={<EyeOutlined />}
-              onClick={() => navigate(`/gate/settings/${record.id}`)}
+              onClick={() => navigate(`/gate-detail/${record.id}`)}
             ></Button>
           </Tooltip>
 
