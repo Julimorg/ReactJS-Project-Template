@@ -9,7 +9,6 @@ import StatisticTableData from './Components/StasticticTableData';
 import ReceipterStatisticTable from './Components/ReceipterStatisticTable';
 import { useExportExcel } from './Hooks/useExcelExporter';
 import Loading from '@/Components/Loading';
-import type { ReceipterStatisticResponseData, StatisticResponse } from '@/Interface/TRevenue';
 import ReceipterStatisticChartData from './Components/ReceipterStatisticChartData';
 import { useExportReceipterExcel } from './Hooks/useReceipterExcelExporter';
 
