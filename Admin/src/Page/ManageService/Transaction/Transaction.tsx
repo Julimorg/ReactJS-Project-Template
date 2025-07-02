@@ -6,6 +6,7 @@ import TransactionTableData from './Components/TransactionTableData';
 import type { ResSearchTicker } from '@/Interface/TSearchTicket';
 import { useSearchTicket } from './Hooks/useSearchTicket';
 import { toast } from 'react-toastify';
+import TextBigTitle from '@/Components/TextBigTitle/TextBigTitle';
 
 const Transaction = () => {
   const [searchResults, setSearchResults] = useState<ResSearchTicker[]>([]);
@@ -23,6 +24,7 @@ const Transaction = () => {
       toast.error('Tìm kiếm thất bại. Vui lòng thử lại.');
     },
   });
+  console.log(searchResults.length);
 
   const handleSearch = (value: string) => {
     const trimmedValue = value.trim();
@@ -56,7 +58,22 @@ const Transaction = () => {
           loading={isPending}
         />
       </div>
-      <TransactionTableData data={searchResults} isLoading={isPending} />
+
+      {searchResults.length == 0 ? (
+        <>
+          <div className='mt-10'>
+            <TextBigTitle
+              $fontSize="30px"
+              $color="#d9d9d9"
+              $fontWeight="300"
+              $textalign="center"
+              title="Vui lòng nhập thông tin tìm kiếm"
+            />
+          </div>
+        </>
+      ) : (
+        <TransactionTableData data={searchResults} isLoading={isPending} />
+      )}
     </div>
   );
 };
