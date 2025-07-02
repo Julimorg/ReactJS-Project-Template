@@ -10,7 +10,7 @@ type ExportExelFileOptions = Omit<UseMutationOptions<Blob, AxiosError<{ message?
 export const useExportExcel = (options?: ExportExelFileOptions) => {
     return useMutation<Blob, AxiosError<{ message?: string }>, StatisticRequestExportExelFile>({
         mutationKey: ["exportExcel"],
-        mutationFn: (body: StatisticRequestExportExelFile) => docApi.exportExelFile(body),
+        mutationFn: (body: StatisticRequestExportExelFile) => docApi.ExportRevenueExcelFile(body),
         ...options,
     })
 }

@@ -7,12 +7,6 @@ export type StatisticResponse = Record<
     cash: number;
   }
 >;
-
-export type StatisticRequestExportExelFile = {
-  fromDate: string;
-  toDate: string;
-  data: StatisticResponse;
-};
 export type ReceipterStatisticResponse = Record<
   string,
   {
@@ -33,4 +27,14 @@ export type ReceipterStatisticResponseData = {
   stCode: number;
   nextPage: number | null;
   previousPage: number | null;
+};
+
+export type StatisticRequestExportExelFile = {
+  fromDate: string;
+  toDate: string;
+};
+
+export type ReceipterRequestExportExeilFile = {
+  fromDate: string;
+  toDate: string;
 };
