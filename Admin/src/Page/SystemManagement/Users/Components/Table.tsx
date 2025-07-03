@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Table, Button, Input, Tag, Space, Typography } from 'antd';
+import { Table, Button, Input, Tag, Space, Typography, Switch } from 'antd';
 import { EditFilled } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
 
@@ -8,6 +8,10 @@ import { useGetUser } from '../Hook/useGetUser';
 import { docApi } from '@/Api/docApi';
 import type { GetUserData } from '@/Interface/TGetUser';
 import { toast } from 'react-toastify';
+import EditUsersModal from './EditUsersModal';
+import { useQueryClient } from '@tanstack/react-query';
+import { useChangeUserStatusOptions } from '../Hook/useChangeUserSt';
+
 const { Text } = Typography;
 
 const UserTable = () => {
@@ -15,26 +19,32 @@ const UserTable = () => {
   const [searchText, setSearchText] = useState('');
   const [resetModal, setResetModal] = useState({ visible: false, userId: '', confirm: false });
   const [resetLoading, setResetLoading] = useState(false);
+  const [editModal, setEditModal] = useState<{ visible: boolean; userId: string }>({
+    visible: false,
+    userId: '',
+  });
 
-  const { data: userResponse, isLoading, error } = useGetUser();
+  const { data: userResponse, isLoading, error, refetch } = useGetUser();
 
-  // Dữ liệu user (mặc định rỗng nếu chưa fetch)
   const users: GetUserData[] = userResponse?.data || [];
 
   const filteredUsers = users.filter((user) =>
     [user.userName, user.email].join(' ').toLowerCase().includes(searchText.toLowerCase())
   );
 
+  const queryClient = useQueryClient();
+  const { mutate: changeStatus, isPending } = useChangeUserStatusOptions();
+
   const handleResetPassword = async () => {
     if (!resetModal.confirm || !resetModal.userId) return;
     try {
       setResetLoading(true);
       await docApi.UpdateUser(resetModal.userId, { password: '123456' });
-      toast.success(' Reset mật khẩu thành công! Mật khẩu mới là: 123456');
+      toast.success('Reset mật khẩu thành công! Mật khẩu mới là: 123456');
       setResetModal({ visible: false, userId: '', confirm: false });
     } catch (err) {
       console.error('Reset password failed:', err);
-      toast('Reset mật khẩu thất bại!');
+      toast.error('Reset mật khẩu thất bại!');
     } finally {
       setResetLoading(false);
     }
@@ -77,14 +87,28 @@ const UserTable = () => {
       title: 'Trạng thái',
       dataIndex: 'is_Active',
       key: 'is_Active',
-      render: (active) => (
-        <Tag color={active ? 'green' : 'red'}>{active ? 'Hoạt động' : 'Ngừng hoạt động'}</Tag>
+
+      render: (active, record) => (
+        <Switch
+          checked={active}
+          loading={isPending}
+          onChange={(checked) => {
+            changeStatus(
+              { id: record.id!, isActive: checked },
+              {
+                onSuccess: () => {
+                  toast.success('Cập nhật trạng thái thành công');
+                  queryClient.invalidateQueries({ queryKey: ['get-user'] }); 
+                  refetch();
+                },
+                onError: () => {
+                  toast.error('Thay đổi trạng thái thất bại');
+                },
+              }
+            );
+          }}
+        />
       ),
-      filters: [
-        { text: 'Hoạt động', value: true },
-        { text: 'Ngừng hoạt động', value: false },
-      ],
-      onFilter: (value, record) => record.is_Active === value,
     },
     {
       title: 'Thao tác',
@@ -98,7 +122,7 @@ const UserTable = () => {
               type="link"
               icon={<EditFilled />}
               title="Chỉnh sửa"
-              onClick={() => navigate('/settings-users', { state: { userId: record.id } })}
+              onClick={() => setEditModal({ visible: true, userId: record.id || '' })}
             />
             {role !== 'Receptionist' && (
               <Button
@@ -150,6 +174,7 @@ const UserTable = () => {
         loading={isLoading}
       />
 
+      {/* Reset Password Modal */}
       {resetModal.visible && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-30">
           <div className="bg-white rounded-lg p-6 w-[400px] shadow-md">
@@ -194,6 +219,18 @@ const UserTable = () => {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Edit User Modal */}
+      {editModal.visible && (
+        <EditUsersModal
+          visible={editModal.visible}
+          userId={editModal.userId}
+          onClose={() => setEditModal({ visible: false, userId: '' })}
+          onSuccess={() => {
+            toast.success('Cập nhật người dùng thành công!');
+          }}
+        />
       )}
     </div>
   );

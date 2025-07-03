@@ -17,3 +17,7 @@ export type CreatePermissionRs ={
 }
 
 
+
+export interface UpdatePermissionPayload {
+  permission_id: string[];
+}

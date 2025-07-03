@@ -17,7 +17,7 @@ import type { StatisticRequestExportExelFile, StatisticResponse } from '@/Interf
 import type { SearchResponse } from '@/Interface/TSearchTicket';
 import type { TransactionDetailResponse } from '@/Interface/TTransactionDetail';
 import type { CodeRemoveRs, DiscountCodeRs, DiscountCodeUpdate } from '@/Interface/TDiscountCode';
-import type { CreatePermission, CreatePermissionRs, Permission } from '@/Interface/TPermission';
+import type { CreatePermission, CreatePermissionRs, Permission, UpdatePermissionPayload } from '@/Interface/TPermission';
 
 export const docApi = {
   Login: async (body: Login): Promise<LoginResponseTokenData> => {
@@ -229,8 +229,18 @@ createPermission:async(body:CreatePermission):Promise<CreatePermissionRs>=>{
   return res.data
 },
 
+/*--------------------------------------Get permission by id -------------------------------------------------------------- */
 
-
-
+getPermissonbyid :async(user_id:string):Promise<Permission[]>=>{
+  const url =`/permission/${user_id}`
+  const res = await axiosClient.get(url)
+  return res.data
+},
+/*--------------------------------------update permission by id -------------------------------------------------------------- */
+updatePermissionbyid: async(user_id:string,body:UpdatePermissionPayload):Promise<CreatePermissionRs>=>{
+  const url =`permission/${user_id}`
+  const res =await axiosClient.post(url,body)
+  return res.data
+},
 
 };
