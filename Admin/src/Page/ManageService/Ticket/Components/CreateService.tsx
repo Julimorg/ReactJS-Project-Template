@@ -5,8 +5,9 @@ import { toast } from 'react-toastify';
 import Loading from '@/Components/Loading';
 import { useLanguage } from '@/Auth/Login/Hook/usegetLanguage';
 import type { Language } from '@/Interface/TLanguage';
-import { ServiceForm } from './EditTicket';
+
 import { useCreateService } from '../hook/usecreateService';
+import ServiceForm from './ServiceForm';
 
 const CreateService: React.FC = () => {
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ const CreateService: React.FC = () => {
     price: '',
     description: '',
     image: '' as string | File,
-    is_combo: false,
+    is_Combo: false,
     customer_type: 'ADULT',
   });
 
@@ -100,7 +101,7 @@ const CreateService: React.FC = () => {
     formData.append('type', formVi.type);
     formData.append('price', String(formVi.price));
     formData.append('description', formVi.description);
-    formData.append('is_combo', String(formVi.is_combo));
+    formData.append('is_combo', String(formVi.is_Combo));
     formData.append('customer_type', formVi.customer_type);
 
     if (formVi.image instanceof File) {
@@ -135,7 +136,7 @@ const CreateService: React.FC = () => {
 
       {/* Chọn ngôn ngữ */}
       <div className="mb-4">
-        <label className="block mb-2 font-medium">Chọn ngôn ngữ gốc</label>
+        <label className="block mb-2 font-medium">Chọn ngôn ngữ </label>
         <select
           className="w-full p-2 border rounded"
           value={selectedLangId}
@@ -174,6 +175,7 @@ const CreateService: React.FC = () => {
           onImageChange={handleImageChange}
           error={errors.vi}
           isEnglish={false}
+          showIsCombo={true}
         />
         {!isVietnamese && (
           <ServiceForm

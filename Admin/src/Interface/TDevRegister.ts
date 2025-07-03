@@ -4,6 +4,7 @@ export type  DevRegisterRequest = {
     email: string,
     password: string,
     role: string,
+    permission_id?: string[];
 }
 
 export type DevRegisterResposne = {

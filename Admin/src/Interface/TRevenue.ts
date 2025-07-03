@@ -17,6 +17,7 @@ export type ReceipterStatisticResponse = Record<
   }
 >;
 
+<<<<<<< HEAD
 export type ReceipterStatisticResponseData = {
   data: ReceipterStatisticResponse;
   totalRecords: number;
@@ -38,3 +39,28 @@ export type ReceipterRequestExportExeilFile = {
   fromDate: string;
   toDate: string;
 };
+=======
+export type StatisticResponse = Record<string, {
+  quantity: number;
+  price: number;
+  momo: number;
+  cash: number;
+  
+}>;
+
+export interface ErrorResponse {
+  type: string;
+  title: string;
+  status: number;
+  detail: string;
+}
+
+
+
+export type StatisticRequestExportExelFile = {
+  fromDate: string,
+  toDate: string,
+  data : StatisticResponse,
+  
+}
+>>>>>>> Huy
