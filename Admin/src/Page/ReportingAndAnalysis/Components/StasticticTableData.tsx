@@ -1,5 +1,5 @@
 import React from 'react';
-import { Table, Spin } from 'antd';
+import { Table } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import type { StatisticResponse } from '@/Interface/TRevenue';
 import Loading from '@/Components/Loading';
