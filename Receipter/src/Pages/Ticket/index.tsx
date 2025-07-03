@@ -40,6 +40,7 @@ const Ticket: React.FC = () => {
 
   const comboItems = services.filter((item) => item.is_Combo);
   const productItems = services.filter((item) => !item.is_Combo);
+  const [discountCode, setDiscountCode] = useState('');
 
   const handleAddItem = (service: TServiceItem) => {
     const title = service.service_name;
@@ -145,7 +146,7 @@ const Ticket: React.FC = () => {
     }
 
     setBooking(selectedItems, totalPrice, userInfo, currentTime);
-    const payload = getBookingPayload(selectedItems, userInfo);
+    const payload = getBookingPayload(selectedItems, userInfo, discountCode);
 
     try {
       const response = await sendOrder.mutateAsync(payload);
@@ -257,6 +258,19 @@ const Ticket: React.FC = () => {
           <div className="flex items-center justify-between p-3 mb-4 border border-gray-300 rounded">
             <p className="text-base font-medium">TỔNG CỘNG</p>
             <p className="text-lg font-semibold">{formatCurrency(totalPrice)}</p>
+          </div>
+          <div className="mb-3">
+            <label htmlFor="discount-code" className="block mb-1 text-sm font-medium text-gray-700">
+              Nhập mã giảm giá
+            </label>
+            <input
+              id="discount-code"
+              type="text"
+              value={discountCode}
+              onChange={(e) => setDiscountCode(e.target.value)}
+              placeholder="Ví dụ: SALE2024"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+            />
           </div>
 
           {checkOnShift && (
