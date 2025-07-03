@@ -13,7 +13,7 @@ import type { LanguageResponse } from '@/Interface/TLanguage';
 import type { EditDiscountService, DiscountServiceRs,CreateDiscountService, GetDiscountServiceResponse } from '@/Interface/TDiscountService';
 import type { ChangePasswordPayload } from '@/Interface/ChangePassword';
 import type { EditUserRequest } from '@/Interface/TEditUser';
-import type {  ReceipterRequestExportExeilFile, ReceipterStatisticResponseData, StatisticRequestExportExelFile, StatisticResponse } from '@/Interface/TRevenue';
+import type {  ReceipterRequestExportExeilFile, ReceipterStatisticDetailResponse, ReceipterStatisticResponseData, StatisticRequestExportExelFile, StatisticResponse } from '@/Interface/TRevenue';
 import type { SearchResponse } from '@/Interface/TSearchTicket';
 import type { TransactionDetailResponse } from '@/Interface/TTransactionDetail';
 import type { CodeRemoveRs, DiscountCodeRs, DiscountCodeUpdate } from '@/Interface/TDiscountCode';
@@ -222,14 +222,22 @@ GetReceipterStatistic: async(start_date: string, end_date: string): Promise<Rece
   const res = await axiosClient.get(url);
   return res.data;
 },
+/*-------------------------------------- Receipter Statistic Detail Module--------------------------------------------------------------- */
+
+GetReceipterStatisticDetail: async(user_id: string, start_date: string, end_date: string): Promise<ReceipterStatisticDetailResponse> => {
+  const url = `statistic/detail/${user_id}?from=${start_date}&to=${end_date}`;
+  const res = await axiosClient.get(url);
+  return res.data;
+},
+
 /*-------------------------------------- Export Exel File Receipter Statistic Module --------------------------------------------------------------- */
 ExportReceipterStatisticExcelFile: async(body: ReceipterRequestExportExeilFile): Promise<Blob> => {
   const url = `excel/export-receipter`;
   const res = await axiosClient.post(url, body, {responseType: "blob"});
   return res.data;
 },
-/*--------------------------------------Get Momo Module--------------------------------------------------------------- */
 
+/*--------------------------------------Get Momo Module--------------------------------------------------------------- */
 GetMomo: async(): Promise<MomoResponse> => {
   const url = '/momo';
   const res = await axiosClient.get(url);

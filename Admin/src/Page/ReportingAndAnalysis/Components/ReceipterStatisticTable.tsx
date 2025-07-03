@@ -1,10 +1,14 @@
 import React from 'react';
-import { Table, Spin } from 'antd';
+import { Table, Button } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import type { ReceipterStatisticResponse } from '@/Interface/TRevenue';
+import { EyeOutlined } from '@ant-design/icons';
+import { useNavigate } from 'react-router-dom';
+import Loading from '@/Components/Loading';
 
 interface DataType {
   key: string;
+  user_id: string;
   receipter_name: string;
   total_order: number;
   total_revenue: number;
@@ -15,15 +19,24 @@ interface DataType {
 interface ReceipterStatisticTableDataProps {
   dataSource?: { data: ReceipterStatisticResponse };
   isLoading?: boolean;
+  startDate?: string;
+  endDate?: string;
 }
 
-const ReceipterStatisticTable: React.FC<ReceipterStatisticTableDataProps> = ({ dataSource, isLoading }) => {
+const ReceipterStatisticTable: React.FC<ReceipterStatisticTableDataProps> = ({
+  dataSource,
+  isLoading,
+  startDate,
+  endDate,
+}) => {
+  const navigate = useNavigate();
   const transformData = (apiData: ReceipterStatisticResponse): DataType[] => {
     if (!apiData) return [];
 
     return Object.entries(apiData).map(([receipter_name, data], index) => ({
       key: `${index}`,
       receipter_name,
+      user_id: data?.user_id,
       total_order: data?.total_order ? parseInt(data.total_order, 10) : 0,
       total_revenue: data?.total_revenue ?? 0,
       cash: data?.cash != null ? `${data.cash.toLocaleString('vi-VN')} ` : '0 ',
@@ -31,7 +44,10 @@ const ReceipterStatisticTable: React.FC<ReceipterStatisticTableDataProps> = ({ d
     }));
   };
 
-  const tableData = dataSource?.data && Object.keys(dataSource.data).length > 0 ? transformData(dataSource.data) : [];
+  const tableData =
+    dataSource?.data && Object.keys(dataSource.data).length > 0
+      ? transformData(dataSource.data)
+      : [];
 
   const columns: ColumnsType<DataType> = [
     {
@@ -51,13 +67,15 @@ const ReceipterStatisticTable: React.FC<ReceipterStatisticTableDataProps> = ({ d
       title: 'Tiền mặt',
       dataIndex: 'cash',
       key: 'cash',
-      sorter: (a, b) => parseFloat(a.cash.replace(/[^\d]/g, '')) - parseFloat(b.cash.replace(/[^\d]/g, '')),
+      sorter: (a, b) =>
+        parseFloat(a.cash.replace(/[^\d]/g, '')) - parseFloat(b.cash.replace(/[^\d]/g, '')),
     },
     {
       title: 'Momo',
       dataIndex: 'momo',
       key: 'momo',
-      sorter: (a, b) => parseFloat(a.momo.replace(/[^\d]/g, '')) - parseFloat(b.momo.replace(/[^\d]/g, '')),
+      sorter: (a, b) =>
+        parseFloat(a.momo.replace(/[^\d]/g, '')) - parseFloat(b.momo.replace(/[^\d]/g, '')),
     },
     {
       title: 'Tổng Doanh thu',
@@ -66,15 +84,34 @@ const ReceipterStatisticTable: React.FC<ReceipterStatisticTableDataProps> = ({ d
       sorter: (a, b) => a.total_revenue - b.total_revenue,
       render: (value: number) => `${value.toLocaleString('vi-VN')} VND`,
     },
+    {
+    title: 'Hình thức',
+    key: 'action',
+    dataIndex: 'user_id',
+    width: 120,
+    render: (_, record) => {
+      // console.log('Record in ReceipterStatisticTable:', record); 
+      return (
+        <Button
+          type="link"
+          icon={<EyeOutlined />}
+          title="Xem chi tiết thông tin"
+          onClick={() =>
+            navigate(`/reportingAndAnalysis/detail/${record.user_id}`, {
+              state: { startDate, endDate, receipter_name: record.receipter_name },
+            })
+          }
+        >
+          Xem chi tiết
+        </Button>
+      );
+    },
+  },
   ];
 
   return (
     <div className="relative">
-      {isLoading && (
-        <div className="absolute inset-0 flex items-center justify-center bg-white bg-opacity-50">
-          <Spin size="large" />
-        </div>
-      )}
+      {isLoading && <Loading />}
       <Table
         dataSource={tableData}
         columns={columns}
