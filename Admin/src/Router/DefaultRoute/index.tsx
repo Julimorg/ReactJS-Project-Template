@@ -32,6 +32,7 @@ import ServiceDiscount from '@/Page/ManageService/ServiceDiscount/ServiceDiscoun
 import DiscountCode from '@/Page/ManageService/DiscountCode/DiscountCode';
 import GateManagement from '@/Page/SystemManagement/Gate/GateManagement';
 import ChangePassword from '@/Page/SystemSettings/Components/ChangePassword';
+import Permission from '@/Page/Permission/Permission';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -72,6 +73,8 @@ const DefaultRouter = () => {
         <Route path="/edit-ticket" element={<EditTicket />} />
         <Route path="/edit-profile" element={<EditProfile />} />
         <Route path="/manageTransaction" element={<Transaction />} />
+
+        <Route path="/permission" element={<Permission />} />
 
         <Route path="/transaction-detail/:cart_id" element={<TransactionDetail />} />
         <Route path="/manage-gate" element={<GateManagement />} />

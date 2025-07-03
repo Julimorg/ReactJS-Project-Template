@@ -74,7 +74,7 @@ export type ServiceCreate = {
   description: string;
   image: string | File; 
   customer_type: 'ADULT' | 'CHILD'; 
-
+is_Combo:string
   translate_name: string;
   translate_price: number;
   translate_type: string;
