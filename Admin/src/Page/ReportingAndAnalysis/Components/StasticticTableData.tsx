@@ -2,6 +2,7 @@ import React from 'react';
 import { Table, Spin } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import type { StatisticResponse } from '@/Interface/TRevenue';
+import Loading from '@/Components/Loading';
 
 interface DataType {
   key: string;
@@ -72,9 +73,7 @@ const StatisticTableData: React.FC<StatisticTableDataProps> = ({ dataSource, isL
   return (
     <div className="relative">
       {isLoading && (
-        <div className="absolute inset-0 flex items-center justify-center bg-white bg-opacity-50">
-          <Spin size="large" />
-        </div>
+        <Loading/>
       )}
       <Table
         dataSource={tableData}

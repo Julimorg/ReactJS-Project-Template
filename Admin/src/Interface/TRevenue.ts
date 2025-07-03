@@ -10,6 +10,7 @@ export type StatisticResponse = Record<
 export type ReceipterStatisticResponse = Record<
   string,
   {
+    user_id: string;
     total_order: string;
     total_revenue: number;
     momo: number;
@@ -37,4 +38,24 @@ export type StatisticRequestExportExelFile = {
 export type ReceipterRequestExportExeilFile = {
   fromDate: string;
   toDate: string;
+};
+
+
+export type ReceipterStatisticDetailData = {
+  service_name: string;
+  service_price: number;
+  momo: number;
+  cash: number;
+  quantity: number;
+};
+
+export type ReceipterStatisticDetailServices = {
+  [serviceKey: string]: ReceipterStatisticDetailData[];
+};
+
+export type ReceipterStatisticDetailResponse = {
+  [id: string]: {
+    services: ReceipterStatisticDetailServices;
+    totalAmount: number ;
+  };
 };
