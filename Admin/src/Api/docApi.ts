@@ -17,6 +17,7 @@ import type { StatisticRequestExportExelFile, StatisticResponse } from '@/Interf
 import type { SearchResponse } from '@/Interface/TSearchTicket';
 import type { TransactionDetailResponse } from '@/Interface/TTransactionDetail';
 import type { CodeRemoveRs, DiscountCodeRs, DiscountCodeUpdate } from '@/Interface/TDiscountCode';
+import type { CreatePermission, CreatePermissionRs, Permission } from '@/Interface/TPermission';
 
 export const docApi = {
   Login: async (body: Login): Promise<LoginResponseTokenData> => {
@@ -41,7 +42,7 @@ export const docApi = {
 
   /*--------------------------------------Create User Module--------------------------------------------------------------- */
   CreateUser: async (body: DevRegisterRequest): Promise<DevRegisterResposne> => {
-    const url = '/account/dev-register';
+    const url = '/account/register-receipter';
     const res = await axiosClient.post(url, body);
     return res.data;
   },
@@ -213,6 +214,23 @@ exportExelFile: async(body: StatisticRequestExportExelFile): Promise<Blob> => {
   const url = 'excel/export';
   const res = await axiosClient.post(url, body, {responseType: "blob"});
   return res.data;
-}
+},
+/*--------------------------------------Get all permission-------------------------------------------------------------- */
+
+getAllPermission:async():Promise<Permission[]>=>{
+  const url =`permission/get-all`
+  const res= await axiosClient.get(url)
+  return res.data
+},
+/*--------------------------------------Createpermission-------------------------------------------------------------- */
+createPermission:async(body:CreatePermission):Promise<CreatePermissionRs>=>{
+  const url =`permission/create`
+  const res = await axiosClient.post(url,body)
+  return res.data
+},
+
+
+
+
 
 };

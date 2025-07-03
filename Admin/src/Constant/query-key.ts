@@ -17,4 +17,5 @@ GATE_BY_ID: "gateById",
 ACCEPT_NEW_GATE: "acceptNewGate",
 REFRESH_TOKEN: "refreshToken",
 PRODUCT_GATE: "productGate",
+PERMISSION:'permissison'
 }
