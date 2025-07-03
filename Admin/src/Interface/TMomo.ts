@@ -1,6 +1,6 @@
 export type MomoResponse = {
     momoDomain: string,
-    parnetCode: string,
+    partnerCode: string,
     redirectUrl: string,
     ipnUrl: string,
     secretKey: string,

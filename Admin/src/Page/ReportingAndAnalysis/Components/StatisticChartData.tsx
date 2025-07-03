@@ -15,7 +15,6 @@ import type { StatisticResponse } from '@/Interface/TRevenue';
 // Register Chart.js components
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
-// Interface cho dữ liệu đã xử lý
 interface ProcessedData {
   service_name: string;
   quantity: number;

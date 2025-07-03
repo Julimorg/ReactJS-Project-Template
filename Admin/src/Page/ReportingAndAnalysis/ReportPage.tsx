@@ -252,7 +252,7 @@ const ReportPage: React.FC = () => {
             </button>
           </div>
           {viewMode === 'table' ? (
-            <ReceipterStatisticTable dataSource={receipterData} isLoading={receipterLoading} />
+            <ReceipterStatisticTable dataSource={receipterData} isLoading={receipterLoading} startDate = {startDate} endDate = {endDate}/>
           ) : (
             <div className="max-w-4xl mx-auto">
               {receipterData && Object.keys(receipterData).length > 0 ? (
