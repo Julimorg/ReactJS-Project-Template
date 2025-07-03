@@ -27,6 +27,7 @@ const AddUsers = () => {
   const { mutate, isPending } = useCreateUser({
     onSuccess: () => {
       toast.success('Tạo người dùng thành công!');
+      navigate('/users');
       setForm(initialFormState);
     },
     onError: (err: AxiosError<{ message?: string }>) => {
