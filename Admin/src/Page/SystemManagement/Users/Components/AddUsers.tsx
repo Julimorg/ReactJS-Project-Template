@@ -21,7 +21,6 @@ const AddUsers = () => {
   };
   const [form, setForm] = useState<DevRegisterRequest>(initialFormState);
 
-  // ✅ Rename to avoid naming conflict
   const { data: permissions = [], isLoading: isLoadingPermissions } = useGetPermission();
 
   const { mutate, isPending } = useCreateUser({

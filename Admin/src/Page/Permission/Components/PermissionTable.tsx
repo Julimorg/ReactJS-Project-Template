@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Table, Button, Space } from 'antd';
+import { Table } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 
 import type { Permission, CreatePermission } from '@/Interface/TPermission';
@@ -38,11 +38,11 @@ const PermissionTable: React.FC = () => {
 
   return (
     <div>
-      <Space style={{ marginBottom: 16 }}>
+      {/* <Space style={{ marginBottom: 16 }}>
         <Button type="primary" onClick={() => setIsModalOpen(true)}>
           Tạo quyền
         </Button>
-      </Space>
+      </Space> */}
 
       <Table
         columns={columns}

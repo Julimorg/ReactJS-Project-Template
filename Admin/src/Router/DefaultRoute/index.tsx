@@ -20,7 +20,6 @@ import SettingsKiosk from '@/Page/SystemManagement/Device/DeviceKiosk/Components
 import SettingsScan from '@/Page/SystemManagement/Device/DeviceScan/Components/SettingsScan';
 import SettingsPrinter from '@/Page/SystemManagement/Device/DevicePrinter/Components/SettingsPrinter';
 import AddUsers from '@/Page/SystemManagement/Users/Components/AddUsers';
-import EditUsers from '@/Page/SystemManagement/Users/Components/EditUsers';
 
 import CreateService from '@/Page/ManageService/Ticket/Components/CreateService';
 
@@ -84,7 +83,7 @@ const DefaultRouter = () => {
         <Route path="/settings-scan" element={<SettingsScan />} />
         <Route path="/settings-printer" element={<SettingsPrinter />} />
         <Route path="/add-users" element={<AddUsers />} />
-        <Route path="/settings-users" element={<EditUsers />} />
+
         <Route path="/change-password" element={<ChangePassword />} />
       </Route>
     </Routes>
