@@ -1,14 +1,19 @@
 import React from 'react';
 
-export interface ServiceFormProps {
+interface ServiceFormProps {
   title: string;
-  formData: any;
+  formData: {
+    name: string;
+    type: string;
+    price: string | number;
+    description: string;
+    image?: File | string;
+    is_combo?: boolean;
+  };
   onChange: (e: React.ChangeEvent<any>) => void;
   onImageChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   error?: string;
   isEnglish?: boolean;
-  isImageValid?: boolean;
-  showIsCombo?: boolean;
 }
 
 const ServiceForm: React.FC<ServiceFormProps> = ({
@@ -18,7 +23,6 @@ const ServiceForm: React.FC<ServiceFormProps> = ({
   onImageChange,
   error,
   isEnglish = false,
-  showIsCombo = false,
 }) => {
   return (
     <div>
@@ -59,9 +63,9 @@ const ServiceForm: React.FC<ServiceFormProps> = ({
         className="w-full p-2 mb-3 border rounded"
       />
 
-      {onImageChange && (
+      {!isEnglish && onImageChange && (
         <>
-          <label className="block mb-1 font-medium">{isEnglish ? 'Image' : 'Hình ảnh'}</label>
+          <label className="block mb-1 font-medium">Hình ảnh</label>
           <input
             type="file"
             name="image"
@@ -80,20 +84,18 @@ const ServiceForm: React.FC<ServiceFormProps> = ({
               className="object-cover w-32 h-32 mt-2 border rounded"
             />
           )}
-        </>
-      )}
 
-      {showIsCombo && (
-        <label className="inline-flex items-center mt-3">
-          <input
-            type="checkbox"
-            name="is_Combo"
-            checked={!!formData.is_Combo}
-            onChange={onChange}
-            className="mr-2"
-          />
-          {isEnglish ? 'Combo' : 'Là combo'}
-        </label>
+          <label className="inline-flex items-center mt-3">
+            <input
+              type="checkbox"
+              name="is_combo"
+              checked={!!formData.is_combo}
+              onChange={onChange}
+              className="mr-2"
+            />
+            Là combo
+          </label>
+        </>
       )}
 
       {error && <p className="mt-2 text-sm text-red-600 whitespace-pre-line">{error}</p>}

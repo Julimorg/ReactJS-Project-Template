@@ -17,11 +17,7 @@ import type {  ReceipterRequestExportExeilFile, ReceipterStatisticResponseData, 
 import type { SearchResponse } from '@/Interface/TSearchTicket';
 import type { TransactionDetailResponse } from '@/Interface/TTransactionDetail';
 import type { CodeRemoveRs, DiscountCodeRs, DiscountCodeUpdate } from '@/Interface/TDiscountCode';
-<<<<<<< HEAD
 import type { MomoResponse } from '@/Interface/TMomo';
-=======
-import type { CreatePermission, CreatePermissionRs, Permission } from '@/Interface/TPermission';
->>>>>>> Huy
 
 export const docApi = {
   Login: async (body: Login): Promise<LoginResponseTokenData> => {
@@ -46,7 +42,7 @@ export const docApi = {
 
   /*--------------------------------------Create User Module--------------------------------------------------------------- */
   CreateUser: async (body: DevRegisterRequest): Promise<DevRegisterResposne> => {
-    const url = '/account/register-receipter';
+    const url = '/account/dev-register';
     const res = await axiosClient.post(url, body);
     return res.data;
   },
@@ -219,7 +215,6 @@ ExportRevenueExcelFile: async(body: StatisticRequestExportExelFile): Promise<Blo
   const res = await axiosClient.post(url, body, {responseType: "blob"});
   return res.data;
 },
-<<<<<<< HEAD
 
 /*-------------------------------------- Receipter Statistic Module --------------------------------------------------------------- */
 GetReceipterStatistic: async(start_date: string, end_date: string): Promise<ReceipterStatisticResponseData> => {
@@ -240,25 +235,6 @@ GetMomo: async(): Promise<MomoResponse> => {
   const res = await axiosClient.get(url);
   return res.data;
 }
-=======
-/*--------------------------------------Get all permission-------------------------------------------------------------- */
-
-getAllPermission:async():Promise<Permission[]>=>{
-  const url =`permission/get-all`
-  const res= await axiosClient.get(url)
-  return res.data
-},
-/*--------------------------------------Createpermission-------------------------------------------------------------- */
-createPermission:async(body:CreatePermission):Promise<CreatePermissionRs>=>{
-  const url =`permission/create`
-  const res = await axiosClient.post(url,body)
-  return res.data
-},
-
-
-
-
->>>>>>> Huy
 
 
 };
