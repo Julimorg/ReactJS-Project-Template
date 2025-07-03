@@ -34,6 +34,7 @@ import GateManagement from '@/Page/SystemManagement/Gate/GateManagement';
 import ChangePassword from '@/Page/SystemSettings/Components/ChangePassword';
 import MomoPage from '@/Page/MomoManagement/MomoPage';
 import GateDetail from '@/Page/SystemManagement/Gate/Components/GateDetail';
+import ReceipterStatisticDetail from '@/Page/ReportingAndAnalysis/Components/ReceipterStatisticDetail';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -53,30 +54,23 @@ const DefaultRouter = () => {
       <Route element={<LayoutWithNavbar />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/tickets" element={<Ticket />} />
-
         <Route path="/createservicediscount" element={<CreateServiceDiscount />} />
         <Route path="/allservicediscount" element={<ServiceDiscount />} />
-
         <Route path="/discountcode" element={<DiscountCode />} />
-
         <Route path="/devicePos" element={<DevicePos />} />
         <Route path="/devicePrinter" element={<DevicePrinter />} />
         <Route path="/deviceScan" element={<DeviceScan />} />
         <Route path="/deviceKiosk" element={<DeviceKisok />} />
         <Route path="/users" element={<Users />} />
-
         <Route path="/reportingAndAnalysis" element={<ReportingAndAnalysis />} />
+        <Route path="/reportingAndAnalysis/detail/:user_id" element={<ReceipterStatisticDetail />} />
         <Route path="/settings" element={<SystemSettings />} />
-
         <Route path="/create-ticket" element={<CreateService />} />
         <Route path="/edit-ticket/:id" element={<EditTicket />} />
-
         <Route path="/edit-ticket" element={<EditTicket />} />
         <Route path="/edit-profile" element={<EditProfile />} />
         <Route path="/manageTransaction" element={<Transaction />} />
-
         <Route path="/transaction-detail/:cart_id" element={<TransactionDetail />} />
-
         <Route path="/manage-gate" element={<GateManagement />}/>
         <Route path="/gate-detail/:id" element={<GateDetail />} />
         <Route path="/settings-pos" element={<SettingsPos />} />
