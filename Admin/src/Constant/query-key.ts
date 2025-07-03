@@ -17,5 +17,7 @@ GATE_BY_ID: "gateById",
 ACCEPT_NEW_GATE: "acceptNewGate",
 REFRESH_TOKEN: "refreshToken",
 PRODUCT_GATE: "productGate",
-RECEIPTER_STATISTIC: "receipterStatistic"
+GET_MOMO: "getMomo",
+RECEIPTER_STATISTIC: "receipterStatistic",
+RECEIPTER_STATISTIC_DETAIL: "receipterStatisticDetail"
 }
