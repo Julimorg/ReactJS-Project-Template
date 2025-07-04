@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { docApi } from '@/Api/docApi';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
+import { Form, Input, Button, Typography, Card } from 'antd';
+
+const { Title } = Typography;
 
 const ChangeInformation = () => {
   const [oldPassword, setOldPassword] = useState('');
@@ -18,13 +21,13 @@ const ChangeInformation = () => {
   };
 
   const handleSave = async () => {
-    if (newPassword.length < 6) {
-      toast.error('Mật khẩu mới phải có ít nhất 6 ký tự.');
+    if (!oldPassword || !newPassword || !confirmPassword) {
+      toast.error('Vui lòng điền đầy đủ thông tin.');
       return;
     }
 
-    if (!oldPassword || !newPassword || !confirmPassword) {
-      toast.error('Vui lòng điền đầy đủ thông tin.');
+    if (newPassword.length < 6) {
+      toast.error('Mật khẩu mới phải có ít nhất 6 ký tự.');
       return;
     }
 
@@ -51,75 +54,58 @@ const ChangeInformation = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md border border-gray-300">
-      <h2 className="text-lg font-semibold text-center mb-4">Đổi mật khẩu</h2>
-
-      <div className="space-y-4">
-        <InputField
-          label="Mật khẩu cũ"
-          type="password"
-          value={oldPassword}
-          onChange={setOldPassword}
-        />
-
-        <InputField
-          label="Mật khẩu mới"
-          type="password"
-          value={newPassword}
-          onChange={setNewPassword}
-        />
-
-        <InputField
-          label="Xác nhận mật khẩu"
-          type="password"
-          value={confirmPassword}
-          onChange={setConfirmPassword}
-        />
-      </div>
-
-      <hr className="my-6" />
-
-      <p className="text-center text-gray-400 font-semibold mb-6">Chỉnh sửa thông tin của bạn</p>
-
-      <div className="flex justify-end gap-3">
-        <button
-          onClick={handleCancel}
-          className="px-4 py-2 text-gray-800 bg-white border border-gray-400 rounded-md hover:bg-gray-100"
+    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+      <div className="w-full max-w-md">
+        <Card
+          title={
+            <Title level={4} className="mb-0 text-center">
+              Đổi mật khẩu
+            </Title>
+          }
+          bordered={false}
+          style={{ borderRadius: '8px' }}
         >
-          Hủy bỏ
-        </button>
-        <button
-          onClick={handleSave}
-          disabled={loading}
-          className="px-4 py-2 rounded-md text-white bg-blue-600 hover:bg-blue-700"
-        >
-          {loading ? 'Đang lưu...' : 'Lưu lại'}
-        </button>
+          <Form layout="vertical">
+            <Form.Item label="Mật khẩu cũ" required>
+              <Input.Password
+                value={oldPassword}
+                onChange={(e) => setOldPassword(e.target.value)}
+                placeholder="Nhập mật khẩu cũ"
+                size="large"
+              />
+            </Form.Item>
+
+            <Form.Item label="Mật khẩu mới" required>
+              <Input.Password
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Nhập mật khẩu mới"
+                size="large"
+              />
+            </Form.Item>
+
+            <Form.Item label="Xác nhận mật khẩu" required>
+              <Input.Password
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Xác nhận mật khẩu"
+                size="large"
+              />
+            </Form.Item>
+
+            <Form.Item>
+              <div className="flex justify-end gap-3">
+                <Button onClick={handleCancel}>Hủy bỏ</Button>
+                <Button type="primary" loading={loading} onClick={handleSave}>
+                  {loading ? 'Đang lưu...' : 'Lưu lại'}
+                </Button>
+              </div>
+            </Form.Item>
+          </Form>
+        </Card>
       </div>
     </div>
   );
 };
 
 export default ChangeInformation;
-
-const InputField = ({
-  label,
-  value,
-  onChange,
-  type = 'text',
-}: {
-  label: string;
-  value: string;
-  onChange: (val: string) => void;
-  type?: string;
-}) => (
-  <div className="flex items-center">
-    <label className="w-1/3 text-sm font-semibold text-gray-800">{label}</label>
-    <input
-      type={type}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="flex-1 px-4 py-2 rounded-md shadow-sm border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
-    />
-  </div>
-);

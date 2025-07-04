@@ -102,8 +102,9 @@ const DiscountCodeTable: React.FC = () => {
       title: 'Phần trăm giảm',
       dataIndex: 'value_percentage',
       key: 'value_percentage',
-      render: (v) => (v != null ? `${v}%` : '0%'),
+      render: (v) => (v != null ? `${v}%` : 'Nhập %'),
     },
+
     {
       title: 'Tổng số lượng',
       dataIndex: 'total',
@@ -209,11 +210,12 @@ const DiscountCodeTable: React.FC = () => {
           onClick={() => {
             setEditInitialValues({
               discount_code: '',
-              total: 0,
-              value_percentage: 0,
-              start_date: dayjs().format('YYYY-MM-DD'),
-              end_date: dayjs().format('YYYY-MM-DD'),
+              total: undefined,
+              value_percentage: undefined,
+              start_date: '',
+              end_date: '',
             });
+
             setSelectedEditId(null);
             setEditModalVisible(true);
           }}

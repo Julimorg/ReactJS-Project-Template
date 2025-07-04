@@ -35,8 +35,8 @@ export type CodeRemoveRs={
 
 export type DiscountCodeUpdate ={
   discount_code: string;
-  value_percentage: number;
-  total: number;
+  value_percentage?: number;
+  total?: number;
   available_number?: number;
   used_number?: number;
   start_date: string; 
