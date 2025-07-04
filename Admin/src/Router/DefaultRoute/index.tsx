@@ -20,7 +20,6 @@ import SettingsKiosk from '@/Page/SystemManagement/Device/DeviceKiosk/Components
 import SettingsScan from '@/Page/SystemManagement/Device/DeviceScan/Components/SettingsScan';
 import SettingsPrinter from '@/Page/SystemManagement/Device/DevicePrinter/Components/SettingsPrinter';
 import AddUsers from '@/Page/SystemManagement/Users/Components/AddUsers';
-import EditUsers from '@/Page/SystemManagement/Users/Components/EditUsers';
 
 import CreateService from '@/Page/ManageService/Ticket/Components/CreateService';
 
@@ -32,9 +31,11 @@ import ServiceDiscount from '@/Page/ManageService/ServiceDiscount/ServiceDiscoun
 import DiscountCode from '@/Page/ManageService/DiscountCode/DiscountCode';
 import GateManagement from '@/Page/SystemManagement/Gate/GateManagement';
 import ChangePassword from '@/Page/SystemSettings/Components/ChangePassword';
+
 import MomoPage from '@/Page/MomoManagement/MomoPage';
 import GateDetail from '@/Page/SystemManagement/Gate/Components/GateDetail';
 import ReceipterStatisticDetail from '@/Page/ReportingAndAnalysis/Components/ReceipterStatisticDetail';
+import Permission from '@/Page/Permission/Permission';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -54,31 +55,43 @@ const DefaultRouter = () => {
       <Route element={<LayoutWithNavbar />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/tickets" element={<Ticket />} />
+
         <Route path="/createservicediscount" element={<CreateServiceDiscount />} />
         <Route path="/allservicediscount" element={<ServiceDiscount />} />
+
         <Route path="/discountcode" element={<DiscountCode />} />
+
         <Route path="/devicePos" element={<DevicePos />} />
         <Route path="/devicePrinter" element={<DevicePrinter />} />
         <Route path="/deviceScan" element={<DeviceScan />} />
         <Route path="/deviceKiosk" element={<DeviceKisok />} />
         <Route path="/users" element={<Users />} />
+
         <Route path="/reportingAndAnalysis" element={<ReportingAndAnalysis />} />
-        <Route path="/reportingAndAnalysis/detail/:user_id" element={<ReceipterStatisticDetail />} />
+        <Route
+          path="/reportingAndAnalysis/detail/:user_id"
+          element={<ReceipterStatisticDetail />}
+        />
         <Route path="/settings" element={<SystemSettings />} />
+
         <Route path="/create-ticket" element={<CreateService />} />
         <Route path="/edit-ticket/:id" element={<EditTicket />} />
+
         <Route path="/edit-ticket" element={<EditTicket />} />
         <Route path="/edit-profile" element={<EditProfile />} />
         <Route path="/manageTransaction" element={<Transaction />} />
+
+        <Route path="/permission" element={<Permission />} />
+
         <Route path="/transaction-detail/:cart_id" element={<TransactionDetail />} />
-        <Route path="/manage-gate" element={<GateManagement />}/>
+        <Route path="/manage-gate" element={<GateManagement />} />
         <Route path="/gate-detail/:id" element={<GateDetail />} />
         <Route path="/settings-pos" element={<SettingsPos />} />
         <Route path="/settings-kiosk" element={<SettingsKiosk />} />
         <Route path="/settings-scan" element={<SettingsScan />} />
         <Route path="/settings-printer" element={<SettingsPrinter />} />
         <Route path="/add-users" element={<AddUsers />} />
-        <Route path="/settings-users" element={<EditUsers />} />
+
         <Route path="/momo" element={<MomoPage />} />
         <Route path="/change-password" element={<ChangePassword />} />
       </Route>

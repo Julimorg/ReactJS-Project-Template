@@ -158,6 +158,12 @@ const Sidebar = () => {
         </NavLink>
       </div>
       <div className="mt-4">
+        <NavLink to="/permission" className={menuItemClass}>
+          <BarChartOutlined />
+          Quản lý phân quyền
+        </NavLink>
+      </div>
+      <div className="mt-4">
         <NavLink to="/reportingAndAnalysis" className={menuItemClass}>
           <BarChartOutlined />
           Báo cáo & Thống kê
