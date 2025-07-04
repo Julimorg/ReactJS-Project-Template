@@ -32,11 +32,11 @@ const DiscountServiceManager: React.FC = () => {
 
   const { mutate: createDiscount, isPending } = useCreateServiceDiscount({
     onSuccess: () => {
-      toast.success('Tạo giảm giá thành công');
+      toast.success('Thêm giảm giá thành công');
       refetch();
     },
     onError: () => {
-      toast.error('Tạo giảm giá thất bại');
+      toast.error('Thêm giảm giá thất bại');
     },
   });
 

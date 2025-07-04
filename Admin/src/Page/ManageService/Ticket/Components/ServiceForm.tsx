@@ -24,6 +24,14 @@ const ServiceForm: React.FC<ServiceFormProps> = ({
   error,
   isEnglish = false,
 }) => {
+  const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+
+    if (/^\d*$/.test(value)) {
+      onChange(e);
+    }
+  };
+
   return (
     <div>
       <h3 className="mb-4 text-xl font-semibold">{title}</h3>
@@ -49,10 +57,13 @@ const ServiceForm: React.FC<ServiceFormProps> = ({
       <label className="block mb-1 font-medium">{isEnglish ? 'Price' : 'Giá'}</label>
       <input
         name="price"
-        type="number"
+        type="text"
+        inputMode="numeric"
+        pattern="[0-9]*"
         value={formData.price}
-        onChange={onChange}
+        onChange={handlePriceChange}
         className="w-full p-2 mb-3 border rounded"
+        placeholder="Chỉ nhập số nguyên"
       />
 
       <label className="block mb-1 font-medium">{isEnglish ? 'Description' : 'Mô tả'}</label>

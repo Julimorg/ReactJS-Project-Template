@@ -3,7 +3,6 @@ import { Modal, Form, Input, InputNumber, DatePicker } from 'antd';
 import type { DiscountCodeUpdate } from '@/Interface/TDiscountCode';
 import dayjs from 'dayjs';
 
-// Delete Confirm Modal
 interface DeleteConfirmModalProps {
   open: boolean;
   loading?: boolean;
@@ -38,8 +37,6 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
     </Modal>
   );
 };
-
-// Edit Discount Code Modal
 
 interface EditDiscountCodeModalProps {
   open: boolean;
@@ -76,7 +73,7 @@ export const EditDiscountCodeModal: React.FC<EditDiscountCodeModalProps> = ({
 
   return (
     <Modal
-      title={title ||"Thêm mã giảm giá"}
+      title={title || 'Thêm mã giảm giá'}
       open={open}
       onOk={handleOk}
       onCancel={onCancel}
@@ -89,8 +86,8 @@ export const EditDiscountCodeModal: React.FC<EditDiscountCodeModalProps> = ({
         form={form}
         initialValues={{
           ...initialValues,
-          start_date: initialValues.start_date ? dayjs(initialValues.start_date) : dayjs(),
-          end_date: initialValues.end_date ? dayjs(initialValues.end_date) : dayjs(),
+          start_date: initialValues.start_date ? dayjs(initialValues.start_date) : undefined,
+          end_date: initialValues.end_date ? dayjs(initialValues.end_date) : undefined,
         }}
       >
         <Form.Item
@@ -98,7 +95,7 @@ export const EditDiscountCodeModal: React.FC<EditDiscountCodeModalProps> = ({
           name="discount_code"
           rules={[{ required: true, message: 'Vui lòng nhập mã giảm giá' }]}
         >
-          <Input />
+          <Input placeholder="Nhập mã giảm giá" />
         </Form.Item>
 
         <Form.Item
@@ -108,11 +105,24 @@ export const EditDiscountCodeModal: React.FC<EditDiscountCodeModalProps> = ({
             { required: true, message: 'Vui lòng nhập phần trăm giảm' },
             {
               validator: (_, value) =>
-                value > 0 ? Promise.resolve() : Promise.reject(new Error('% giảm  phải lớn hơn 0')),
+                Number.isInteger(value) && value > 0
+                  ? Promise.resolve()
+                  : Promise.reject(new Error('% giảm phải là số nguyên dương')),
             },
           ]}
         >
-          <InputNumber min={1} max={100} addonAfter="%" style={{ width: '100%' }} />
+          <InputNumber<number>
+            placeholder="Nhập %"
+            min={1}
+            max={100}
+            precision={0}
+            addonAfter="%"
+            style={{ width: '100%' }}
+            inputMode="numeric"
+            onKeyDown={(e) => {
+              if (['.', ',', 'e'].includes(e.key)) e.preventDefault();
+            }}
+          />
         </Form.Item>
 
         <Form.Item
@@ -122,13 +132,22 @@ export const EditDiscountCodeModal: React.FC<EditDiscountCodeModalProps> = ({
             { required: true, message: 'Vui lòng nhập tổng số lượng' },
             {
               validator: (_, value) =>
-                value > 0
+                Number.isInteger(value) && value > 0
                   ? Promise.resolve()
-                  : Promise.reject(new Error('Tổng số lượng phải lớn hơn 0')),
+                  : Promise.reject(new Error('Tổng số lượng phải là số nguyên dương')),
             },
           ]}
         >
-          <InputNumber min={0} style={{ width: '100%' }} />
+          <InputNumber<number>
+            placeholder="Nhập số lượng"
+            min={1}
+            precision={0}
+            style={{ width: '100%' }}
+            inputMode="numeric"
+            onKeyDown={(e) => {
+              if (['.', ',', 'e'].includes(e.key)) e.preventDefault();
+            }}
+          />
         </Form.Item>
 
         <Form.Item
@@ -140,6 +159,7 @@ export const EditDiscountCodeModal: React.FC<EditDiscountCodeModalProps> = ({
             format="DD/MM/YYYY"
             style={{ width: '100%' }}
             disabledDate={(current) => current && current < dayjs().startOf('day')}
+            placeholder="Chọn ngày bắt đầu"
           />
         </Form.Item>
 
@@ -148,7 +168,11 @@ export const EditDiscountCodeModal: React.FC<EditDiscountCodeModalProps> = ({
           name="end_date"
           rules={[{ required: true, message: 'Vui lòng chọn thời gian kết thúc' }]}
         >
-          <DatePicker format="DD/MM/YYYY" style={{ width: '100%' }} />
+          <DatePicker
+            format="DD/MM/YYYY"
+            style={{ width: '100%' }}
+            placeholder="Chọn ngày kết thúc"
+          />
         </Form.Item>
       </Form>
     </Modal>

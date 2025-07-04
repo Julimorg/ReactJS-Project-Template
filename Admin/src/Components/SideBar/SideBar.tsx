@@ -114,7 +114,7 @@ const Sidebar = () => {
               </NavLink>
               <NavLink to="/deviceKiosk" className={menuItemClass}>
                 <TabletOutlined />
-                Máy Kiosk
+                Kiosk
               </NavLink>
             </div>
             <NavLink to="/users" className={menuItemClass}>

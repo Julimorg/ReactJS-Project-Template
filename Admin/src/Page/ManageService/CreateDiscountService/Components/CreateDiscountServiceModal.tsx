@@ -73,14 +73,38 @@ const EditDiscountServiceModal: React.FC<EditDiscountServiceModalProps> = ({
           label="Giảm giá (%)"
           rules={[
             {
-              type: 'number',
-              min: 0,
-              max: 100,
-              message: 'Nhập từ 0 đến 100%',
+              required: true,
+              message: 'Vui lòng nhập giá trị giảm',
+            },
+            {
+              validator: (_, value) => {
+                if (typeof value === 'string' && /[.,]/.test(value)) {
+                  return Promise.reject(new Error('Không được nhập dấu phẩy hoặc chấm'));
+                }
+                if (typeof value === 'number' && (value < 0 || value > 100)) {
+                  return Promise.reject(new Error('Nhập từ 0 đến 100%'));
+                }
+                return Promise.resolve();
+              },
             },
           ]}
         >
-          <InputNumber style={{ width: '100%' }} min={0} max={100} placeholder="Nhập %" />
+          <InputNumber
+            style={{ width: '100%' }}
+            min={0}
+            max={100}
+            step={1}
+            placeholder="Nhập %"
+            onKeyDown={(e) => {
+              if (e.key === ',' || e.key === '.') {
+                e.preventDefault();
+              }
+            }}
+            parser={(value) => {
+              const cleaned = value?.replace(/[.,]/g, '');
+              return cleaned ? Number(cleaned) : 0;
+            }}
+          />
         </Form.Item>
 
         <Form.Item name="discount_value_another" hidden>
