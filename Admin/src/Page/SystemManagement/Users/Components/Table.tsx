@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Table, Button, Input, Tag, Space, Typography, Switch } from 'antd';
+import { Table, Button, Input, Space, Typography, Switch } from 'antd';
 import { EditFilled } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
 
@@ -98,7 +98,7 @@ const UserTable = () => {
               {
                 onSuccess: () => {
                   toast.success('Cập nhật trạng thái thành công');
-                  queryClient.invalidateQueries({ queryKey: ['get-user'] }); 
+                  queryClient.invalidateQueries({ queryKey: ['get-user'] });
                   refetch();
                 },
                 onError: () => {
