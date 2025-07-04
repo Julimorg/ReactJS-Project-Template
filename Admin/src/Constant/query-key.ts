@@ -19,5 +19,7 @@ REFRESH_TOKEN: "refreshToken",
 PRODUCT_GATE: "productGate",
 GET_MOMO: "getMomo",
 RECEIPTER_STATISTIC: "receipterStatistic",
-RECEIPTER_STATISTIC_DETAIL: "receipterStatisticDetail"
+RECEIPTER_STATISTIC_DETAIL: "receipterStatisticDetail",
+PERMISSION:'permissison',
+PERMISSIONBYID:'permissionbyid',
 }
