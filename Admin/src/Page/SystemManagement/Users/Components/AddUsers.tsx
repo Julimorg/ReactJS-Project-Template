@@ -29,7 +29,7 @@ const AddUsers = () => {
       navigate('/users');
       setForm(initialFormState);
     },
-    onError: (err: AxiosError<{message?: string }>) => {
+    onError: (err: AxiosError<{ message?: string }>) => {
       const errorMessage = err.response?.data || 'Đã có lỗi xảy ra khi tạo người dùng!';
       toast.error(`${errorMessage}`);
       setForm(initialFormState);
@@ -49,7 +49,7 @@ const AddUsers = () => {
     setForm((prev) => {
       const exists = prev.permission_id?.includes(id);
       const newPermissions = exists
-        ? prev.permission_id?.filter((pid) => pid !== id)
+        ? prev.permission_id?.filter((pid: string) => pid !== id)
         : [...(prev.permission_id || []), id];
       return { ...prev, permission_id: newPermissions };
     });
