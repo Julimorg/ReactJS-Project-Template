@@ -10,6 +10,7 @@ type SelectedItemProps = {
   price: number;
   quantity: number;
   onAction: (action: ActionType, value?: number) => void;
+
   type?: string;
 };
 

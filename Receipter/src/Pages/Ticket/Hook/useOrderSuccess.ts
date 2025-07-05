@@ -1,7 +1,8 @@
 // hooks/useOrderSuccess.ts
 import { useMutation, UseMutationOptions } from '@tanstack/react-query';
 import { docApi } from '@/Api/docApi';
-import type { OrderSuccessResponse } from '@/Interface/OderSuccess';
+import { OrderSuccessResponse } from '@/Interface/TCash';
+
 
 type OrderSuccessPayload = {
   cart_id: string;

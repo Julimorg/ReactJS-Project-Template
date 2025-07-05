@@ -6,7 +6,7 @@ export type  ServiceItem ={
   quantity: number;
   price: number;
   customerType?: CustomerType;
-  discount_code:string;
+  discount_code?:string;
 }
 
 export type  OrderPayload= {
