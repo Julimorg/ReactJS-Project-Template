@@ -1,6 +1,6 @@
 import { useMutation, UseMutationOptions } from '@tanstack/react-query';
 import { docApi } from '@/Api/docApi';
-import type { OrderPayload, OrderResponse, OrderedService } from '@/Interface/SendOder';
+import type { OrderPayload, OrderResponse } from '@/Interface/SendOder';
 
 type UseSendOrderOptions = Omit<
   UseMutationOptions<OrderResponse, unknown, OrderPayload>,

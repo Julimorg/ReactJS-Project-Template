@@ -8,6 +8,7 @@ export type BookingItem= {
   price: number;
   quantity: number;
   type: 'Người lớn' | 'Trẻ em';
+  discountCode?: string;
 }
 
 export type  UserInfo ={
@@ -21,6 +22,7 @@ export type  BookingState = {
   totalPrice: number;
   userInfo: UserInfo;
   bookingTime: string;
+  discountCode?: string;
   setBooking: (items: BookingItem[], total: number, user: UserInfo, time: string) => void;
   clearBooking: () => void;
 }

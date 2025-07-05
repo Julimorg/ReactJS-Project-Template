@@ -40,7 +40,6 @@ const Ticket: React.FC = () => {
 
   const comboItems = services.filter((item) => item.is_Combo);
   const productItems = services.filter((item) => !item.is_Combo);
-  const [discountCode, setDiscountCode] = useState('');
 
   const handleAddItem = (service: TServiceItem) => {
     const title = service.service_name;
@@ -75,6 +74,7 @@ const Ticket: React.FC = () => {
             price: numericPrice,
             quantity: 1,
             type: selectedType,
+            discountCode: '',
           },
         ];
       }
@@ -102,7 +102,6 @@ const Ticket: React.FC = () => {
             return item;
           });
           break;
-
         case 'decrease':
           newItems = state.selectedItems.flatMap((item) => {
             if (item.title === title && item.type === type) {
@@ -146,8 +145,8 @@ const Ticket: React.FC = () => {
     }
 
     setBooking(selectedItems, totalPrice, userInfo, currentTime);
-    const payload = getBookingPayload(selectedItems, userInfo, discountCode);
 
+    const payload = getBookingPayload(selectedItems, userInfo);
     try {
       const response = await sendOrder.mutateAsync(payload);
       setOrderResponse(response);
@@ -158,9 +157,7 @@ const Ticket: React.FC = () => {
     }
   };
 
-  if (isLoading) {
-    return <Loading />;
-  }
+  if (isLoading) return <Loading />;
 
   const renderServiceCard = (service: TServiceItem) => {
     const displayPrice = service.discount_price ?? service.origin_price ?? 0;
@@ -241,16 +238,34 @@ const Ticket: React.FC = () => {
           <CurrentTime />
         </div>
 
-        <ul className="flex-1 min-h-0 mb-3 space-y-2 overflow-y-auto">
+        <ul className="flex-1 min-h-0 mb-3 space-y-3 overflow-y-auto">
           {selectedItems.map((item) => (
-            <SelectedItem
-              key={`${item.item_id}-${item.type}`}
-              title={item.title}
-              price={item.price}
-              quantity={item.quantity}
-              type={item.type}
-              onAction={(action, value) => handleItemAction(item.title, item.type, action, value)}
-            />
+            <div key={`${item.item_id}-${item.type}`} className="pb-3 space-y-1 border-b">
+              <SelectedItem
+                title={item.title}
+                price={item.price}
+                quantity={item.quantity}
+                type={item.type}
+                onAction={(action, value) => handleItemAction(item.title, item.type, action, value)}
+              />
+
+              <input
+                type="text"
+                placeholder="Nhập mã giảm giá"
+                value={item.discountCode || ''}
+                onChange={(e) =>
+                  useBookingStore.setState((state) => {
+                    const updatedItems = state.selectedItems.map((i) =>
+                      i.item_id === item.item_id && i.type === item.type
+                        ? { ...i, discountCode: e.target.value }
+                        : i
+                    );
+                    return { selectedItems: updatedItems };
+                  })
+                }
+                className="w-full px-3 py-1 text-sm border border-gray-300 rounded-md"
+              />
+            </div>
           ))}
         </ul>
 
@@ -259,25 +274,13 @@ const Ticket: React.FC = () => {
             <p className="text-base font-medium">TỔNG CỘNG</p>
             <p className="text-lg font-semibold">{formatCurrency(totalPrice)}</p>
           </div>
-          <div className="mb-3">
-            <label htmlFor="discount-code" className="block mb-1 text-sm font-medium text-gray-700">
-              Nhập mã giảm giá
-            </label>
-            <input
-              id="discount-code"
-              type="text"
-              value={discountCode}
-              onChange={(e) => setDiscountCode(e.target.value)}
-              placeholder="Ví dụ: SALE2024"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500"
-            />
-          </div>
 
           {checkOnShift && (
             <p className="mb-2 text-sm font-medium text-center text-red-600">
               Bạn Cần Bắt Đầu Ca Làm Để Đặt Vé
             </p>
           )}
+
           <ButtonText
             label="Đặt Vé"
             onClick={handleOrder}
