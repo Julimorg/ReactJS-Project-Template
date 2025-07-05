@@ -75,19 +75,25 @@ const EditDiscountServiceModal: React.FC<EditDiscountServiceModalProps> = ({
           />
         </Form.Item>
 
-        <InputNumber
-          style={{ width: '100%' }}
-          min={0}
-          max={100}
-          step={1}
-          placeholder="Nhập %"
-          stringMode={false}
-          onKeyDown={(e) => {
-            if (e.key === '.' || e.key === ',') {
-              e.preventDefault();
-            }
-          }}
-        />
+        <Form.Item
+          name="discount_value_vnd"
+          label="Giá trị giảm (%)"
+          rules={[{ required: true, message: 'Vui lòng nhập giá trị giảm (%)' }]}
+        >
+          <InputNumber
+            style={{ width: '100%' }}
+            min={0}
+            max={100}
+            step={1}
+            placeholder="Nhập %"
+            stringMode={false}
+            onKeyDown={(e) => {
+              if (e.key === '.' || e.key === ',') {
+                e.preventDefault();
+              }
+            }}
+          />
+        </Form.Item>
       </Form>
     </Modal>
   );
