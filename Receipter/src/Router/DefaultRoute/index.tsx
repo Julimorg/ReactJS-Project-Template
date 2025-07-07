@@ -11,6 +11,7 @@ import DetailTicketPage from '@/Pages/DetailTicket/DetailTicketPage';
 import PayInfo from '@/Pages/Ticket/Payment/PayInfo';
 import Invoice from '@/Pages/Ticket/Invoice/Invoice';
 import { TestSignalR } from '@/Pages/testSignalR/testSignalR';
+import PosInfo from '@/Pages/PosDeviceIno/PosDeviceInfo';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -38,6 +39,7 @@ const DefaultRouter = () => {
         <Route path="/shift" element={<Shift />} />
         <Route path="/report" element={<Report />} />
         <Route path="/testsignalR" element={<TestSignalR />} />
+        <Route path="/pos-device" element={<PosInfo />} />
       </Route>
     </Routes>
   );
