@@ -43,3 +43,9 @@ export type DiscountCodeUpdate ={
   end_date: string;   
  
 }
+
+
+export type  ServiceList= {
+  service_id: string;
+  service_name: string;
+}
