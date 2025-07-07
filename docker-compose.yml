@@ -19,3 +19,13 @@ services:
       - "3002:5173" 
     container_name: receipter_fe
     restart: always
+
+  superadmin:
+    build:
+      context: ./SuperAdmin
+      dockerfile: Dockerfile
+    ports:
+      - "3003:5175" 
+    container_name: SA_fe
+    restart: always
+
