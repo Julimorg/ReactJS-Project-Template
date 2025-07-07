@@ -3,7 +3,7 @@ import axios from "axios";
 // const API_URL_BROKER = import.meta.env.VITE_BASE_URL_BROKER_DEV;
 
 const AxiosClientBroker = axios.create({
-  baseURL: `http://broker.thanhtoanct.com`,
+  baseURL: 'https://broker.stlsolution.com',
   headers: {
     "Content-Type": "application/json",
   },
