@@ -52,7 +52,7 @@ const EditDiscountServiceModal: React.FC<EditDiscountServiceModalProps> = ({
         form={form}
         initialValues={{
           discount_type: 'PERCENTAGE',
-          discount_value_vnd: 0,
+          // discount_value_vnd: 0,
         }}
       >
         <Form.Item
@@ -81,8 +81,8 @@ const EditDiscountServiceModal: React.FC<EditDiscountServiceModalProps> = ({
                 if (typeof value === 'string' && /[.,]/.test(value)) {
                   return Promise.reject(new Error('Không được nhập dấu phẩy hoặc chấm'));
                 }
-                if (typeof value === 'number' && (value < 0 || value > 100)) {
-                  return Promise.reject(new Error('Nhập từ 0 đến 100%'));
+                if (typeof value === 'number' && (value < 1 || value > 100)) {
+                  return Promise.reject(new Error('Nhập từ 1 đến 100%'));
                 }
                 return Promise.resolve();
               },
