@@ -154,6 +154,7 @@ const Ticket: React.FC = () => {
       navigate('/pay-info');
     } catch (error) {
       alert('Đặt vé thất bại, vui lòng thử lại!');
+      console.log(error);
     }
   };
 
