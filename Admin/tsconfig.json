@@ -3,7 +3,9 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"]
-    }
+    },
+        "experimentalDecorators": true,
+    "erasableSyntaxOnly": false
   },
   "files": [],
   "references": [
