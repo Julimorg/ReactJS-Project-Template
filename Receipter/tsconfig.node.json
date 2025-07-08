@@ -6,7 +6,7 @@
     "module": "ESNext",
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "outDir": "./public/Electron",
+    "outDir": "./dist-electron",
     "typeRoots": ["./node_modules/@types", "./types"],
 
     /* Bundler mode */
@@ -24,5 +24,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["vite.config.ts", "public/Electron/Electron.ts", "public/Electron/preload.ts"]
+  "include": ["vite.config.ts", "public/electron/main.ts", "public/electron/preload.ts"]
 }

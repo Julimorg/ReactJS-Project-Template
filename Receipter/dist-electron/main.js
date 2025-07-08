@@ -13,7 +13,7 @@ function createWindow() {
         width,
         height,
         title: 'Zentry man',
-        icon: path.join(__dirname, 'zentry.webp'),
+        icon: path.join(__dirname, './public/zentryIcon.ico'),
         resizable: true,
         minimizable: true,
         maximizable: true,
@@ -28,11 +28,15 @@ function createWindow() {
             preload: preloadPath,
         },
     });
-    win.loadURL(isDev
-        ? 'http://localhost:5173'
-        : `file://${path.join(__dirname, '../dist/index.html')}`);
+    // console.log('isDev mode:', isDev);
+    // console.log("Hello World");
     if (isDev) {
+        win.loadURL('http://localhost:5173');
         win.webContents.openDevTools();
+    }
+    else {
+        // Sử dụng loadFile thay vì loadURL
+        win.loadFile(path.join(__dirname, '../dist/index.html'));
     }
 }
 ipcMain.handle('get-ip-address', async () => {
