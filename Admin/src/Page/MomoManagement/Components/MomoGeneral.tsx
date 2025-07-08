@@ -34,8 +34,7 @@ const MomoGeneral: React.FC = () => {
 
   const { data, isLoading, error } = useGetMomo();
   const { mutate: updateMomo, isPending } = useUpdateMomo();
-  const { mutate: AddMomo } = useAddMomo();
-
+  const { mutate: addMomo } = useAddMomo();
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
@@ -54,58 +53,36 @@ const MomoGeneral: React.FC = () => {
     form.resetFields();
     setIsEditMode(false);
     setIsModalOpen(true);
-
   };
 
-  const handleSaveUpdateMomo = () => {
+  const handleSave = () => {
     form.validateFields().then((values) => {
-      updateMomo(
-        { ...values, id: data?.id },
-        {
+      if (isEditMode) {
+        updateMomo(
+          { ...values, id: data?.id },
+          {
+            onSuccess: () => {
+              messageApi.success('Cập nhật thành công!');
+              setIsModalOpen(false);
+            },
+            onError: () => {
+              messageApi.error('Cập nhật thất bại!');
+            },
+          }
+        );
+      } else {
+        addMomo(values, {
           onSuccess: () => {
-            messageApi.success(
-              isEditMode ? 'Cập nhật thành công!' : 'Thêm mới thành công!'
-            );
+            messageApi.success('Thêm mới thành công!');
             setIsModalOpen(false);
           },
           onError: () => {
-            messageApi.error(
-              isEditMode ? 'Cập nhật thất bại!' : 'Thêm mới thất bại!'
-            );
+            messageApi.error('Thêm mới thất bại!');
           },
-        }
-      );
+        });
+      }
     });
   };
-  const handleSaveAddMomo = () => {
-  form.validateFields().then((values) => {
-    if (isEditMode) {
-      AddMomo(
-        { ...values, id: data?.id },
-        {
-          onSuccess: () => {
-            messageApi.success('Cập nhật thành công!');
-            setIsModalOpen(false);
-          },
-          onError: () => {
-            messageApi.error('Cập nhật thất bại!');
-          },
-        }
-      );
-    } else {
-      AddMomo(values, {
-        onSuccess: () => {
-          messageApi.success('Thêm mới thành công!');
-          setIsModalOpen(false);
-        },
-        onError: () => {
-          messageApi.error('Thêm mới thất bại!');
-        },
-      });
-    }
-  });
-};
-
 
   const renderField = (
     label: string,
@@ -157,7 +134,9 @@ const MomoGeneral: React.FC = () => {
         >
           Thông tin thanh toán MoMo
         </Typography.Title>
+
         {isLoading && <Loading />}
+
         <div className="flex justify-between mt-6 h-20">
           <Button type="primary" onClick={handleAdd}>
             Thêm công ty
@@ -201,44 +180,7 @@ const MomoGeneral: React.FC = () => {
       <Modal
         title={isEditMode ? 'Cập nhật thông tin MoMo' : 'Thêm công ty MoMo'}
         open={isModalOpen}
-        onOk={handleSaveUpdateMomo}
-        onCancel={() => setIsModalOpen(false)}
-        okText="Lưu"
-        cancelText="Hủy"
-        confirmLoading={isPending}
-      >
-        <Form layout="vertical" form={form}>
-          <Form.Item
-            name="org_name"
-            label="Tên tổ chức"
-            rules={[{ required: true }]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item name="momoDomain" label="Tên miền MoMo">
-            <Input />
-          </Form.Item>
-          <Form.Item name="partnerCode" label="Mã đối tác">
-            <Input />
-          </Form.Item>
-          <Form.Item name="redirectUrl" label="URL chuyển hướng">
-            <Input />
-          </Form.Item>
-          <Form.Item name="ipnUrl" label="URL IPN">
-            <Input />
-          </Form.Item>
-          <Form.Item name="secretKey" label="Khóa bí mật">
-            <Input.Password />
-          </Form.Item>
-          <Form.Item name="accessKey" label="Khóa truy cập">
-            <Input.Password />
-          </Form.Item>
-        </Form>
-      </Modal>
-      <Modal
-        title={isEditMode ? 'Thêm thông tin MoMo' : 'Thêm công ty MoMo'}
-        open={isModalOpen}
-        onOk={handleSaveAddMomo}
+        onOk={handleSave}
         onCancel={() => setIsModalOpen(false)}
         okText="Lưu"
         cancelText="Hủy"
