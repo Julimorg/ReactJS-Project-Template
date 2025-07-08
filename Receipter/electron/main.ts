@@ -1,34 +1,30 @@
-import { app, BrowserWindow, screen } from 'electron';
+import { app, BrowserWindow, screen, ipcMain } from 'electron';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import isDev from 'electron-is-dev';
+import os from 'os';
 
-
-//? Lấy __dirname tương tự như CommonJS
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-
-
 function createWindow() {
-  const preloadPath = path.join(__dirname, 'preload.js'); 
+  const preloadPath = path.join(__dirname, 'preload.js');
   console.log('Preload path:', preloadPath);
 
   const { width, height } = screen.getPrimaryDisplay().workAreaSize;
 
-
   const win = new BrowserWindow({
-    width: width, // custome width và height
-    height: height,
-    title: "Zentry man",
-    icon: path.join(__dirname, 'zentry.webp'),
-    resizable: true, // Thay đổi khung desktop
-    minimizable: true, // thu nhỏ khung
-    maximizable: true,  // phóng to khung
-    autoHideMenuBar: false,  // hiện menu bar
-    frame: true,  // Hiện thị khung cửa sổ
-    transparent: false, // cửa sổ trong suốt
-    fullscreen: false, // set fullscreen
+    width,
+    height,
+    title: 'Zentry man',
+    icon: path.join(__dirname, './public/zentryIcon.ico'),
+    resizable: true,
+    minimizable: true,
+    maximizable: true,
+    autoHideMenuBar: false,
+    frame: true,
+    transparent: false,
+    fullscreen: false,
     webPreferences: {
       contextIsolation: true,
       sandbox: true,
@@ -36,18 +32,41 @@ function createWindow() {
       preload: preloadPath,
     },
   });
-
-  win.loadURL(
-    isDev
-      ? 'http://localhost:5173' 
-      : `file://${path.join(__dirname, '../dist/index.html')}`
-  );
-
-  if (isDev) {
+// console.log('isDev mode:', isDev);
+// console.log("Hello World");
+if (isDev) {
+    win.loadURL('http://localhost:5173');
     win.webContents.openDevTools();
+  } else {
+    // Sử dụng loadFile thay vì loadURL
+    win.loadFile(path.join(__dirname, '../dist/index.html'));
   }
-  
 }
+
+ipcMain.handle('get-ip-address', async () => {
+  try {
+    const networkInterfaces = os.networkInterfaces();
+    let ipAddress: string | undefined;
+
+    for (const interfaceName in networkInterfaces) {
+      const interfaces = networkInterfaces[interfaceName];
+      if (interfaces) {
+        for (const iface of interfaces) {
+          if (iface.family === 'IPv4' && !iface.internal) {
+            ipAddress = iface.address;
+            break;
+          }
+        }
+      }
+      if (ipAddress) break;
+    }
+
+    return ipAddress || 'Không tìm thấy địa chỉ IP';
+  } catch (error) {
+    console.error('Lỗi khi lấy IP:', error);
+    return 'Lỗi khi lấy IP';
+  }
+});
 
 app.whenReady().then(() => {
   createWindow();

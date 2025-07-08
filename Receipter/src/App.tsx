@@ -4,12 +4,12 @@ import localeVN from 'antd/locale/vi_VN';
 // import { ThemeProvider } from 'styled-components';
 import 'antd/dist/reset.css';
 // import { useEffect, useState } from 'react';
-import { BrowserRouter } from 'react-router-dom';
+// import { BrowserRouter } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.css';
-import Loading from '@/Components/Loading';
+// import Loading from '@/Components/Loading';
 
 import DefaultRouter from '@/Router/DefaultRoute/index';
-import { useIsFetching, useIsMutating } from '@tanstack/react-query';
+// import { useIsFetching, useIsMutating } from '@tanstack/react-query';
 import React from 'react';
 // import PrivateRoute from './Router/PrivateRoute';
 function App() {
@@ -52,10 +52,10 @@ function App() {
         {/* <Loading></Loading> */}
         {/* {isFetching + isMutating !== 0 && <Loading />} */}
 
-        <BrowserRouter>
+        {/* <BrowserRouter> */}
           <DefaultRouter />
           {/* <PrivateRoute /> */}
-        </BrowserRouter>
+        {/* </BrowserRouter> */}
       </ConfigProvider>
     </React.StrictMode>
   );

@@ -14,19 +14,32 @@
     "build": "vite build && tsc -p electron",
     "build:all": "yarn build && electron-builder",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "preview": "vite preview"
   },
   "build": {
-    "appId": "com.yourapp.id",
+    "appId": "com.zentryman.app",
+    "productName": "Zentry Man",
     "files": [
-      "dist",
-      "dist-electron"
+      "dist/**/*",
+      "dist-electron/**/*",
+      "node_modules/**/*"
     ],
     "directories": {
-      "buildResources": "assets"
-    }
+      "buildResources": "public",
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "./public/zentryIcon.ico"
+    },
+    "asar": false
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -39,6 +52,7 @@
     "@tanstack/react-query-devtools": "^5.75.7",
     "antd": "^5.25.2",
     "axios": "^1.9.0",
+    "electron-is-dev": "^3.0.1",
     "flag-icon-css": "^4.1.7",
     "i18next": "^25.1.2",
     "i18next-browser-languagedetector": "^8.1.0",
@@ -77,7 +91,6 @@
     "concurrently": "^9.1.2",
     "electron": "^36.4.0",
     "electron-builder": "^26.0.12",
-    "electron-is-dev": "^3.0.1",
     "eslint": "^9.25.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.19",
