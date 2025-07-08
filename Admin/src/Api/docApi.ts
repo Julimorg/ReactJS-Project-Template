@@ -244,6 +244,19 @@ GetMomo: async(): Promise<MomoResponse> => {
   const res = await axiosClient.get(url);
   return res.data;
 },
+/*--------------------------------------Update Momo-------------------------------------------------------------- */
+UpdateMomo: async (id: string, body: Partial<MomoResponse>): Promise<MomoResponse> => {
+  const url = `/momo/${id}`;
+  const res = await axiosClient.patch(url, body);
+  return res.data;
+},
+/*--------------------------------------Add Momo-------------------------------------------------------------- */
+AddMomo: async (id: string, body: Partial<MomoResponse>): Promise<MomoResponse> => {
+  const url = `/momo/${id}`;
+  const res = await axiosClient.post(url, body);
+  return res.data;
+},
+
 /*--------------------------------------Get all permission-------------------------------------------------------------- */
 
 getAllPermission:async():Promise<Permission[]>=>{
