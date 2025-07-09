@@ -14,6 +14,7 @@ interface ServiceFormProps {
   onImageChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   error?: string;
   isEnglish?: boolean;
+  showComboCheckbox?: boolean;
 }
 
 const ServiceForm: React.FC<ServiceFormProps> = ({
@@ -23,6 +24,7 @@ const ServiceForm: React.FC<ServiceFormProps> = ({
   onImageChange,
   error,
   isEnglish = false,
+  showComboCheckbox = false,
 }) => {
   const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
@@ -96,16 +98,20 @@ const ServiceForm: React.FC<ServiceFormProps> = ({
             />
           )}
 
-          <label className="inline-flex items-center mt-3">
-            <input
-              type="checkbox"
-              name="is_combo"
-              checked={!!formData.is_combo}
-              onChange={onChange}
-              className="mr-2"
-            />
-            Là combo
-          </label>
+          {showComboCheckbox && !isEnglish && (
+            <>
+              <label className="inline-flex items-center mt-3">
+                <input
+                  type="checkbox"
+                  name="is_combo"
+                  checked={!!formData.is_combo}
+                  onChange={onChange}
+                  className="mr-2"
+                />
+                Là combo
+              </label>
+            </>
+          )}
         </>
       )}
 

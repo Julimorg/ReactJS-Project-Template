@@ -5,8 +5,9 @@ import { toast } from 'react-toastify';
 import Loading from '@/Components/Loading';
 import { useLanguage } from '@/Auth/Login/Hook/usegetLanguage';
 import type { Language } from '@/Interface/TLanguage';
-import { ServiceForm } from './EditTicket';
+
 import { useCreateService } from '../hook/usecreateService';
+import ServiceForm from './ServiceForm';
 
 const CreateService: React.FC = () => {
   const navigate = useNavigate();
@@ -29,6 +30,7 @@ const CreateService: React.FC = () => {
     type: '',
     price: '',
     description: '',
+    is_combo: false,
   });
 
   const [errors, setErrors] = useState<{ vi?: string; en?: string; language?: string }>({});
@@ -47,8 +49,9 @@ const CreateService: React.FC = () => {
   };
 
   const handleChangeEn = (e: React.ChangeEvent<any>) => {
-    const { name, value } = e.target;
-    setFormEn((prev) => ({ ...prev, [name]: value }));
+    const { name, type, value, checked } = e.target;
+    const val = type === 'checkbox' ? checked : value;
+    setFormEn((prev) => ({ ...prev, [name]: val }));
   };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -133,9 +136,8 @@ const CreateService: React.FC = () => {
     <form onSubmit={handleSubmit} className="max-w-4xl p-6 mx-auto bg-white rounded shadow">
       <h2 className="mb-6 text-2xl font-semibold text-center">Tạo dịch vụ mới</h2>
 
-      {/* Chọn ngôn ngữ */}
       <div className="mb-4">
-        <label className="block mb-2 font-medium">Chọn ngôn ngữ gốc</label>
+        <label className="block mb-2 font-medium">Chọn ngôn ngữ</label>
         <select
           className="w-full p-2 border rounded"
           value={selectedLangId}
@@ -151,7 +153,6 @@ const CreateService: React.FC = () => {
         {errors.language && <p className="mt-1 text-sm text-red-600">{errors.language}</p>}
       </div>
 
-      {/* Đối tượng khách hàng */}
       <div className="mb-4">
         <label className="block mb-2 font-medium">Đối tượng khách hàng</label>
         <select
@@ -165,7 +166,6 @@ const CreateService: React.FC = () => {
         </select>
       </div>
 
-      {/* Form input */}
       <div className={`grid gap-8 ${isVietnamese ? 'grid-cols-1' : 'grid-cols-2'}`}>
         <ServiceForm
           title="Tiếng Việt"
@@ -174,6 +174,7 @@ const CreateService: React.FC = () => {
           onImageChange={handleImageChange}
           error={errors.vi}
           isEnglish={false}
+          showComboCheckbox={true}
         />
         {!isVietnamese && (
           <ServiceForm
@@ -186,7 +187,6 @@ const CreateService: React.FC = () => {
         )}
       </div>
 
-      {/* Buttons */}
       <div className="flex justify-end mt-6">
         <button
           type="button"

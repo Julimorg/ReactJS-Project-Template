@@ -4,6 +4,7 @@ import { toast } from 'react-toastify';
 import Loading from '@/Components/Loading';
 import { useDetailSevice } from '../hook/usegetDtailService';
 import { useUpdateService } from '../hook/useupdateService';
+import ServiceForm from './ServiceForm';
 
 const EditService: React.FC = () => {
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ const EditService: React.FC = () => {
     price: '',
     description: '',
     image: '' as string | File,
-    is_Combo: false,
+    is_combo: false,
   });
 
   const [formEn, setFormEn] = useState({
@@ -42,7 +43,7 @@ const EditService: React.FC = () => {
       price: data.price?.toString() || '',
       description: data.description || '',
       image: data.image || '',
-      is_Combo: data.is_Combo || false,
+      is_combo: data.is_Combo || false,
     });
 
     setFormEn({
@@ -115,7 +116,7 @@ const EditService: React.FC = () => {
     formData.append('type', formVi.type);
     formData.append('price', formVi.price);
     formData.append('description', formVi.description);
-    formData.append('is_Combo', String(formVi.is_Combo));
+    formData.append('is_Combo', String(formVi.is_combo));
 
     if (formVi.image instanceof File) {
       formData.append('image', formVi.image);
@@ -151,7 +152,7 @@ const EditService: React.FC = () => {
           onChange={handleViChange}
           onImageChange={handleImageUpload}
           error={errors.vi}
-          isImageValid={isImageValid}
+          showComboCheckbox={false}
         />
         <ServiceForm
           title="Tiếng Anh"
@@ -183,89 +184,3 @@ const EditService: React.FC = () => {
 };
 
 export default EditService;
-
-export interface ServiceFormProps {
-  title: string;
-  formData: any;
-  onChange: (e: React.ChangeEvent<any>) => void;
-  onImageChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  error?: string;
-  isEnglish?: boolean;
-  isImageValid?: boolean;
-}
-
-export const ServiceForm: React.FC<ServiceFormProps> = ({
-  title,
-  formData,
-  onChange,
-  onImageChange,
-  error,
-  isEnglish = false,
-  isImageValid = true,
-}) => (
-  <div>
-    <h3 className="mb-2 text-lg font-semibold">{title}</h3>
-
-    <label className="block mb-2 font-medium">{isEnglish ? 'Service Name' : 'Tên dịch vụ'}</label>
-    <input
-      name="name"
-      value={formData.name}
-      onChange={onChange}
-      className="w-full p-2 border rounded"
-    />
-
-    <label className="block mt-4 mb-2 font-medium">{isEnglish ? 'Service Type' : 'Loại'}</label>
-    <input
-      name="type"
-      value={formData.type}
-      onChange={onChange}
-      className="w-full p-2 border rounded"
-    />
-
-    <label className="block mt-4 mb-2 font-medium">{isEnglish ? 'Price' : 'Giá'}</label>
-    <input
-      name="price"
-      type="number"
-      value={formData.price}
-      onChange={onChange}
-      className="w-full p-2 border rounded"
-    />
-
-    <label className="block mt-4 mb-2 font-medium">{isEnglish ? 'Description' : 'Mô tả'}</label>
-    <textarea
-      name="description"
-      value={formData.description}
-      onChange={onChange}
-      className="w-full p-2 border rounded"
-    />
-
-    {!isEnglish && onImageChange && (
-      <>
-        <label className="block mt-4 mb-2 font-medium">Hình ảnh</label>
-        <input
-          type="file"
-          name="image"
-          accept="image/*"
-          onChange={onImageChange}
-          className="w-full p-2 border rounded"
-        />
-        {formData.image && (
-          <img
-            src={
-              formData.image instanceof File ? URL.createObjectURL(formData.image) : formData.image
-            }
-            alt="Preview"
-            className="w-40 h-40 mt-2 border rounded"
-          />
-        )}
-        {!isImageValid && (
-          <p className="mt-2 text-sm text-red-600">
-            Ảnh không hợp lệ. Chỉ chấp nhận JPG, PNG, WEBP.
-          </p>
-        )}
-      </>
-    )}
-
-    {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
-  </div>
-);
