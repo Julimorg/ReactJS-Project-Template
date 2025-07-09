@@ -1,15 +1,19 @@
 import { app, BrowserWindow, screen, ipcMain } from 'electron';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import isDev from 'electron-is-dev';
 import os from 'os';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import fs from 'fs';
+import { machineId } from 'node-machine-id'; // Sửa cách import
 
 function createWindow() {
-  const preloadPath = path.join(__dirname, 'preload.js');
+  const preloadPath = path.join(__dirname, 'preload.cjs');
   console.log('Preload path:', preloadPath);
+
+  if (!fs.existsSync(preloadPath)) {
+    console.error('Lỗi: File preload.cjs không tồn tại tại:', preloadPath);
+  } else {
+    console.log('File preload.cjs tồn tại');
+  }
 
   const { width, height } = screen.getPrimaryDisplay().workAreaSize;
 
@@ -32,17 +36,16 @@ function createWindow() {
       preload: preloadPath,
     },
   });
-// console.log('isDev mode:', isDev);
-// console.log("Hello World");
-if (isDev) {
+
+  if (isDev) {
     win.loadURL('http://localhost:5173');
     win.webContents.openDevTools();
   } else {
-    // Sử dụng loadFile thay vì loadURL
     win.loadFile(path.join(__dirname, '../dist/index.html'));
   }
 }
 
+// Handle lấy IP Device
 ipcMain.handle('get-ip-address', async () => {
   try {
     const networkInterfaces = os.networkInterfaces();
@@ -54,6 +57,7 @@ ipcMain.handle('get-ip-address', async () => {
         for (const iface of interfaces) {
           if (iface.family === 'IPv4' && !iface.internal) {
             ipAddress = iface.address;
+            console.log('IP Address:', ipAddress);
             break;
           }
         }
@@ -68,7 +72,47 @@ ipcMain.handle('get-ip-address', async () => {
   }
 });
 
+// Handle lấy Machine ID
+ipcMain.handle('get-machine-id', async () => {
+  try {
+    const id = await machineId(); // Gọi hàm machineId trực tiếp
+    console.log('Machine ID:', id);
+    return id;
+  } catch (error) {
+    console.error('Lỗi khi lấy Machine ID:', error);
+    return 'Lỗi khi lấy Machine ID';
+  }
+});
+
+// Handle lấy địa chỉ MAC
+ipcMain.handle('get-mac-address', async () => {
+  try {
+    const networkInterfaces = os.networkInterfaces();
+    let macAddress: string | undefined;
+
+    for (const interfaceName in networkInterfaces) {
+      const interfaces = networkInterfaces[interfaceName];
+      if (interfaces) {
+        for (const iface of interfaces) {
+          if (iface.mac && !iface.internal) {
+            macAddress = iface.mac;
+            console.log('MAC Address:', macAddress);
+            break;
+          }
+        }
+      }
+      if (macAddress) break;
+    }
+
+    return macAddress || 'Không tìm thấy địa chỉ MAC';
+  } catch (error) {
+    console.error('Lỗi khi lấy MAC:', error);
+    return 'Lỗi khi lấy MAC';
+  }
+});
+
 app.whenReady().then(() => {
+  console.log('Electron app đã sẵn sàng');
   createWindow();
 
   app.on('activate', () => {
