@@ -17,3 +17,8 @@ export type UpdateOrg = {
   end: string;  
   status: boolean;  
 };
+
+export type DeleteOrgRs={
+  stcode:string;
+  msg:string
+}

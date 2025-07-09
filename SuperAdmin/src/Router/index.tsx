@@ -1,11 +1,10 @@
 import { Outlet, Route, Routes } from 'react-router-dom';
-import Dashboard from '@/Page/hello/hello';
+
 import Sidebar from '@/Components/SideBar/SideBar';
-import Users from '@/Page/Users/Users';
-import AddUsers from '@/Page/Users/Components/AddUsers';
+
 import Permission from '@/Page/Permission/Permission';
 import Login from '@/Auth/Login';
-
+import Orgs from '@/Page/Org/Org';
 
 const DefaultRouter = () => {
   const LayoutWithNavbar = () => (
@@ -22,10 +21,8 @@ const DefaultRouter = () => {
       <Route path="/" element={<Login />} />
 
       <Route element={<LayoutWithNavbar />}>
-        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/role-permission" element={<Permission />} />
-        <Route path="/add-user" element={<AddUsers />} />
-        <Route path="/company-management" element={<Users />} />
+        <Route path="/company-management" element={<Orgs />} />
       </Route>
     </Routes>
   );

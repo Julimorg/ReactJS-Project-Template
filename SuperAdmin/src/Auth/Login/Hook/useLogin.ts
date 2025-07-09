@@ -1,7 +1,8 @@
 import { useMutation } from '@tanstack/react-query';
-import { docApi } from '@/Api/docApi';
+
 import type { Login, LoginResponseTokenData } from '@/Interface/auth';
 import { useAuthStore } from '@/Store/auth';
+import { docApi } from '@/API/docApi';
 
 export const useLogin = () => {
   const setTokens = useAuthStore((state) => state.setTokens);
