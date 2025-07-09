@@ -3,7 +3,8 @@ import type { UseQueryOptions } from "@tanstack/react-query";
 
 import { QueryKeys } from "@/Constant/query-key";
 import type { LanguageResponse } from "@/Interface/TLanguage";
-import { docApi } from "@/Api/docApi";
+import { docApi } from "@/API/docApi";
+
 
 type UseLanguageOptions = Omit<
   UseQueryOptions<LanguageResponse, unknown>,
