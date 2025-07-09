@@ -1,20 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import type { DevRegisterRequest } from '@/Interface/DevRegisterRequest';
+import type { Permission } from '@/Interface/Permission';
 
-interface Permission {
-  permission_id: string;
-  permission_name: string;
-  description: string;
-}
 
-interface DevRegisterRequest {
-  username: string;
-  email: string;
-  fullname: string;
-  password: string;
-  role: string;
-  permission_id: string[];
-}
+
 
 const mockPermissions: Permission[] = [
   { permission_id: 'p1', permission_name: 'Quyền Xem', description: 'Cho phép xem dữ liệu' },
