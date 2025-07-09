@@ -61,7 +61,7 @@ const Login: React.FC = () => {
     <>
       {loading && <Loading />}
 
-      <div className="relative flex items-center justify-center min-h-screen  bg-loginbg">
+      <div className="relative flex items-center justify-center min-h-screen bg-loginbg">
         <div className="absolute flex items-center space-x-4 top-10">
           <div className="flex items-center justify-center w-12 h-12 bg-black rounded-lg">
             <span className="text-3xl font-bold text-pink-100">Z</span>
@@ -101,7 +101,7 @@ const Login: React.FC = () => {
             
               rules={[{ required: true, message: t('login.usernamePlaceholder') }]}
             >
-              <Icons.Input placeholder={t('login.usernamePlaceholder')}  className="h-16 text-lg px-4"/>
+              <Icons.Input placeholder={t('login.usernamePlaceholder')}  className="h-16 px-4 text-lg"/>
             </Icons.Form.Item>
 
             <Icons.Form.Item
@@ -110,7 +110,7 @@ const Login: React.FC = () => {
               rules={[{ required: true, message: t('login.passwordPlaceholder') }]}
               className='mb-[3rem]'
             >
-              <Icons.Input.Password placeholder={t('login.passwordPlaceholder')} className="h-16 text-lg px-4" />
+              <Icons.Input.Password placeholder={t('login.passwordPlaceholder')} className="h-16 px-4 text-lg" />
             </Icons.Form.Item>
 
             <Icons.Form.Item>
@@ -118,7 +118,7 @@ const Login: React.FC = () => {
                 type="primary"
                 htmlType="submit"
                 loading={loading}
-                className="w-full bg-green-600 hover:bg-green-700 h-16 text-lg px-4"
+                className="w-full h-16 px-4 text-lg bg-green-600 hover:bg-green-700"
               >
                 {t('login.loginButton')}
               </Icons.Button>

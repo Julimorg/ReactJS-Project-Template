@@ -111,7 +111,7 @@ createServiceDiscount:async(body:CreateDiscountService):Promise<DiscountServiceR
     body: EditDiscountService
   ): Promise<DiscountServiceRs> => {
     const url = `price/edit/${id}`;
-    const res = await axiosClient.post(url, body);
+    const res = await axiosClient.patch(url, body);
     return res.data;
   },
  /*--------------------------------------getalldiscount service --------------------------------------------------------------- */
