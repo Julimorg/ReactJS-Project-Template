@@ -55,7 +55,7 @@ const Table = () => {
   };
 
   if (isLoading) return <p>Đang tải danh sách tổ chức...</p>;
-  if (isError) return <p>Đã xảy ra lỗi khi tải tổ chức.</p>;
+  if (isError) return <p>Đã xảy ra lỗi khi tải tổ chức</p>;
 
   return (
     <div>
