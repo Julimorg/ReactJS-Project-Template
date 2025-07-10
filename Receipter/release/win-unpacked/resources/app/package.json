@@ -6,7 +6,7 @@
   "engines": {
     "node": "20.x"
   },
-  "main": "dist-electron/main.js",
+  "main": "dist-electron/main.cjs",
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",

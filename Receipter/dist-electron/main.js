@@ -11,12 +11,13 @@ const fs_1 = __importDefault(require("fs"));
 const node_machine_id_1 = require("node-machine-id"); // Sửa cách import
 function createWindow() {
     const preloadPath = node_path_1.default.join(__dirname, 'preload.cjs');
-    console.log('Preload path:', preloadPath);
+    console.log('-- Preload path:', preloadPath);
+    console.log(`-- Index file : ${node_path_1.default.join(node_path_1.default.dirname(process.execPath), './dist/index.html')}`);
     if (!fs_1.default.existsSync(preloadPath)) {
         console.error('Lỗi: File preload.cjs không tồn tại tại:', preloadPath);
     }
     else {
-        console.log('File preload.cjs tồn tại');
+        console.log('File preload.cjs exist');
     }
     const { width, height } = electron_1.screen.getPrimaryDisplay().workAreaSize;
     const win = new electron_1.BrowserWindow({
@@ -39,11 +40,25 @@ function createWindow() {
         },
     });
     if (electron_is_dev_1.default) {
-        win.loadURL('http://localhost:5173');
+        console.log('Running in development mode, loading URL: http://localhost:5173');
+        win.loadURL('http://localhost:5173').catch((err) => {
+            console.error('Lỗi khi tải URL:', err);
+        });
         win.webContents.openDevTools();
     }
     else {
-        win.loadFile(node_path_1.default.join(__dirname, '../dist/index.html'));
+        // Sử dụng file: scheme rõ ràng
+        const indexPath = `file://${node_path_1.default.join(node_path_1.default.dirname(process.execPath), './dist/index.html')}`;
+        console.log('Running in production mode, loading file:', indexPath);
+        if (!fs_1.default.existsSync(node_path_1.default.join(process.resourcesPath, 'app/dist/index.html'))) {
+            console.error('Lỗi: File index.html không tồn tại tại:', node_path_1.default.join(process.resourcesPath, './dist/index.html'));
+        }
+        else {
+            console.log('File index.html tồn tại');
+        }
+        win.loadURL(indexPath).catch((err) => {
+            console.error('Lỗi khi tải file index.html:', err);
+        });
     }
 }
 // Handle lấy IP Device
@@ -111,7 +126,7 @@ electron_1.ipcMain.handle('get-mac-address', async () => {
     }
 });
 electron_1.app.whenReady().then(() => {
-    console.log('Electron app đã sẵn sàng');
+    // console.log('Electron app đã sẵn sàng');
     createWindow();
     electron_1.app.on('activate', () => {
         if (electron_1.BrowserWindow.getAllWindows().length === 0)

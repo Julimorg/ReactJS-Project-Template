@@ -1,7 +1,7 @@
 export interface ElectronAPI {
-  sendMessage: (message: string) => void;
-  onMessage: (callback: (event: Electron.IpcRendererEvent, ...args: unknown[]) => void) => void;
   getIpAddress: () => Promise<string>;
+  getMachineId: () => Promise<string>;
+  getMacAddress: () => Promise<string>;
 }
 
 declare global {
