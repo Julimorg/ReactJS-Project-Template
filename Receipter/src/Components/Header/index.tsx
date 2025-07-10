@@ -1,3 +1,4 @@
+
 import { Icons } from '@/Components/Icons';
 import { useAuthStore } from '@/Store/auth';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
@@ -5,17 +6,19 @@ import ModalBox from '../ModalBox/ModalBox';
 import { useState, useEffect, useRef } from 'react';
 import { useShiftStore } from '@/Hook/LocalUseContext/CrashierShift/ShiftProvider';
 import ChangePasswordModal from './Component/ChangePasswordModal';
+import PosDeviceModal from './Component/PosDeviceInfoModal';
 
 const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const userName = useAuthStore((state) => state.userName);
   const location = useLocation();
-  const { resetShift, checkOnShift, checkOffShift } = useShiftStore();
+  const { resetShift, checkOffShift } = useShiftStore();
 
   const [showOnShiftModal, setShowOnShiftModal] = useState(false);
   const [showOffShiftModal, setShowOffShiftModal] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
+  const [showPosDeviceInfoModal, setShowPosDeviceInfoModal] = useState(false);
 
   const userMenuRef = useRef<HTMLDivElement>(null);
   const selectedKey = location.pathname.split('/')[1] || 'dashboard';
@@ -33,6 +36,8 @@ const Navbar: React.FC = () => {
     const handleClickOutside = (e: MouseEvent) => {
       if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
         setShowUserMenu(false);
+        setShowPosDeviceInfoModal(false); 
+        setShowChangePasswordModal(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -44,9 +49,7 @@ const Navbar: React.FC = () => {
     { key: 'ticket', label: 'Bán Vé', to: '/ticket' },
     { key: 'find-ticket', label: 'Tìm Kiếm', to: '/find-ticket' },
     { key: 'shift', label: 'Ca làm việc', to: '/shift' },
-    { key: 'posdevice', label: 'IP máy', to: '/pos-device' },
-
-    // { key: 'report', label: 'Báo cáo', to: '/report' },
+    // { key: 'posdevice', label: 'IP máy', to: '/pos-device' }, --> muốn xem cấu hình cụ thể hơn thì tắt comment cái này đi 
   ];
 
   return (
@@ -91,6 +94,15 @@ const Navbar: React.FC = () => {
               </div>
               <ul className="py-3">
                 <li>
+                  <button
+                    onClick={() => {
+                      setShowUserMenu(false);
+                      setShowPosDeviceInfoModal(true); 
+                    }}
+                    className="flex items-center w-full gap-3 px-6 py-3 text-lg text-left text-gray-800 transition duration-150 rounded-md hover:bg-gray-100"
+                  >
+                    <span>Xem thông tin của máy</span>
+                  </button>
                   <button
                     onClick={() => {
                       setShowUserMenu(false);
@@ -150,6 +162,10 @@ const Navbar: React.FC = () => {
       <ChangePasswordModal
         visible={showChangePasswordModal}
         onClose={() => setShowChangePasswordModal(false)}
+      />
+      <PosDeviceModal
+        visible={showPosDeviceInfoModal}
+        onClose={() => setShowPosDeviceInfoModal(false)}
       />
     </header>
   );
