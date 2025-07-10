@@ -7,12 +7,13 @@ import { machineId } from 'node-machine-id'; // Sửa cách import
 
 function createWindow() {
   const preloadPath = path.join(__dirname, 'preload.cjs');
-  console.log('Preload path:', preloadPath);
+  console.log('-- Preload path:', preloadPath);
+  console.log(`-- Index file : ${path.join(path.dirname(process.execPath), './dist/index.html')}`);
 
   if (!fs.existsSync(preloadPath)) {
     console.error('Lỗi: File preload.cjs không tồn tại tại:', preloadPath);
   } else {
-    console.log('File preload.cjs tồn tại');
+    console.log('File preload.cjs exist');
   }
 
   const { width, height } = screen.getPrimaryDisplay().workAreaSize;
@@ -37,12 +38,26 @@ function createWindow() {
     },
   });
 
-  if (isDev) {
-    win.loadURL('http://localhost:5173');
+if (isDev) {
+    console.log('Running in development mode, loading URL: http://localhost:5173');
+    win.loadURL('http://localhost:5173').catch((err) => {
+      console.error('Lỗi khi tải URL:', err);
+    });
     win.webContents.openDevTools();
   } else {
-    win.loadFile(path.join(__dirname, '../dist/index.html'));
+    // Sử dụng file: scheme rõ ràng
+    const indexPath = `file://${path.join(path.dirname(process.execPath), './dist/index.html')}`;
+    console.log('Running in production mode, loading file:', indexPath);
+    if (!fs.existsSync(path.join(process.resourcesPath, 'app/dist/index.html'))) {
+      console.error('Lỗi: File index.html không tồn tại tại:', path.join(process.resourcesPath, './dist/index.html'));
+    } else {
+      console.log('File index.html tồn tại');
+    }
+    win.loadURL(indexPath).catch((err) => {
+      console.error('Lỗi khi tải file index.html:', err);
+    });
   }
+  
 }
 
 // Handle lấy IP Device
@@ -112,7 +127,7 @@ ipcMain.handle('get-mac-address', async () => {
 });
 
 app.whenReady().then(() => {
-  console.log('Electron app đã sẵn sàng');
+  // console.log('Electron app đã sẵn sàng');
   createWindow();
 
   app.on('activate', () => {

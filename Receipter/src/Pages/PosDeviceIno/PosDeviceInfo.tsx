@@ -1,17 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-// Khai báo interface cho electronAPI
-interface ElectronAPI {
-  getIpAddress: () => Promise<string>;
-  getMachineId: () => Promise<string>;
-  getMacAddress: () => Promise<string>;
-}
 
-declare global {
-  interface Window {
-    electronAPI: ElectronAPI;
-  }
-}
 
 const PosDeviceInfo: React.FC = () => {
   const [ipAddress, setIpAddress] = useState<string>('Đang tải...');
