@@ -1,19 +1,29 @@
-import { app, BrowserWindow, screen, ipcMain } from 'electron';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import isDev from 'electron-is-dev';
-import os from 'os';
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const electron_1 = require("electron");
+const node_path_1 = __importDefault(require("node:path"));
+const electron_is_dev_1 = __importDefault(require("electron-is-dev"));
+const os_1 = __importDefault(require("os"));
+const fs_1 = __importDefault(require("fs"));
+const node_machine_id_1 = require("node-machine-id"); // Sửa cách import
 function createWindow() {
-    const preloadPath = path.join(__dirname, 'preload.js');
+    const preloadPath = node_path_1.default.join(__dirname, 'preload.cjs');
     console.log('Preload path:', preloadPath);
-    const { width, height } = screen.getPrimaryDisplay().workAreaSize;
-    const win = new BrowserWindow({
+    if (!fs_1.default.existsSync(preloadPath)) {
+        console.error('Lỗi: File preload.cjs không tồn tại tại:', preloadPath);
+    }
+    else {
+        console.log('File preload.cjs tồn tại');
+    }
+    const { width, height } = electron_1.screen.getPrimaryDisplay().workAreaSize;
+    const win = new electron_1.BrowserWindow({
         width,
         height,
         title: 'Zentry man',
-        icon: path.join(__dirname, './public/zentryIcon.ico'),
+        icon: node_path_1.default.join(__dirname, './public/zentryIcon.ico'),
         resizable: true,
         minimizable: true,
         maximizable: true,
@@ -28,20 +38,18 @@ function createWindow() {
             preload: preloadPath,
         },
     });
-    // console.log('isDev mode:', isDev);
-    // console.log("Hello World");
-    if (isDev) {
+    if (electron_is_dev_1.default) {
         win.loadURL('http://localhost:5173');
         win.webContents.openDevTools();
     }
     else {
-        // Sử dụng loadFile thay vì loadURL
-        win.loadFile(path.join(__dirname, '../dist/index.html'));
+        win.loadFile(node_path_1.default.join(__dirname, '../dist/index.html'));
     }
 }
-ipcMain.handle('get-ip-address', async () => {
+// Handle lấy IP Device
+electron_1.ipcMain.handle('get-ip-address', async () => {
     try {
-        const networkInterfaces = os.networkInterfaces();
+        const networkInterfaces = os_1.default.networkInterfaces();
         let ipAddress;
         for (const interfaceName in networkInterfaces) {
             const interfaces = networkInterfaces[interfaceName];
@@ -49,6 +57,7 @@ ipcMain.handle('get-ip-address', async () => {
                 for (const iface of interfaces) {
                     if (iface.family === 'IPv4' && !iface.internal) {
                         ipAddress = iface.address;
+                        console.log('IP Address:', ipAddress);
                         break;
                     }
                 }
@@ -63,14 +72,53 @@ ipcMain.handle('get-ip-address', async () => {
         return 'Lỗi khi lấy IP';
     }
 });
-app.whenReady().then(() => {
+// Handle lấy Machine ID
+electron_1.ipcMain.handle('get-machine-id', async () => {
+    try {
+        const id = await (0, node_machine_id_1.machineId)(); // Gọi hàm machineId trực tiếp
+        console.log('Machine ID:', id);
+        return id;
+    }
+    catch (error) {
+        console.error('Lỗi khi lấy Machine ID:', error);
+        return 'Lỗi khi lấy Machine ID';
+    }
+});
+// Handle lấy địa chỉ MAC
+electron_1.ipcMain.handle('get-mac-address', async () => {
+    try {
+        const networkInterfaces = os_1.default.networkInterfaces();
+        let macAddress;
+        for (const interfaceName in networkInterfaces) {
+            const interfaces = networkInterfaces[interfaceName];
+            if (interfaces) {
+                for (const iface of interfaces) {
+                    if (iface.mac && !iface.internal) {
+                        macAddress = iface.mac;
+                        console.log('MAC Address:', macAddress);
+                        break;
+                    }
+                }
+            }
+            if (macAddress)
+                break;
+        }
+        return macAddress || 'Không tìm thấy địa chỉ MAC';
+    }
+    catch (error) {
+        console.error('Lỗi khi lấy MAC:', error);
+        return 'Lỗi khi lấy MAC';
+    }
+});
+electron_1.app.whenReady().then(() => {
+    console.log('Electron app đã sẵn sàng');
     createWindow();
-    app.on('activate', () => {
-        if (BrowserWindow.getAllWindows().length === 0)
+    electron_1.app.on('activate', () => {
+        if (electron_1.BrowserWindow.getAllWindows().length === 0)
             createWindow();
     });
 });
-app.on('window-all-closed', () => {
+electron_1.app.on('window-all-closed', () => {
     if (process.platform !== 'darwin')
-        app.quit();
+        electron_1.app.quit();
 });
