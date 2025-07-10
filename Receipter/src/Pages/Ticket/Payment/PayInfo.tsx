@@ -155,18 +155,20 @@ const PayInfo: React.FC = () => {
           {qrBill && qrTicket && selectedMethod === 'cash' && (
             <div className="flex flex-col items-center gap-8 mt-8">
               <div className="flex flex-col items-center w-64 p-4 bg-gray-100 border rounded-lg">
-                <h3 className="mb-3 text-lg font-semibold text-center">QR Hóa Đơn</h3>
-                <QRCode src={qrBill} mode="inline" />
+                {/* <h3 className="mb-3 text-lg font-semibold text-center"></h3> */}
+
+                <QRCode src={qrBill} mode="inline" title="Mã QR Hóa Đơn" />
               </div>
               <div className="flex flex-col items-center w-64 p-4 bg-gray-100 border rounded-lg">
-                <h3 className="mb-3 text-lg font-semibold text-center">QR Vé</h3>
-                <QRCode src={qrTicket} mode="inline" />
+                {/* <h3 className="mb-3 text-lg font-semibold text-center">QR Vé</h3> */}
+                <QRCode src={qrTicket} mode="inline" title="Mã QR Vé" />
               </div>
             </div>
           )}
 
           {qrBill && selectedMethod === 'momo' && (
             <QRCode
+              title="Thanh toán MoMo cho đơn hàng"
               src={qrBill}
               mode="modal"
               onClose={() => {

@@ -4,13 +4,14 @@ interface QRCodeProps {
   src: string;
   mode?: 'inline' | 'modal';
   onClose?: () => void;
+  title?: string;
 }
 
-const QRCode: React.FC<QRCodeProps> = ({ src, mode = 'inline', onClose }) => {
+const QRCode: React.FC<QRCodeProps> = ({ src, mode = 'inline', onClose, title }) => {
   if (mode === 'inline') {
     return (
       <div className="flex flex-col items-center mt-4">
-        <p className="mb-2 text-lg font-semibold">Mã QR vé</p>
+        <p className="mb-2 text-lg font-semibold">{title}</p>
         <img src={src} alt="QR code" className="w-48 h-48 border border-gray-300" />
       </div>
     );
