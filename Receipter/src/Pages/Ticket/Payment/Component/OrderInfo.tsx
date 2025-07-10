@@ -42,20 +42,20 @@ const OrderInfo: React.FC<Props> = ({
             <strong>Email:</strong> {customer_email}
           </p>
         </div>
-        <div>
-          <p>
-            <strong>Nhân viên:</strong> {receipter_name}
-          </p>
-          <p>
-            <strong>Thời gian đặt vé:</strong>{' '}
-            {create_at
-              ? moment(create_at, 'YYYY-MM-DD, HH:mm:ss')
-                  .tz('Asia/Ho_Chi_Minh')
-                  .add(7, 'hours')
-                  .format('YYYY/MM/DD - HH:mm:ss')
-              : '-'}
-          </p>
-        </div>
+      </div>
+      <div>
+        <p>
+          <strong>Nhân viên:</strong> {receipter_name}
+        </p>
+        <p>
+          <strong>Thời gian đặt vé:</strong>{' '}
+          {create_at
+            ? moment(create_at, 'YYYY-MM-DD, HH:mm:ss')
+                .tz('Asia/Ho_Chi_Minh')
+                .add(7, 'hours')
+                .format('YYYY/MM/DD - HH:mm:ss')
+            : '-'}
+        </p>
       </div>
 
       <table className="w-full mb-6">
