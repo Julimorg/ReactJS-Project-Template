@@ -1,4 +1,4 @@
-import { Routes, Route, Outlet, HashRouter } from 'react-router-dom';
+import { Routes, Route, Outlet } from 'react-router-dom';
 import Login from '@/Auth/Login';
 import Logout from '@/Auth/LogOut';
 import Dashboard from '@/Pages/Dashborad';
@@ -24,26 +24,24 @@ const DefaultRouter = () => {
   );
 
   return (
-    <HashRouter>
-      <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/logout" element={<Logout />} />
-        <Route path="/invoice" element={<Invoice />} />
-        {/* -------------------------------------------------------------------------------------- */}
-        <Route element={<LayoutWithNavbar />}>
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/ticket" element={<Ticket />} />
-          <Route path="/pay-info" element={<PayInfo />} />
-          <Route path="/find-ticket" element={<FindTicket />}>
-            <Route path="detail-ticket/:contractID" element={<DetailTicketPage />} />
-          </Route>
-          <Route path="/shift" element={<Shift />} />
-          <Route path="/report" element={<Report />} />
-          {/* <Route path="/testsignalR" element={<TestSignalR />} /> */}
-          <Route path="/pos-device" element={<PosInfo />} />
+    <Routes>
+      <Route path="/" element={<Login />} />
+      <Route path="/logout" element={<Logout />} />
+      <Route path="/invoice" element={<Invoice />} />
+      {/* -------------------------------------------------------------------------------------- */}
+      <Route element={<LayoutWithNavbar />}>
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/ticket" element={<Ticket />} />
+        <Route path="/pay-info" element={<PayInfo />} />
+        <Route path="/find-ticket" element={<FindTicket />}>
+          <Route path="detail-ticket/:contractID" element={<DetailTicketPage />} />
         </Route>
-      </Routes>
-    </HashRouter>
+        <Route path="/shift" element={<Shift />} />
+        <Route path="/report" element={<Report />} />
+        {/* <Route path="/testsignalR" element={<TestSignalR />} /> */}
+        <Route path="/pos-device" element={<PosInfo />} />
+      </Route>
+    </Routes>
   );
 };
 
