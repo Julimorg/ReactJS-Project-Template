@@ -49,11 +49,11 @@ const MomoGeneral: React.FC = () => {
     }
   };
 
-  const handleAdd = () => {
-    form.resetFields();
-    setIsEditMode(false);
-    setIsModalOpen(true);
-  };
+  // const handleAdd = () => {
+  //   form.resetFields();
+  //   setIsEditMode(false);
+  //   setIsModalOpen(true);
+  // };
 
   const handleSave = () => {
     form.validateFields().then((values) => {
@@ -138,9 +138,9 @@ const MomoGeneral: React.FC = () => {
         {isLoading && <Loading />}
 
         <div className="flex justify-between mt-6 h-20">
-          <Button type="primary" onClick={handleAdd}>
+          {/* <Button type="primary" onClick={handleAdd}>
             Thêm công ty
-          </Button>
+          </Button> */}
           <Button type="primary" onClick={handleEdit}>
             Chỉnh sửa
           </Button>

@@ -7,3 +7,4 @@ export const useCreateAdmin = () => {
     mutationFn: docApi.CreateAdmin
   });
 };
+  

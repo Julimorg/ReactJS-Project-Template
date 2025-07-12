@@ -4,11 +4,11 @@ import {
   UserOutlined,
   BarChartOutlined,
   DesktopOutlined,
-  ScanOutlined,
-  PrinterOutlined,
+  // ScanOutlined,
+  // PrinterOutlined,
   CreditCardOutlined,
   ControlOutlined,
-  TabletOutlined,
+  // TabletOutlined,
 } from '@ant-design/icons';
 
 import { useState } from 'react';
@@ -95,11 +95,11 @@ const Sidebar = () => {
 
         {openMenu === 'system' && (
           <div className="py-2 pl-8 space-y-2">
-            <span className="flex items-center gap-2">
+            {/* <span className="flex items-center gap-2">
               <DesktopOutlined />
               Quản lý thiết bị
-            </span>
-            <div className="py-2 pl-8 space-y-2">
+            </span> */}
+            {/* <div className="py-2 pl-8 space-y-2">
               <NavLink to="/devicePos" className={menuItemClass}>
                 <CreditCardOutlined />
                 Máy Pos
@@ -116,7 +116,7 @@ const Sidebar = () => {
                 <TabletOutlined />
                 Kiosk
               </NavLink>
-            </div>
+            </div> */}
             <NavLink to="/users" className={menuItemClass}>
               <UserOutlined />
               Quản lý người dùng
